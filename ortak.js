@@ -43,7 +43,8 @@ const DEPO='https://baris-ogretmen.github.io/anaokulu-robotik/';
 const WHATSAPP='905076319287';
 const OKULLAR={
  tugcem:{ad:'Tuğçem Anaokulu',kisa:'Tuğçem',ig:'tugcemanaokulu',web:'https://www.tugcemanaokulu.com/',yer:'Beylikdüzü',logo:'img/tugcem.png',renk:'#16a34a'},
- melisa:{ad:'Melisa Çocuk Dünyası Anaokulu',kisa:'Melisa',ig:'melisacocukdunyasi',web:'',yer:'Barış Mah., Eğitim Vadisi No:17, Beylikdüzü',logo:'img/melisa.png',renk:'#e11d48'}
+ melisa:{ad:'Melisa Çocuk Dünyası Anaokulu',kisa:'Melisa',ig:'melisacocukdunyasi',web:'melisa-okulumuz.html',webAd:'🏫 Okulumuzu tanıyın',yer:'Barış Mah., Eğitim Vadisi No:17, Beylikdüzü',logo:'img/melisa.png',renk:'#e11d48'},
+ ornek:{ad:'Örnek Anaokulu',kisa:'Örnek',ig:'',web:'',yer:'Beylikdüzü · tanıtım amaçlı örnek okul',logo:'img/ornek.png',renk:'#9333ea',ornek:true}
 };
 const FB={apiKey:"AIzaSyAqeO-yQyQPnLsOqKmSNvVH23WPvneIjaU",authDomain:"shaped-totem-481514-c5.firebaseapp.com",projectId:"shaped-totem-481514-c5",appId:"1:519295049418:web:7d04e18c4ea36bc088de33"};
 const FB_DOC='site_ayarlari/anaokulu_robotik';
@@ -62,6 +63,11 @@ const PROGRAM_VARSAYILAN={
  tugcem:{once:[],sira:ARALIK(1,28)},
  melisa:{once:[6,9,15],sira:[2,1,3,4,7,5,8,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28]}
 };
+/* Örnek okul: sistemi tanıtmak için hazır işlenmiş dersler */
+const ORNEK_YAYIN={1:Date.parse('2026-12-03T12:00:00'),2:Date.parse('2026-12-10T12:00:00'),3:Date.parse('2026-12-17T12:00:00'),4:Date.parse('2026-12-24T12:00:00')};
+/* Paylaşım (önizlemeli) linki ve QR oyun yönlendirmesi */
+function paylasLink(ok,n){return DEPO+'d/'+(OKULLAR[ok]?ok:'genel')+'-'+n+'.html'+(OKULLAR[ok]?'':'?o='+encodeURIComponent(ok))}
+function oyunYonLink(n){return DEPO+'o/'+n+'.html'}
 function programVarsayilan(ok){const p=PROGRAM_VARSAYILAN[ok];return p?{once:p.once.slice(),sira:p.sira.slice()}:{once:[],sira:ARALIK(1,28)}}
 const FILM={2:['WALL·E (2008)','Genel izleyici · çöp toplayan sevimli robot'],3:['WALL·E (2008)','Genel izleyici · robotun yolculuğu'],4:['Vahşi Robot (The Wild Robot, 2024)','7+ önerilir, izlemeden önce göz atın'],5:['Vahşi Robot (The Wild Robot, 2024)','7+ önerilir, izlemeden önce göz atın']};
 const EV_KAYNAK=[['ScratchJr (tablet uygulaması, ücretsiz)','https://www.scratchjr.org/'],['Code.org (ücretsiz kodlama oyunları)','https://code.org/']];

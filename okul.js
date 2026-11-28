@@ -15,13 +15,14 @@ function ciz(bulut){
  const once=(pr.once||[]).filter(n=>n>=1&&n<=28),sira=(pr.sira||[]).filter(n=>n>=1&&n<=28);
  let yay={};
  if(bulut&&bulut.yayin&&bulut.yayin[ok])Object.keys(bulut.yayin[ok]).forEach(n=>{if(+n>=1&&+n<=28)yay[+n]=bulut.yayin[ok][n]});
+ if(O.ornek&&!Object.keys(yay).length)Object.assign(yay,ORNEK_YAYIN);
  once.forEach((n,i)=>{if(!yay[n])yay[n]=i+1});
  if(hp&&!yay[hp]){const enSon=Math.max(1000,...Object.values(yay));if(bulut){yay[hp]=enSon+1}else{const tum=once.concat(sira);const ix=tum.indexOf(hp);(ix>=0?tum.slice(0,ix+1):[hp]).filter(n=>!yay[n]).forEach((n,i)=>{yay[n]=enSon+1+i})}}
  const liste=Object.keys(yay).map(Number).sort((a,b)=>yay[a]-yay[b]);
  const sec=hp||(liste.length?liste[liste.length-1]:0);
  const ekler=(bulut&&bulut.ekler&&bulut.ekler[ok])||{};
  const sira_no=n=>liste.indexOf(n)+1;
- let s=`<div class="hero"><div class="ust">${O.logo?`<img src="${esc(O.logo)}" alt="${esc(O.ad)} amblemi">`:'<div style="font-size:64px">🏫</div>'}<div><h1>${esc(O.ad)}</h1><p>🤖 Robotik ve Kodlama · <b>Barış Öğretmen</b></p>${O.yer?`<p style="font-size:13px">📍 ${esc(O.yer)}</p>`:''}</div></div>${renk}<div class="alt">${O.ig?`<a class="btn ig" href="https://instagram.com/${esc(O.ig)}" target="_blank" rel="noopener">📸 @${esc(O.ig)}</a>`:''}${O.web?`<a class="btn g" href="${esc(O.web)}" target="_blank" rel="noopener">🌐 Okulun sitesi</a>`:''}<a class="btn y" href="#iletisim">💬 Barış Öğretmen</a></div></div>`;
+ let s=(O.ornek?'<div class="uyari" style="background:#faf5ff;border-color:#d8b4fe">🎈 Bu bir <b>örnek okul</b> sayfasıdır: Barış Öğretmen\'in sistemi veliler için nasıl göründüğünü gösterir.</div>':'')+`<div class="hero"><div class="ust">${O.logo?`<img src="${esc(O.logo)}" alt="${esc(O.ad)} amblemi">`:'<div style="font-size:64px">🏫</div>'}<div><h1>${esc(O.ad)}</h1><p>🤖 Robotik ve Kodlama · <b>Barış Öğretmen</b></p>${O.yer?`<p style="font-size:13px">📍 ${esc(O.yer)}</p>`:''}</div></div>${renk}<div class="alt">${O.ig?`<a class="btn ig" href="https://instagram.com/${esc(O.ig)}" target="_blank" rel="noopener">📸 @${esc(O.ig)}</a>`:''}${O.web?`<a class="btn g" href="${esc(O.web)}" target="_blank" rel="noopener">${esc(O.webAd||'🌐 Okulun sitesi')}</a>`:''}<a class="btn y" href="#iletisim">💬 Barış Öğretmen</a></div></div>`;
  if(sec){const h=HAFTALAR[sec-1],dc=DONEM[h.d],no=sira_no(sec),tarih=gunYaz(yay[sec]),son=sec===liste[liste.length-1];
   s+=`<div class="hk"><div class="hb" style="background:linear-gradient(135deg,${dc[1]},#1d4ed8)"><span class="et">${son&&!hp?'⭐ Son dersimiz · ':''}${no?no+'. ders':'Ders'}${tarih?' · '+tarih:''}</span><h2>${esc(h.ad)}</h2><div style="opacity:.9;font-size:14px;margin-top:4px">${h.d}. dönem: ${dc[0]} · Konu ${sec}</div></div><div class="hi">
   <div class="sat" style="--bg:#eff6ff;--c:#1d4ed8"><em>🧩</em><div><b>Derste</b>${esc(h.ne)}</div></div>
