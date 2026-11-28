@@ -1,0 +1,1239 @@
+{
+ "surum": 1,
+ "aciklama": "Robot Matları ve Görev Kartları — Barış Öğretmen. Koordinat: A–D soldan sağa, 1–4 aşağıdan yukarıya. yon: y=yukarı s=sağ a=aşağı l=sol.",
+ "url": "https://baris-ogretmen.github.io/anaokulu-robotik/gorev.html?k=",
+ "temalar": {
+  "ciftlik": {
+   "ad": "Çiftlik",
+   "renk": "#65a30d",
+   "acik": "#f3fae6",
+   "kareler": [
+    [
+     "A4",
+     "Ahır",
+     "AHIR"
+    ],
+    [
+     "B4",
+     "Buğday",
+     "🌾"
+    ],
+    [
+     "C4",
+     "Elma ağacı",
+     "ELMA"
+    ],
+    [
+     "D4",
+     "Ayçiçeği",
+     "🌻"
+    ],
+    [
+     "A3",
+     "İnek",
+     "🐄"
+    ],
+    [
+     "B3",
+     "Koyun",
+     "🐑"
+    ],
+    [
+     "C3",
+     "At",
+     "🐴"
+    ],
+    [
+     "D3",
+     "Keçi",
+     "🐐"
+    ],
+    [
+     "A2",
+     "Tavuk",
+     "🐔"
+    ],
+    [
+     "B2",
+     "Civciv",
+     "🐥"
+    ],
+    [
+     "C2",
+     "Ördek",
+     "🦆"
+    ],
+    [
+     "D2",
+     "Köpek",
+     "🐕"
+    ],
+    [
+     "A1",
+     "Traktör",
+     "🚜"
+    ],
+    [
+     "B1",
+     "Havuç",
+     "🥕"
+    ],
+    [
+     "C1",
+     "Mısır",
+     "🌽"
+    ],
+    [
+     "D1",
+     "Çiftlik evi",
+     "🏡"
+    ]
+   ]
+  },
+  "orman": {
+   "ad": "Orman",
+   "renk": "#0f766e",
+   "acik": "#ecfdf8",
+   "kareler": [
+    [
+     "A4",
+     "Ağaç",
+     "🌲"
+    ],
+    [
+     "B4",
+     "Baykuş",
+     "🦉"
+    ],
+    [
+     "C4",
+     "Ayı",
+     "🐻"
+    ],
+    [
+     "D4",
+     "Çadır",
+     "⛺"
+    ],
+    [
+     "A3",
+     "Sincap",
+     "🐿"
+    ],
+    [
+     "B3",
+     "Palamut",
+     "🌰"
+    ],
+    [
+     "C3",
+     "Göl",
+     "GOL"
+    ],
+    [
+     "D3",
+     "Kuş",
+     "🐦"
+    ],
+    [
+     "A2",
+     "Mantar",
+     "🍄"
+    ],
+    [
+     "B2",
+     "Kirpi",
+     "🦔"
+    ],
+    [
+     "C2",
+     "Kelebek",
+     "🦋"
+    ],
+    [
+     "D2",
+     "Geyik",
+     "🦌"
+    ],
+    [
+     "A1",
+     "Kütük",
+     "🪵"
+    ],
+    [
+     "B1",
+     "Tavşan",
+     "🐇"
+    ],
+    [
+     "C1",
+     "Çiçek",
+     "🌼"
+    ],
+    [
+     "D1",
+     "Tilki",
+     "🦊"
+    ]
+   ]
+  },
+  "sehir": {
+   "ad": "Şehir",
+   "renk": "#7c3aed",
+   "acik": "#f5f3ff",
+   "kareler": [
+    [
+     "A4",
+     "Okul",
+     "🏫"
+    ],
+    [
+     "B4",
+     "Kütüphane",
+     "📚"
+    ],
+    [
+     "C4",
+     "Hastane",
+     "🏥"
+    ],
+    [
+     "D4",
+     "Cami",
+     "🕌"
+    ],
+    [
+     "A3",
+     "Ev",
+     "🏠"
+    ],
+    [
+     "B3",
+     "Park",
+     "🛝"
+    ],
+    [
+     "C3",
+     "Fırın",
+     "🍞"
+    ],
+    [
+     "D3",
+     "Market",
+     "🏪"
+    ],
+    [
+     "A2",
+     "Otobüs durağı",
+     "🚏"
+    ],
+    [
+     "B2",
+     "Trafik lambası",
+     "🚦"
+    ],
+    [
+     "C2",
+     "İtfaiye",
+     "🚒"
+    ],
+    [
+     "D2",
+     "Postane",
+     "🏤"
+    ],
+    [
+     "A1",
+     "Bisiklet",
+     "🚲"
+    ],
+    [
+     "B1",
+     "Taksi",
+     "🚕"
+    ],
+    [
+     "C1",
+     "Dondurmacı",
+     "🍦"
+    ],
+    [
+     "D1",
+     "Polis",
+     "🚓"
+    ]
+   ]
+  }
+ },
+ "gorevler": [
+  {
+   "k": 1,
+   "seviye": 1,
+   "tema": "ciftlik",
+   "baslik": "İneğe git!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "A3"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "İnek"
+   ],
+   "iz": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 2,
+   "seviye": 1,
+   "tema": "ciftlik",
+   "baslik": "Civcive git!",
+   "bas": "B1",
+   "yon": "y",
+   "hedefler": [
+    "B2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Civciv"
+   ],
+   "iz": [
+    "B1",
+    "B2"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 3,
+   "seviye": 1,
+   "tema": "orman",
+   "baslik": "Göle git!",
+   "bas": "C1",
+   "yon": "y",
+   "hedefler": [
+    "C3"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Göl"
+   ],
+   "iz": [
+    "C1",
+    "C2",
+    "C3"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 4,
+   "seviye": 1,
+   "tema": "orman",
+   "baslik": "Geri git, kirpiyi bul!",
+   "bas": "B3",
+   "yon": "y",
+   "hedefler": [
+    "B2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "geri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Kirpi"
+   ],
+   "iz": [
+    "B3",
+    "B2"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 5,
+   "seviye": 1,
+   "tema": "sehir",
+   "baslik": "Okula git!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "A4"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Okul"
+   ],
+   "iz": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 6,
+   "seviye": 1,
+   "tema": "sehir",
+   "baslik": "Parka git!",
+   "bas": "B1",
+   "yon": "y",
+   "hedefler": [
+    "B3"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Park"
+   ],
+   "iz": [
+    "B1",
+    "B2",
+    "B3"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 7,
+   "seviye": 1,
+   "tema": "ciftlik",
+   "baslik": "Geri geri mısıra!",
+   "bas": "C3",
+   "yon": "y",
+   "hedefler": [
+    "C1"
+   ],
+   "engeller": [],
+   "cozum": [
+    "geri",
+    "geri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Mısır"
+   ],
+   "iz": [
+    "C3",
+    "C2",
+    "C1"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 8,
+   "seviye": 1,
+   "tema": "orman",
+   "baslik": "Dön ve tavşana git!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "B1"
+   ],
+   "engeller": [],
+   "cozum": [
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Tavşan"
+   ],
+   "iz": [
+    "A1",
+    "B1"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 9,
+   "seviye": 1,
+   "tema": "sehir",
+   "baslik": "Dön, dondurmacıya git!",
+   "bas": "D1",
+   "yon": "y",
+   "hedefler": [
+    "C1"
+   ],
+   "engeller": [],
+   "cozum": [
+    "sol",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Dondurmacı"
+   ],
+   "iz": [
+    "D1",
+    "C1"
+   ],
+   "sonYon": "l"
+  },
+  {
+   "k": 10,
+   "seviye": 1,
+   "tema": "ciftlik",
+   "baslik": "Koyuna git!",
+   "bas": "A2",
+   "yon": "y",
+   "hedefler": [
+    "B3"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Sen robot ol! Önce sen yürü, sonra robotu kodla.",
+   "hedefAd": [
+    "Koyun"
+   ],
+   "iz": [
+    "A2",
+    "A3",
+    "B3"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 11,
+   "seviye": 2,
+   "tema": "orman",
+   "baslik": "Palamudu bul!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "B3"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Palamut"
+   ],
+   "iz": [
+    "A1",
+    "A2",
+    "A3",
+    "B3"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 12,
+   "seviye": 2,
+   "tema": "sehir",
+   "baslik": "İtfaiyeye git!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "C2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "İtfaiye"
+   ],
+   "iz": [
+    "A1",
+    "A2",
+    "B2",
+    "C2"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 13,
+   "seviye": 2,
+   "tema": "ciftlik",
+   "baslik": "Evden civcive!",
+   "bas": "D1",
+   "yon": "y",
+   "hedefler": [
+    "B2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "sol",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Civciv"
+   ],
+   "iz": [
+    "D1",
+    "D2",
+    "C2",
+    "B2"
+   ],
+   "sonYon": "l"
+  },
+  {
+   "k": 14,
+   "seviye": 2,
+   "tema": "orman",
+   "baslik": "Tilkiden mantara!",
+   "bas": "D1",
+   "yon": "l",
+   "hedefler": [
+    "A2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Mantar"
+   ],
+   "iz": [
+    "D1",
+    "C1",
+    "B1",
+    "A1",
+    "A2"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 15,
+   "seviye": 2,
+   "tema": "sehir",
+   "baslik": "Markete git!",
+   "bas": "A3",
+   "yon": "y",
+   "hedefler": [
+    "D3"
+   ],
+   "engeller": [],
+   "cozum": [
+    "sag",
+    "ileri",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Market"
+   ],
+   "iz": [
+    "A3",
+    "B3",
+    "C3",
+    "D3"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 16,
+   "seviye": 2,
+   "tema": "ciftlik",
+   "baslik": "Elmayı topla!",
+   "bas": "B2",
+   "yon": "y",
+   "hedefler": [
+    "C4"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Elma ağacı"
+   ],
+   "iz": [
+    "B2",
+    "B3",
+    "B4",
+    "C4"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 17,
+   "seviye": 2,
+   "tema": "orman",
+   "baslik": "Geyiğe git!",
+   "bas": "C1",
+   "yon": "y",
+   "hedefler": [
+    "D2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Geyik"
+   ],
+   "iz": [
+    "C1",
+    "C2",
+    "D2"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 18,
+   "seviye": 2,
+   "tema": "sehir",
+   "baslik": "Kütüphaneye git!",
+   "bas": "D2",
+   "yon": "l",
+   "hedefler": [
+    "B4"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Kütüphane"
+   ],
+   "iz": [
+    "D2",
+    "C2",
+    "B2",
+    "B3",
+    "B4"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 19,
+   "seviye": 2,
+   "tema": "ciftlik",
+   "baslik": "Ahırdan havuca!",
+   "bas": "A4",
+   "yon": "a",
+   "hedefler": [
+    "B1"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "ileri",
+    "sol",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Havuç"
+   ],
+   "iz": [
+    "A4",
+    "A3",
+    "A2",
+    "A1",
+    "B1"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 20,
+   "seviye": 2,
+   "tema": "orman",
+   "baslik": "Baykuştan kelebeğe!",
+   "bas": "B4",
+   "yon": "s",
+   "hedefler": [
+    "C2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Robotun baktığı yöne dikkat! Komutları sırayla diz.",
+   "hedefAd": [
+    "Kelebek"
+   ],
+   "iz": [
+    "B4",
+    "C4",
+    "C3",
+    "C2"
+   ],
+   "sonYon": "a"
+  },
+  {
+   "k": 21,
+   "seviye": 3,
+   "tema": "ciftlik",
+   "baslik": "Elmayı topla, sonra eve dön",
+   "bas": "D1",
+   "yon": "y",
+   "hedefler": [
+    "C4",
+    "D1"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "ileri",
+    "sol",
+    "ileri",
+    "geri",
+    "sol",
+    "ileri",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Önce 1, sonra 2 numaraya git.",
+   "hedefAd": [
+    "Elma ağacı",
+    "Çiftlik evi"
+   ],
+   "iz": [
+    "D1",
+    "D2",
+    "D3",
+    "D4",
+    "C4",
+    "D4",
+    "D3",
+    "D2",
+    "D1"
+   ],
+   "sonYon": "a"
+  },
+  {
+   "k": 22,
+   "seviye": 3,
+   "tema": "orman",
+   "baslik": "Taşı dolaş, ağaca git!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "A4"
+   ],
+   "engeller": [
+    "A3"
+   ],
+   "cozum": [
+    "sag",
+    "ileri",
+    "sol",
+    "ileri",
+    "ileri",
+    "ileri",
+    "sol",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Taşın üstünden geçilmez. Etrafından dolaş.",
+   "hedefAd": [
+    "Ağaç"
+   ],
+   "iz": [
+    "A1",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "A4"
+   ],
+   "sonYon": "l"
+  },
+  {
+   "k": 23,
+   "seviye": 3,
+   "tema": "sehir",
+   "baslik": "Engeli dolaş, postaneye!",
+   "bas": "A2",
+   "yon": "s",
+   "hedefler": [
+    "D2"
+   ],
+   "engeller": [
+    "C2"
+   ],
+   "cozum": [
+    "ileri",
+    "sol",
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Taşın üstünden geçilmez. Etrafından dolaş.",
+   "hedefAd": [
+    "Postane"
+   ],
+   "iz": [
+    "A2",
+    "B2",
+    "B3",
+    "C3",
+    "D3",
+    "D2"
+   ],
+   "sonYon": "a"
+  },
+  {
+   "k": 24,
+   "seviye": 3,
+   "tema": "sehir",
+   "baslik": "Robotla kare çiz",
+   "bas": "B2",
+   "yon": "y",
+   "hedefler": [
+    "B2"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "sag",
+    "ileri",
+    "sag",
+    "ileri",
+    "sag",
+    "ileri",
+    "sag"
+   ],
+   "cizim": [
+    "B2",
+    "B3",
+    "C3",
+    "C2",
+    "B2"
+   ],
+   "alt": "Robotun yolu bir şekil çizsin. Kesik çizgiyi izle.",
+   "hedefAd": [
+    "Trafik lambası"
+   ],
+   "iz": [
+    "B2",
+    "B3",
+    "C3",
+    "C2",
+    "B2"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 25,
+   "seviye": 3,
+   "tema": "orman",
+   "baslik": "Robotla L harfi çiz",
+   "bas": "A4",
+   "yon": "a",
+   "hedefler": [
+    "C1"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "ileri",
+    "sol",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": [
+    "A4",
+    "A3",
+    "A2",
+    "A1",
+    "B1",
+    "C1"
+   ],
+   "alt": "Robotun yolu bir şekil çizsin. Kesik çizgiyi izle.",
+   "hedefAd": [
+    "Çiçek"
+   ],
+   "iz": [
+    "A4",
+    "A3",
+    "A2",
+    "A1",
+    "B1",
+    "C1"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 26,
+   "seviye": 3,
+   "tema": "ciftlik",
+   "baslik": "Taşlara dikkat, ayçiçeğine!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "D4"
+   ],
+   "engeller": [
+    "A3",
+    "C1"
+   ],
+   "cozum": [
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri",
+    "ileri",
+    "sol",
+    "ileri",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Taşın üstünden geçilmez. Etrafından dolaş.",
+   "hedefAd": [
+    "Ayçiçeği"
+   ],
+   "iz": [
+    "A1",
+    "A2",
+    "B2",
+    "C2",
+    "D2",
+    "D3",
+    "D4"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 27,
+   "seviye": 3,
+   "tema": "sehir",
+   "baslik": "Ekmek al, eve dön",
+   "bas": "A3",
+   "yon": "s",
+   "hedefler": [
+    "C3",
+    "A3"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "geri",
+    "geri"
+   ],
+   "cizim": null,
+   "alt": "Önce 1, sonra 2 numaraya git.",
+   "hedefAd": [
+    "Fırın",
+    "Ev"
+   ],
+   "iz": [
+    "A3",
+    "B3",
+    "C3",
+    "B3",
+    "A3"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 28,
+   "seviye": 3,
+   "tema": "orman",
+   "baslik": "Palamudu al, ağaca dön",
+   "bas": "A3",
+   "yon": "s",
+   "hedefler": [
+    "B3",
+    "A4"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "geri",
+    "sol",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Önce 1, sonra 2 numaraya git.",
+   "hedefAd": [
+    "Palamut",
+    "Ağaç"
+   ],
+   "iz": [
+    "A3",
+    "B3",
+    "A3",
+    "A4"
+   ],
+   "sonYon": "y"
+  },
+  {
+   "k": 29,
+   "seviye": 3,
+   "tema": "sehir",
+   "baslik": "Engelleri dolaş, hastaneye!",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "C4"
+   ],
+   "engeller": [
+    "A3",
+    "C2"
+   ],
+   "cozum": [
+    "sag",
+    "ileri",
+    "sol",
+    "ileri",
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri"
+   ],
+   "cizim": null,
+   "alt": "Taşın üstünden geçilmez. Etrafından dolaş.",
+   "hedefAd": [
+    "Hastane"
+   ],
+   "iz": [
+    "A1",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "C4"
+   ],
+   "sonYon": "s"
+  },
+  {
+   "k": 30,
+   "seviye": 3,
+   "tema": "ciftlik",
+   "baslik": "Robotla büyük kare çiz",
+   "bas": "A1",
+   "yon": "y",
+   "hedefler": [
+    "A1"
+   ],
+   "engeller": [],
+   "cozum": [
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri",
+    "sag",
+    "ileri",
+    "ileri",
+    "sag"
+   ],
+   "cizim": [
+    "A1",
+    "A2",
+    "A3",
+    "B3",
+    "C3",
+    "C2",
+    "C1",
+    "B1",
+    "A1"
+   ],
+   "alt": "Robotun yolu bir şekil çizsin. Kesik çizgiyi izle.",
+   "hedefAd": [
+    "Traktör"
+   ],
+   "iz": [
+    "A1",
+    "A2",
+    "A3",
+    "B3",
+    "C3",
+    "C2",
+    "C1",
+    "B1",
+    "A1"
+   ],
+   "sonYon": "y"
+  }
+ ]
+}

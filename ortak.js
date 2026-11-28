@@ -48,14 +48,43 @@ const OKULLAR={
 const FB={apiKey:"AIzaSyAqeO-yQyQPnLsOqKmSNvVH23WPvneIjaU",authDomain:"shaped-totem-481514-c5.firebaseapp.com",projectId:"shaped-totem-481514-c5",appId:"1:519295049418:web:7d04e18c4ea36bc088de33"};
 const FB_DOC='site_ayarlari/anaokulu_robotik';
 function oyunLink(k){const f=OYUNLAR[k][2];return /^dev-taslar/.test(f)?f:SITE+f.split('/').map(encodeURIComponent).join('/')}
-function pdfLink(ok,i){return 'pdf/'+ok+'-hafta-'+String(i+1).padStart(2,'0')+'.pdf'}
-function okulLink(ok,i){return DEPO+ok+'.html'+(i!=null?'?h='+(i+1):'')}
 const telYaz=n=>{const s=String(n).replace(/\D/g,'').replace(/^90/,'0');return s.replace(/^(\d{4})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4')};
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tarihYaz=(d,uzun)=>d.toLocaleDateString('tr-TR',uzun?{weekday:'long',day:'numeric',month:'long'}:{day:'numeric',month:'long'});
 const isoGun=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
 function haftaTahmin(){const b=isoGun(new Date());let i=0;HAFTALAR.forEach((h,k)=>{if(h.t<=b)i=k});return i}
 function haftaAraligi(i){const a=new Date(HAFTALAR[i].t+'T12:00:00'),b=new Date(a);b.setDate(b.getDate()+4);return a.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' – '+b.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}
-/* Yayındaki haftalar: Firestore (herkese açık okuma, REST) */
-async function yayinOku(){try{const r=await fetch('https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/'+FB_DOC+'?key='+FB.apiKey,{cache:'no-store'});if(!r.ok)return null;const d=await r.json();const y=d.fields&&d.fields.yayin&&d.fields.yayin.mapValue&&d.fields.yayin.mapValue.fields||{};const o={};Object.keys(y).forEach(ok=>{o[ok]={};const f=(y[ok].mapValue&&y[ok].mapValue.fields)||{};Object.keys(f).forEach(n=>{const v=f[n];o[ok][n]=+(v.integerValue||v.doubleValue||0)||1})});return o}catch(e){return null}}
-const TUS_HTML='<div class="tus"><span style="background:#16a34a">⬆️ İLERİ<small>(yukarı)</small></span><span style="background:#dc2626">⬇️ GERİ<small>(aşağı)</small></span><span style="background:#facc15;color:#1e293b">⬅️ SOL<small>&nbsp;</small></span><span style="background:#2563eb">➡️ SAĞ<small>&nbsp;</small></span><span style="background:#f97316">▶️ BAŞLAT<small>&nbsp;</small></span></div>';
+/* ===== Sürüm 2: okul programları, ders bağlantıları, dinamik okullar ===== */
+const SURUM_SISTEM=2;
+const ARALIK=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+/* Okulun konu sırası. once = bu sistemden önce işlenmiş konular. */
+const PROGRAM_VARSAYILAN={
+ tugcem:{once:[],sira:ARALIK(1,28)},
+ melisa:{once:[6,9,15],sira:[2,1,3,4,7,5,8,10,11,12,13,14,16,17,18,19,20,21,22,23,24,25,26,27,28]}
+};
+function programVarsayilan(ok){const p=PROGRAM_VARSAYILAN[ok];return p?{once:p.once.slice(),sira:p.sira.slice()}:{once:[],sira:ARALIK(1,28)}}
+const FILM={2:['WALL·E (2008)','Genel izleyici · çöp toplayan sevimli robot'],3:['WALL·E (2008)','Genel izleyici · robotun yolculuğu'],4:['Vahşi Robot (The Wild Robot, 2024)','7+ önerilir, izlemeden önce göz atın'],5:['Vahşi Robot (The Wild Robot, 2024)','7+ önerilir, izlemeden önce göz atın']};
+const EV_KAYNAK=[['ScratchJr (tablet uygulaması, ücretsiz)','https://www.scratchjr.org/'],['Code.org (ücretsiz kodlama oyunları)','https://code.org/']];
+function dersBaglantilari(ok,n,ekler){const h=HAFTALAR[n-1],L=[];
+ (ekler||[]).forEach(x=>{if(x&&x.u)L.push({e:x.e||'🎬',t:x.t||'Video',u:x.u,tur:'video'})});
+ h.o.forEach((k,i)=>L.push({e:OYUNLAR[k][0],t:(i===0?'Ders oyunu: ':'Atölye oyunu: ')+OYUNLAR[k][1],u:oyunLink(k),tur:'oyun'}));
+ if(h.d<=2)L.push({e:'🧭',t:'Atölye oyunu: Yön Ustası',u:'yon-ustasi.html',tur:'oyun'});
+ if(h.d>=2)L.push({e:'🤖',t:'Atölye oyunu: Robotun Yolu',u:'robot-yolu.html',tur:'oyun'});
+ L.push({e:'▶️',t:'Konu videosu: '+h.ad,u:'https://www.youtube.com/results?search_query='+encodeURIComponent(h.ad+' okul öncesi'),alt:'YouTube araması · izlemeden önce göz atın',tur:'yt'});
+ if(h.d>=3)L.push({e:'🏠',t:'Evde denemek isterseniz: '+EV_KAYNAK[0][0],u:EV_KAYNAK[0][1],tur:'dis'});
+ const f=FILM[h.d];if(f)L.push({e:'🎬',t:'Film: '+f[0]+' · nerede izlenir?',u:'https://www.justwatch.com/tr/arama?q='+encodeURIComponent(f[0].split(' (')[0]),alt:f[1],tur:'film'});
+ L.push({e:'📄',t:"Dersin PDF'i (veli bülteni + evde etkinlik)",u:pdfLink(ok,n-1),tur:'pdf'});
+ L.push({e:'🌐',t:'Sitemden: Barış Öğretmen çalışmaları',u:SITE,tur:'site'});
+ return L}
+const BAG_RENK={video:'#dc2626',oyun:'#2563eb',yt:'#dc2626',dis:'#16a34a',film:'#7c3aed',pdf:'#f97316',site:'#0891b2'};
+function alanAdi(u){try{return new URL(u,location.href).hostname.replace(/^www\./,'')}catch(e){return ''}}
+function dersListesiHTML(L){return '<div class="bag">'+L.map((x,i)=>`<a class="bg" style="--c:${BAG_RENK[x.tur]||'#2563eb'}" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="bn">${i+1}</span><span class="be">${x.e}</span><span class="bt"><b>${esc(x.t)}</b><small>${esc(x.alt||alanAdi(x.u))}</small></span><span class="ba">Aç ›</span></a>`).join('')+'</div>'}
+function fsDeger(v){if(!v)return null;if('integerValue' in v)return +v.integerValue;if('doubleValue' in v)return v.doubleValue;if('stringValue' in v)return v.stringValue;if('booleanValue' in v)return v.booleanValue;if('nullValue' in v)return null;
+ if(v.arrayValue)return (v.arrayValue.values||[]).map(fsDeger);if(v.mapValue){const o={},f=v.mapValue.fields||{};Object.keys(f).forEach(k=>o[k]=fsDeger(f[k]));return o}return null}
+async function bulutOku(){try{const r=await fetch('https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents/'+FB_DOC+'?key='+FB.apiKey,{cache:'no-store'});if(!r.ok)return null;const d=await r.json();const o={};Object.keys(d.fields||{}).forEach(k=>o[k]=fsDeger(d.fields[k]));return o}catch(e){return null}}
+async function yayinOku(){const b=await bulutOku();return b?(b.yayin||{}):null}
+function okulBilgi(ok,bulut){return OKULLAR[ok]||(bulut&&bulut.okullar&&bulut.okullar[ok])||null}
+function pdfLink(ok,i){return 'pdf/'+(OKULLAR[ok]?ok:'genel')+'-hafta-'+String(i+1).padStart(2,'0')+'.pdf'}
+function onizLink(ok,i,s){return 'pdf/onizleme/'+(OKULLAR[ok]?ok:'genel')+'-hafta-'+String(i+1).padStart(2,'0')+'-'+(s||1)+'.jpg'}
+function okulLink(ok,i){const st=!!OKULLAR[ok];return DEPO+(st?ok+'.html':'okul.html?o='+encodeURIComponent(ok))+(i!=null?(st?'?':'&')+'h='+(i+1):'')}
+const TUS_HTML='<div class="tus"><span style="background:#16a34a">⬆️ İLERİ<small>(yukarı)</small></span><span style="background:#dc2626">⬇️ GERİ<small>(aşağı)</small></span><span style="background:#facc15;color:#1e293b">⬅️ SOL<small>&nbsp;</small></span><span style="background:#2563eb">➡️ SAĞ<small>&nbsp;</small></span><span style="background:#f97316">▶️ BAŞLAT<small>&nbsp;</small></span></div><p class="ip" style="margin:6px 0 0;text-align:center">Tale-Bot’ta SOL ve SAĞ düğmesi robotu olduğu yerde döndürür.</p>';
