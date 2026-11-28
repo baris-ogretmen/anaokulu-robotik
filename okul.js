@@ -1,7 +1,7 @@
 /* Okul sayfası (veli görünümü) · Sürüm 1 */
 (async function(){
 const ok=window.OKUL,O=OKULLAR[ok];document.title=O.ad+' · Robotik ve Kodlama · Barış Öğretmen';
-const P=new URLSearchParams(location.search),hp=+P.get('h')||0;
+const P=new URLSearchParams(location.search);let hp=parseInt(P.get('h'),10);hp=(hp>=1)?Math.min(hp,HAFTALAR.length):0;
 const app=document.getElementById('app');
 function ciz(yayin){
  const yay=new Set(Object.keys(yayin||{}).map(n=>+n-1));

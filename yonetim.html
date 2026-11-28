@@ -53,6 +53,7 @@ const ANAHTAR='anaokulu_yonetim_v1';
 let S;try{S=JSON.parse(localStorage.getItem(ANAHTAR)||'null')}catch(e){}
 S=Object.assign({yayin:{},gonderildi:{},okulAyar:{},okul:'tugcem'},S||{});
 Object.keys(OKULLAR).forEach(k=>{S.yayin[k]=S.yayin[k]||{};S.okulAyar[k]=Object.assign({mudur:'',gun:4,saat:'12:00'},S.okulAyar[k]||{})});
+function telNo(n){let s=String(n||'').replace(/\D/g,'');if(s.length===10)s='90'+s;else if(s.length===11&&s[0]==='0')s='9'+s;return s}
 function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(S))}catch(e){}}
 let db=null,auth=null,KULLANICI=null,BULUT='bağlanıyor',SEKME='plan',GH=null,MESAJ='mudur';
 
@@ -60,7 +61,7 @@ let db=null,auth=null,KULLANICI=null,BULUT='bağlanıyor',SEKME='plan',GH=null,M
 function scriptYukle(u){return new Promise((r,j)=>{const s=document.createElement('script');s.src=u;s.onload=r;s.onerror=j;document.head.appendChild(s)})}
 async function fbBaslat(){try{await scriptYukle('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js');await scriptYukle('https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js');await scriptYukle('https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js');
  if(!firebase.apps.length)firebase.initializeApp(FB);auth=firebase.auth();db=firebase.firestore();
- auth.onAuthStateChanged(u=>{KULLANICI=u;if(u){BULUT='bağlı';buluttanAl()}else if(!S.misafir){BULUT='giriş yok';ciz()}});}catch(e){BULUT='bağlantı yok';ciz()}}
+ auth.onAuthStateChanged(u=>{KULLANICI=u;if(u){BULUT='bağlı';buluttanAl()}else{BULUT=S.misafir?'yalnız bu cihaz':'giriş yok';ciz()}});}catch(e){BULUT='bağlantı yok';ciz()}}
 async function buluttanAl(){try{const d=await db.doc(FB_DOC).get();const y=(d.exists&&d.data().yayin)||{};Object.keys(OKULLAR).forEach(k=>{S.yayin[k]=Object.assign({},S.yayin[k],y[k]||{})});kaydet();BULUT='bağlı'}catch(e){BULUT='okunamadı'}ciz()}
 async function bulutaYaz(ok,n,ekle){if(!db||!KULLANICI){return false}try{const alan={};alan['yayin.'+ok+'.'+n]=ekle?Date.now():firebase.firestore.FieldValue.delete();
  await db.doc(FB_DOC).set({yayin:{}},{merge:true});await db.doc(FB_DOC).update(alan);BULUT='bağlı';return true}catch(e){BULUT='yazılamadı';toast('⚠️ Buluta yazılamadı ('+(e.code||'hata')+'). Bu cihazda kayıtlı; link yine çalışır.');return false}}
@@ -85,7 +86,7 @@ const yayinda=(ok,i)=>!!S.yayin[ok][String(i+1)];
 function sonYayin(ok){let s=-1;HAFTALAR.forEach((_,i)=>{if(yayinda(ok,i))s=i});return s}
 function cPlan(){const ok=S.okul,O=OKULLAR[ok],n=HAFTALAR.filter((_,i)=>yayinda(ok,i)).length,hi=haftaTahmin();let son=0;
  let s=`<div class="kart"><div style="display:flex;gap:12px;align-items:center"><img src="${O.logo}" style="width:56px;height:56px;border-radius:50%" alt=""><div style="flex:1"><h2 style="margin:0">${esc(O.ad)}</h2><div class="ip">Yıllık plan · ${n}/28 hafta işlendi ve yayında</div></div></div><div class="ilerleme" style="margin-top:10px"><i style="width:${n/28*100}%"></i></div>
- <p class="ip" style="margin-bottom:0">"✅ İşledim" deyince o hafta okul sayfasında yayına girer ve müdüre hanıma gidecek kart açılır.</p></div>`;
+ <p class="ip" style="margin-bottom:0">"✅ İşledim" deyince o hafta okul sayfasında yayına girer ve okul müdürüne gidecek kart açılır.</p></div>`;
  HAFTALAR.forEach((h,i)=>{if(h.d!==son){son=h.d;s+=`<div class="dbas" style="--c:${DONEM[h.d][1]}"><i></i>${h.d}. ${DONEM[h.d][0]}</div>`}
   const y=yayinda(ok,i),g=S.gonderildi[ok+'|'+(i+1)];
   s+=`<div class="hs ${y?'yay':''} ${i===hi?'simdi':''}" style="--c:${DONEM[h.d][1]}"><div class="no">${i+1}</div><div class="orta"><b>${esc(h.ad)}</b><small>${haftaAraligi(i)}${i===hi?' · <b style="color:var(--t);display:inline">bu hafta</b>':''} · ${y?'🟢 yayında':'⚪ yayında değil'}${g?' · 📤 gönderildi':''}</small></div>${y?`<button class="kbtn m" onclick="GH=${i};SEKME='gonder';ciz()">📤</button><button class="kbtn g" onclick="geriAl(${i})">↩️</button>`:`<button class="kbtn" onclick="isledim(${i})">✅ İşledim</button>`}</div>`});
@@ -101,33 +102,33 @@ function cGonder(){const ok=S.okul,O=OKULLAR[ok];if(GH==null)GH=sonYayin(ok);if(
  $('#ic').innerHTML=`<div class="kart"><h2>📤 ${esc(O.kisa)} · haftalık gönderim</h2><label class="f">Hafta</label><select class="f" onchange="GH=+this.value;cGonder()">${HAFTALAR.map((h,k)=>`<option value="${k}" ${k===i?'selected':''}>${yayinda(ok,k)?'🟢':'⚪'} ${k+1}. hafta · ${esc(h.ad)}</option>`).join('')}</select>
  ${y?'':`<div class="uyari">⚠️ Bu hafta henüz "işledim" denmedi. Okul sayfasında görünmesi için önce <button class="kbtn" onclick="isledim(${i})">✅ İşledim</button></div>`}${g?`<div class="uyari" style="background:#eff6ff;border-color:#93c5fd">ℹ️ ${new Date(g).toLocaleString('tr-TR')} tarihinde gönderildi olarak işaretli.</div>`:''}
  ${skartHTML(ok,i)}
- <div class="chips" style="justify-content:center"><button class="chip ${MESAJ==='mudur'?'akt':''}" onclick="MESAJ='mudur';cGonder()">👩‍💼 Müdüre hanıma</button><button class="chip ${MESAJ==='veli'?'akt':''}" onclick="MESAJ='veli';cGonder()">👪 Veli grubuna (hazır metin)</button></div>
+ <div class="chips" style="justify-content:center"><button class="chip ${MESAJ==='mudur'?'akt':''}" onclick="MESAJ='mudur';cGonder()">👩‍💼 Okul müdürüne</button><button class="chip ${MESAJ==='veli'?'akt':''}" onclick="MESAJ='veli';cGonder()">👪 Veli grubuna (hazır metin)</button></div>
  <label class="f">WhatsApp metni (istersen düzelt)</label><textarea class="f" id="mt">${esc(mesajMetni(MESAJ,ok,i))}</textarea>
  <div class="btnsira"><button class="btn y" onclick="gonder('wa')">🟢 WhatsApp${MESAJ==='mudur'&&S.okulAyar[ok].mudur?' (müdüre)':''}</button><button class="btn" onclick="gonder('png')">🖼️ Kart görseli</button><button class="btn g" onclick="gonder('kopya')">📋 Kopyala</button></div>
  <div class="btnsira"><a class="btn t" href="${pdfLink(ok,i)}" target="_blank" rel="noopener">📄 Haftanın PDF'i</a><a class="btn g" href="${okulLink(ok,i)}" target="_blank" rel="noopener">👁️ Okul sayfası</a><button class="btn g" onclick="kopyala('${okulLink(ok,i)}','🔗 Link kopyalandı')">🔗 Link</button></div>
  <p class="ip">Gönderince "gönderildi" diye işaretlenir. Kart görselini WhatsApp'ta metinle birlikte paylaşabilirsin.</p></div>`}
 async function kopyala(t,m){try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove()}toast(m||'📋 Kopyalandı')}
 async function gonder(kanal){const ok=S.okul,i=GH,m=$('#mt').value;
- if(kanal==='wa'){const no=MESAJ==='mudur'?String(S.okulAyar[ok].mudur||'').replace(/\D/g,'').replace(/^0/,'90'):'';window.open('https://wa.me/'+no+'?text='+encodeURIComponent(m),'_blank','noopener')}
+ if(kanal==='wa'){const no=MESAJ==='mudur'?telNo(S.okulAyar[ok].mudur):'';window.open('https://wa.me/'+no+'?text='+encodeURIComponent(m),'_blank','noopener')}
  else if(kanal==='kopya')await kopyala(m,'📋 Metin kopyalandı');
  else if(kanal==='png'){try{toast('🖼️ Görsel hazırlanıyor…');if(!window.html2canvas)await scriptYukle('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');const cv=await html2canvas($('#skart'),{backgroundColor:'#ffffff',scale:2,useCORS:true});const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const ad=ok+'-hafta-'+(i+1)+'.png',f=new File([blob],ad,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:m})}catch(e){}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;a.click();toast('🖼️ Kart görseli indirildi')}}catch(e){toast('Görsel yapılamadı (internet?)');return}}
- S.gonderildi[ok+'|'+(i+1)]=Date.now();kaydet()}
+ S.gonderildi[ok+'|'+(i+1)]=Date.now();kaydet();setTimeout(cGonder,300)}
 function cOkul(){const ok=S.okul,O=OKULLAR[ok],A=S.okulAyar[ok];
  $('#ic').innerHTML=`<div class="kart"><div style="display:flex;gap:12px;align-items:center"><img src="${O.logo}" style="width:72px;height:72px;border-radius:50%" alt=""><div><h2 style="margin:0">${esc(O.ad)}</h2><div class="ip">📍 ${esc(O.yer)}</div><a href="https://instagram.com/${O.ig}" target="_blank" rel="noopener">📸 @${O.ig}</a></div></div>
  <div class="btnsira"><a class="btn" href="${okulLink(ok)}" target="_blank" rel="noopener">👁️ Okul sayfasını aç</a><button class="btn g" onclick="kopyala('${okulLink(ok)}','🔗 Okul sayfası linki kopyalandı')">🔗 Linki kopyala</button><button class="btn mor" onclick="tanisma()">👋 Müdüre ilk mesaj</button></div>
- <label class="f">Müdüre hanımın WhatsApp numarası (yalnız bu cihazda saklanır)</label><input class="f" inputmode="tel" placeholder="05xx xxx xx xx" value="${esc(A.mudur)}" onchange="S.okulAyar['${ok}'].mudur=this.value;kaydet();toast('✅ Kaydedildi')">
+ <label class="f">Okul müdürünün WhatsApp numarası (yalnız bu cihazda saklanır)</label><input class="f" inputmode="tel" placeholder="05xx xxx xx xx" value="${esc(A.mudur)}" onchange="S.okulAyar['${ok}'].mudur=this.value;kaydet();toast('✅ Kaydedildi')">
  <label class="f">Ders günü</label><select class="f" onchange="S.okulAyar['${ok}'].gun=+this.value;kaydet()">${['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'].map((g,k)=>`<option value="${k}" ${k===A.gun?'selected':''}>${g}</option>`).join('')}</select>
  <label class="f">Saat</label><input class="f" value="${esc(A.saat)}" onchange="S.okulAyar['${ok}'].saat=this.value;kaydet()">
  <p class="ip">Okulun adı, amblemi ve Instagram hesabı okul sayfasında görünür. Yeni okul eklemek için Claude'a söylemen yeter (amblem ve Instagram adıyla).</p></div>`}
 function tanisma(){const ok=S.okul,O=OKULLAR[ok];const m=`Merhaba Müdürüm 🌟\n\nRobotik ve Kodlama dersimiz için ${O.ad}'na özel bir veli sayfası hazırladım:\n${okulLink(ok)}\n\nSayfada okulumuzun amblemi ve Instagram hesabı, her hafta işlediğimiz konu, kazanım, evde 5 dakikalık oyun, haftanın PDF'i (bülten + evde etkinlik) ve çocuklarımızın oynayabileceği oyunlar yer alıyor. Her hafta dersten sonra size kısa bir kart göndereceğim; veli gruplarımıza iletebilirsiniz.\n\nSaygılarımla,\nBarış Öğretmen · ${telYaz(WHATSAPP)}`;
- $('#modIc').innerHTML=`<h2 style="margin-top:0">👋 Müdüre ilk mesaj</h2><textarea class="f" id="tm">${esc(m)}</textarea><div class="btnsira"><button class="btn y" onclick="window.open('https://wa.me/'+(String(S.okulAyar['${ok}'].mudur||'').replace(/\\D/g,'').replace(/^0/,'90'))+'?text='+encodeURIComponent($('#tm').value),'_blank','noopener')">🟢 WhatsApp</button><button class="btn g" onclick="kopyala($('#tm').value)">📋 Kopyala</button><button class="btn g" onclick="$('#mod').classList.remove('ac')">Kapat</button></div>`;$('#mod').classList.add('ac')}
+ $('#modIc').innerHTML=`<h2 style="margin-top:0">👋 Müdüre ilk mesaj</h2><textarea class="f" id="tm">${esc(m)}</textarea><div class="btnsira"><button class="btn y" onclick="window.open('https://wa.me/'+telNo(S.okulAyar['${ok}'].mudur)+'?text='+encodeURIComponent($('#tm').value),'_blank','noopener')">🟢 WhatsApp</button><button class="btn g" onclick="kopyala($('#tm').value)">📋 Kopyala</button><button class="btn g" onclick="$('#mod').classList.remove('ac')">Kapat</button></div>`;$('#mod').classList.add('ac')}
 $('#mod').addEventListener('click',e=>{if(e.target.id==='mod')e.target.classList.remove('ac')});
 function cAyar(){$('#ic').innerHTML=`<div class="kart"><h2>⚙️ Ayarlar</h2><p>Hesap: <b>${KULLANICI?esc(KULLANICI.email):'Girişsiz (yalnız bu cihaz)'}</b> · Bulut: ${esc(BULUT)}</p>
  <div class="btnsira"><button class="btn g" onclick="yedekAl()">⬇️ Yedek al</button><label class="btn g">⬆️ Yedekten yükle<input type="file" accept=".json" hidden onchange="yedekYukle(this.files[0])"></label><button class="btn k" onclick="cikis()">Çıkış</button></div>
  <h3>🔗 Bağlantılar</h3><div class="oyunlar">${Object.keys(OKULLAR).map(k=>`<a href="${okulLink(k)}" target="_blank"><span>🏫</span>${esc(OKULLAR[k].kisa)} sayfası</a>`).join('')}<a href="index.html" target="_blank"><span>🏠</span>Tanıtım sayfası</a><a href="dev-taslar.html" target="_blank"><span>♜</span>Dev Taşlar</a><a href="${SITE}" target="_blank"><span>🌐</span>Sitem</a></div>
  <p class="ip" style="margin-top:14px">Yönetici Paneli · Sürüm ${SURUM} · Yayın bilgisi: Firestore ${esc(FB_DOC)} (yalnız hafta numaraları; kişisel veri yok)</p></div>`}
 function yedekAl(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='anaokulu-yonetim-yedek.json';a.click()}
-function yedekYukle(f){if(!f)return;f.text().then(t=>{try{const y=JSON.parse(t);if(!y.yayin)throw 0;S=Object.assign(S,y);kaydet();toast('✅ Yedek yüklendi');ciz()}catch(e){toast('Bu dosya yedek değil')}})}
+function yedekYukle(f){if(!f)return;f.text().then(t=>{try{const y=JSON.parse(t);if(!y.yayin)throw 0;S=Object.assign(S,y);Object.keys(OKULLAR).forEach(k=>{S.yayin[k]=S.yayin[k]||{};S.okulAyar[k]=Object.assign({mudur:'',gun:4,saat:'12:00'},S.okulAyar[k]||{})});kaydet();toast('✅ Yedek yüklendi');ciz()}catch(e){toast('Bu dosya yedek değil')}})}
 ciz();fbBaslat();
 </script></body></html>
