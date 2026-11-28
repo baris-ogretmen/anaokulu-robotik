@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Görev Kartı · Robot Matları · Barış Öğretmen</title>
+<meta name="description" content="Tale-Bot görev kartları: QR ile kartı aç, robotun çözüm yolunu adım adım izle ya da tahmin et.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#16a34a;--k:#dc2626;--s:#facc15;--m:#2563eb;--t:#f97316;--mor:#7c3aed;--ink:#1e293b;--soluk:#64748b;--zemin:#f6f7fb}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'ABeeZee',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--zemin);line-height:1.45;-webkit-tap-highlight-color:transparent;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,.bl,button{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800}
+button{font-size:inherit;cursor:pointer;border:0;color:inherit}
+a{color:var(--m)}
+.renk{display:flex;height:6px}.renk i{flex:1}
+header{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;box-shadow:0 2px 10px #0f172a10;flex-wrap:wrap}
+header .ev{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:17px;min-height:48px}
+header .bosluk{flex:1}
+.kb{min-height:48px;min-width:48px;border-radius:14px;background:#e2e8f0;padding:6px 12px;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.kb[aria-pressed="true"]{background:var(--mor);color:#fff}
+main{flex:1;width:100%;max-width:1500px;margin:0 auto;padding:12px}
+.ust{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.yildiz{color:#f59e0b;font-size:22px;letter-spacing:-2px}
+.tema{color:#fff;border-radius:10px;padding:2px 10px;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800}
+.no{font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;color:var(--soluk)}
+h1{margin:4px 0 2px;font-size:clamp(26px,4.2vw,46px);line-height:1.1}
+.alt{color:var(--soluk);margin:0 0 8px}
+.duzen{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.duzen{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start}}
+.kart{background:#fff;border-radius:22px;padding:12px;box-shadow:0 2px 12px #0f172a12}
+#harita{width:100%;height:auto;display:block;max-height:calc(100vh - 210px)}
+.bilgi{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;color:#334155;margin-top:6px}
+.durum{min-height:44px;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:22px;text-align:center;padding:4px;border-radius:14px}
+.durum.iyi{background:#dcfce7;color:#166534}.durum.kotu{background:#fee2e2;color:#991b1b}
+.dizi{display:flex;flex-wrap:wrap;gap:8px;min-height:84px;align-items:center;padding:6px 0}
+.kk{width:64px;height:74px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;transition:transform .2s,box-shadow .2s;color:#fff}
+.kk svg{width:40px;height:40px}
+.kk b{font-family:'Baloo 2',system-ui,sans-serif;font-size:12.5px;line-height:1}
+.kk i{position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-style:normal;display:flex;align-items:center;justify-content:center}
+.kk.su{transform:scale(1.18);box-shadow:0 0 0 4px #fff,0 0 0 8px var(--ink)}
+.kk.bitti{opacity:.45}
+.kk.gizli{background:#cbd5e1!important;color:#475569}
+.kk.gizli svg{opacity:0}
+.kk.gizli::after{content:"?";position:absolute;font-family:'Baloo 2',system-ui,sans-serif;font-weight:800;font-size:34px;top:6px}
+.kk.ileri{background:var(--y)}.kk.geri{background:var(--k)}.kk.sol{background:var(--s);color:#3b2a00}.kk.sag{background:var(--m)}.kk.basla{background:var(--t)}
+.dugmeler{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+.b{min-height:64px;border-radius:18px;font-size:20px;padding:8px 12px;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;line-height:1.1}
+.b:disabled{opacity:.45;cursor:default}
+.b.oyna{background:var(--t)}.b.adim{background:var(--m)}.b.bas{background:#e2e8f0;color:var(--ink)}.b.tahmin{background:var(--mor)}
+.palet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.palet button{min-height:84px;border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:19px;line-height:1}
+.palet button small{font-family:'ABeeZee';font-weight:400;font-size:12px;margin-top:2px}
+.palet svg{width:36px;height:36px}
+.palet .ileri{background:var(--y)}.palet .geri{background:var(--k)}.palet .sol{background:var(--s);color:#3b2a00}.palet .sag{background:var(--m)}
+.not{font-size:14px;color:var(--soluk);margin:8px 2px 0}
+.gizle{display:none!important}
+.liste h2{margin:18px 0 8px;font-size:24px}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lk a{background:#fff;border-radius:16px;padding:10px 12px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px #0f172a10;min-height:72px;border-left:8px solid}
+.lk a b{font-family:'Baloo 2',system-ui,sans-serif;display:block;font-size:17px;line-height:1.15}
+.lk a span{font-size:13px;color:var(--soluk)}
+.uyari{background:#fef3c7;border-radius:14px;padding:12px 14px;font-size:17px}
+footer{text-align:center;font-size:12px;color:var(--soluk);padding:10px 10px 16px}
+footer a{color:var(--soluk)}
+#cbBadge{display:none;position:fixed;bottom:8px;left:8px;background:var(--mor);color:#fff;border-radius:10px;padding:2px 8px;font-size:12px;z-index:5}
+/* Çocuk Boyu: daha büyük, kontroller altta */
+body.cocukBoyu #cbBadge{display:block}
+body.cocukBoyu .b{min-height:84px;font-size:24px}
+body.cocukBoyu .palet button{min-height:104px;font-size:23px}
+body.cocukBoyu .kk{width:76px;height:88px}
+body.cocukBoyu .kontrol{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+body.cocukBoyu .duzen{display:flex;flex-direction:column}
+body.cocukBoyu .haritaKart{order:1}body.cocukBoyu .kontrol{order:2}
+body.cocukBoyu .alt,body.cocukBoyu .bilgi,body.cocukBoyu .not{display:none}
+body.cocukBoyu #harita{max-height:62vh}
+@media (prefers-reduced-motion:reduce){.kk{transition:none}}
+</style>
+</head>
+<body>
+<span id="cbBadge">Çocuk Boyu</span>
+<div class="renk"><i style="background:#16a34a"></i><i style="background:#dc2626"></i><i style="background:#facc15"></i><i style="background:#2563eb"></i><i style="background:#f97316"></i></div>
+<header>
+ <a class="ev" href="https://baris-ogretmen.github.io/anaokulu-robotik/">🏠 Robotik Kodlama</a>
+ <span class="bosluk"></span>
+ <button class="kb" id="onceki" aria-label="Önceki kart">◀</button>
+ <button class="kb" id="tum">🗂️ Kartlar</button>
+ <button class="kb" id="sonraki" aria-label="Sonraki kart">▶</button>
+ <button class="kb" id="cb" aria-pressed="false" title="Çocuk Boyu: büyük düğmeler, kontroller altta">🧒 Çocuk Boyu</button>
+</header>
+<main id="ana"></main>
+<footer><a href="https://baris-ogretmen.github.io/anaokulu-robotik/">Ana sayfa</a> · Barış Öğretmen · <a href="https://baris-ogretmen.github.io/site-1/">baris-ogretmen.github.io/site-1</a></footer>
+<script id="veri" type="application/json">{"surum":1,"aciklama":"Robot Matları ve Görev Kartları — Barış Öğretmen. Koordinat: A–D soldan sağa, 1–4 aşağıdan yukarıya. yon: y=yukarı s=sağ a=aşağı l=sol.","url":"https://baris-ogretmen.github.io/anaokulu-robotik/gorev.html?k=","temalar":{"ciftlik":{"ad":"Çiftlik","renk":"#65a30d","acik":"#f3fae6","kareler":[["A4","Ahır","AHIR"],["B4","Buğday","🌾"],["C4","Elma ağacı","ELMA"],["D4","Ayçiçeği","🌻"],["A3","İnek","🐄"],["B3","Koyun","🐑"],["C3","At","🐴"],["D3","Keçi","🐐"],["A2","Tavuk","🐔"],["B2","Civciv","🐥"],["C2","Ördek","🦆"],["D2","Köpek","🐕"],["A1","Traktör","🚜"],["B1","Havuç","🥕"],["C1","Mısır","🌽"],["D1","Çiftlik evi","🏡"]]},"orman":{"ad":"Orman","renk":"#0f766e","acik":"#ecfdf8","kareler":[["A4","Ağaç","🌲"],["B4","Baykuş","🦉"],["C4","Ayı","🐻"],["D4","Çadır","⛺"],["A3","Sincap","🐿"],["B3","Palamut","🌰"],["C3","Göl","GOL"],["D3","Kuş","🐦"],["A2","Mantar","🍄"],["B2","Kirpi","🦔"],["C2","Kelebek","🦋"],["D2","Geyik","🦌"],["A1","Kütük","🪵"],["B1","Tavşan","🐇"],["C1","Çiçek","🌼"],["D1","Tilki","🦊"]]},"sehir":{"ad":"Şehir","renk":"#7c3aed","acik":"#f5f3ff","kareler":[["A4","Okul","🏫"],["B4","Kütüphane","📚"],["C4","Hastane","🏥"],["D4","Cami","🕌"],["A3","Ev","🏠"],["B3","Park","🛝"],["C3","Fırın","🍞"],["D3","Market","🏪"],["A2","Otobüs durağı","🚏"],["B2","Trafik lambası","🚦"],["C2","İtfaiye","🚒"],["D2","Postane","🏤"],["A1","Bisiklet","🚲"],["B1","Taksi","🚕"],["C1","Dondurmacı","🍦"],["D1","Polis","🚓"]]}},"gorevler":[{"k":1,"seviye":1,"tema":"ciftlik","baslik":"İneğe git!","bas":"A1","yon":"y","hedefler":["A3"],"engeller":[],"cozum":["ileri","ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["İnek"],"iz":["A1","A2","A3"],"sonYon":"y"},{"k":2,"seviye":1,"tema":"ciftlik","baslik":"Civcive git!","bas":"B1","yon":"y","hedefler":["B2"],"engeller":[],"cozum":["ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Civciv"],"iz":["B1","B2"],"sonYon":"y"},{"k":3,"seviye":1,"tema":"orman","baslik":"Göle git!","bas":"C1","yon":"y","hedefler":["C3"],"engeller":[],"cozum":["ileri","ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Göl"],"iz":["C1","C2","C3"],"sonYon":"y"},{"k":4,"seviye":1,"tema":"orman","baslik":"Geri git, kirpiyi bul!","bas":"B3","yon":"y","hedefler":["B2"],"engeller":[],"cozum":["geri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Kirpi"],"iz":["B3","B2"],"sonYon":"y"},{"k":5,"seviye":1,"tema":"sehir","baslik":"Okula git!","bas":"A1","yon":"y","hedefler":["A4"],"engeller":[],"cozum":["ileri","ileri","ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Okul"],"iz":["A1","A2","A3","A4"],"sonYon":"y"},{"k":6,"seviye":1,"tema":"sehir","baslik":"Parka git!","bas":"B1","yon":"y","hedefler":["B3"],"engeller":[],"cozum":["ileri","ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Park"],"iz":["B1","B2","B3"],"sonYon":"y"},{"k":7,"seviye":1,"tema":"ciftlik","baslik":"Geri geri mısıra!","bas":"C3","yon":"y","hedefler":["C1"],"engeller":[],"cozum":["geri","geri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Mısır"],"iz":["C3","C2","C1"],"sonYon":"y"},{"k":8,"seviye":1,"tema":"orman","baslik":"Dön ve tavşana git!","bas":"A1","yon":"y","hedefler":["B1"],"engeller":[],"cozum":["sag","ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Tavşan"],"iz":["A1","B1"],"sonYon":"s"},{"k":9,"seviye":1,"tema":"sehir","baslik":"Dön, dondurmacıya git!","bas":"D1","yon":"y","hedefler":["C1"],"engeller":[],"cozum":["sol","ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Dondurmacı"],"iz":["D1","C1"],"sonYon":"l"},{"k":10,"seviye":1,"tema":"ciftlik","baslik":"Koyuna git!","bas":"A2","yon":"y","hedefler":["B3"],"engeller":[],"cozum":["ileri","sag","ileri"],"cizim":null,"alt":"Sen robot ol! Önce sen yürü, sonra robotu kodla.","hedefAd":["Koyun"],"iz":["A2","A3","B3"],"sonYon":"s"},{"k":11,"seviye":2,"tema":"orman","baslik":"Palamudu bul!","bas":"A1","yon":"y","hedefler":["B3"],"engeller":[],"cozum":["ileri","ileri","sag","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Palamut"],"iz":["A1","A2","A3","B3"],"sonYon":"s"},{"k":12,"seviye":2,"tema":"sehir","baslik":"İtfaiyeye git!","bas":"A1","yon":"y","hedefler":["C2"],"engeller":[],"cozum":["ileri","sag","ileri","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["İtfaiye"],"iz":["A1","A2","B2","C2"],"sonYon":"s"},{"k":13,"seviye":2,"tema":"ciftlik","baslik":"Evden civcive!","bas":"D1","yon":"y","hedefler":["B2"],"engeller":[],"cozum":["ileri","sol","ileri","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Civciv"],"iz":["D1","D2","C2","B2"],"sonYon":"l"},{"k":14,"seviye":2,"tema":"orman","baslik":"Tilkiden mantara!","bas":"D1","yon":"l","hedefler":["A2"],"engeller":[],"cozum":["ileri","ileri","ileri","sag","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Mantar"],"iz":["D1","C1","B1","A1","A2"],"sonYon":"y"},{"k":15,"seviye":2,"tema":"sehir","baslik":"Markete git!","bas":"A3","yon":"y","hedefler":["D3"],"engeller":[],"cozum":["sag","ileri","ileri","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Market"],"iz":["A3","B3","C3","D3"],"sonYon":"s"},{"k":16,"seviye":2,"tema":"ciftlik","baslik":"Elmayı topla!","bas":"B2","yon":"y","hedefler":["C4"],"engeller":[],"cozum":["ileri","ileri","sag","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Elma ağacı"],"iz":["B2","B3","B4","C4"],"sonYon":"s"},{"k":17,"seviye":2,"tema":"orman","baslik":"Geyiğe git!","bas":"C1","yon":"y","hedefler":["D2"],"engeller":[],"cozum":["ileri","sag","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Geyik"],"iz":["C1","C2","D2"],"sonYon":"s"},{"k":18,"seviye":2,"tema":"sehir","baslik":"Kütüphaneye git!","bas":"D2","yon":"l","hedefler":["B4"],"engeller":[],"cozum":["ileri","ileri","sag","ileri","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Kütüphane"],"iz":["D2","C2","B2","B3","B4"],"sonYon":"y"},{"k":19,"seviye":2,"tema":"ciftlik","baslik":"Ahırdan havuca!","bas":"A4","yon":"a","hedefler":["B1"],"engeller":[],"cozum":["ileri","ileri","ileri","sol","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Havuç"],"iz":["A4","A3","A2","A1","B1"],"sonYon":"s"},{"k":20,"seviye":2,"tema":"orman","baslik":"Baykuştan kelebeğe!","bas":"B4","yon":"s","hedefler":["C2"],"engeller":[],"cozum":["ileri","sag","ileri","ileri"],"cizim":null,"alt":"Robotun baktığı yöne dikkat! Komutları sırayla diz.","hedefAd":["Kelebek"],"iz":["B4","C4","C3","C2"],"sonYon":"a"},{"k":21,"seviye":3,"tema":"ciftlik","baslik":"Elmayı topla, sonra eve dön","bas":"D1","yon":"y","hedefler":["C4","D1"],"engeller":[],"cozum":["ileri","ileri","ileri","sol","ileri","geri","sol","ileri","ileri","ileri"],"cizim":null,"alt":"Önce 1, sonra 2 numaraya git.","hedefAd":["Elma ağacı","Çiftlik evi"],"iz":["D1","D2","D3","D4","C4","D4","D3","D2","D1"],"sonYon":"a"},{"k":22,"seviye":3,"tema":"orman","baslik":"Taşı dolaş, ağaca git!","bas":"A1","yon":"y","hedefler":["A4"],"engeller":["A3"],"cozum":["sag","ileri","sol","ileri","ileri","ileri","sol","ileri"],"cizim":null,"alt":"Taşın üstünden geçilmez. Etrafından dolaş.","hedefAd":["Ağaç"],"iz":["A1","B1","B2","B3","B4","A4"],"sonYon":"l"},{"k":23,"seviye":3,"tema":"sehir","baslik":"Engeli dolaş, postaneye!","bas":"A2","yon":"s","hedefler":["D2"],"engeller":["C2"],"cozum":["ileri","sol","ileri","sag","ileri","ileri","sag","ileri"],"cizim":null,"alt":"Taşın üstünden geçilmez. Etrafından dolaş.","hedefAd":["Postane"],"iz":["A2","B2","B3","C3","D3","D2"],"sonYon":"a"},{"k":24,"seviye":3,"tema":"sehir","baslik":"Robotla kare çiz","bas":"B2","yon":"y","hedefler":["B2"],"engeller":[],"cozum":["ileri","sag","ileri","sag","ileri","sag","ileri","sag"],"cizim":["B2","B3","C3","C2","B2"],"alt":"Robotun yolu bir şekil çizsin. Kesik çizgiyi izle.","hedefAd":["Trafik lambası"],"iz":["B2","B3","C3","C2","B2"],"sonYon":"y"},{"k":25,"seviye":3,"tema":"orman","baslik":"Robotla L harfi çiz","bas":"A4","yon":"a","hedefler":["C1"],"engeller":[],"cozum":["ileri","ileri","ileri","sol","ileri","ileri"],"cizim":["A4","A3","A2","A1","B1","C1"],"alt":"Robotun yolu bir şekil çizsin. Kesik çizgiyi izle.","hedefAd":["Çiçek"],"iz":["A4","A3","A2","A1","B1","C1"],"sonYon":"s"},{"k":26,"seviye":3,"tema":"ciftlik","baslik":"Taşlara dikkat, ayçiçeğine!","bas":"A1","yon":"y","hedefler":["D4"],"engeller":["A3","C1"],"cozum":["ileri","sag","ileri","ileri","ileri","sol","ileri","ileri"],"cizim":null,"alt":"Taşın üstünden geçilmez. Etrafından dolaş.","hedefAd":["Ayçiçeği"],"iz":["A1","A2","B2","C2","D2","D3","D4"],"sonYon":"y"},{"k":27,"seviye":3,"tema":"sehir","baslik":"Ekmek al, eve dön","bas":"A3","yon":"s","hedefler":["C3","A3"],"engeller":[],"cozum":["ileri","ileri","geri","geri"],"cizim":null,"alt":"Önce 1, sonra 2 numaraya git.","hedefAd":["Fırın","Ev"],"iz":["A3","B3","C3","B3","A3"],"sonYon":"s"},{"k":28,"seviye":3,"tema":"orman","baslik":"Palamudu al, ağaca dön","bas":"A3","yon":"s","hedefler":["B3","A4"],"engeller":[],"cozum":["ileri","geri","sol","ileri"],"cizim":null,"alt":"Önce 1, sonra 2 numaraya git.","hedefAd":["Palamut","Ağaç"],"iz":["A3","B3","A3","A4"],"sonYon":"y"},{"k":29,"seviye":3,"tema":"sehir","baslik":"Engelleri dolaş, hastaneye!","bas":"A1","yon":"y","hedefler":["C4"],"engeller":["A3","C2"],"cozum":["sag","ileri","sol","ileri","ileri","ileri","sag","ileri"],"cizim":null,"alt":"Taşın üstünden geçilmez. Etrafından dolaş.","hedefAd":["Hastane"],"iz":["A1","B1","B2","B3","B4","C4"],"sonYon":"s"},{"k":30,"seviye":3,"tema":"ciftlik","baslik":"Robotla büyük kare çiz","bas":"A1","yon":"y","hedefler":["A1"],"engeller":[],"cozum":["ileri","ileri","sag","ileri","ileri","sag","ileri","ileri","sag","ileri","ileri","sag"],"cizim":["A1","A2","A3","B3","C3","C2","C1","B1","A1"],"alt":"Robotun yolu bir şekil çizsin. Kesik çizgiyi izle.","hedefAd":["Traktör"],"iz":["A1","A2","A3","B3","C3","C2","C1","B1","A1"],"sonYon":"y"}]}</script>
+<script>
+"use strict";
+const V = JSON.parse(document.getElementById('veri').textContent);
+const G = V.gorevler, T = V.temalar;
+const K = { ileri: { ad: 'İLERİ', alt: '(yukarı)' }, geri: { ad: 'GERİ', alt: '(aşağı)' }, sol: { ad: 'SOL', alt: 'yerinde döner' }, sag: { ad: 'SAĞ', alt: 'yerinde döner' }, basla: { ad: 'BAŞLAT', alt: '' } };
+const YON_AD = { y: 'yukarı ↑', s: 'sağa →', a: 'aşağı ↓', l: 'sola ←' };
+const YD = { y: 0, s: 90, a: 180, l: 270 }, YL = ['y', 's', 'a', 'l'], ADIM = { y: [0, 1], s: [1, 0], a: [0, -1], l: [-1, 0] };
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// ---- Çocuk Boyu ----
+function cbUygula(a) { document.body.classList.toggle('cocukBoyu', a); $('#cb').setAttribute('aria-pressed', a ? 'true' : 'false'); }
+let cbAcik = false; try { cbAcik = localStorage.getItem('zirve_cocuk_boyu') === '1'; } catch (e) {}
+cbUygula(cbAcik);
+$('#cb').onclick = () => { cbAcik = !cbAcik; try { localStorage.setItem('zirve_cocuk_boyu', cbAcik ? '1' : '0'); } catch (e) {} cbUygula(cbAcik); };
+
+// ---- çizimler ----
+function okSVG(tip, renk = '#fff', kenar = null) {
+  const kalin = (d, w) => (kenar ? `<path d="${d}" fill="none" stroke="${kenar}" stroke-width="${w + 7}" stroke-linecap="round" stroke-linejoin="round"/>` : '') + `<path d="${d}" fill="none" stroke="${renk}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const dolu = d => `<path d="${d}" fill="${renk}" ${kenar ? `stroke="${kenar}" stroke-width="4" stroke-linejoin="round"` : ''}/>`;
+  let ic = '';
+  if (tip === 'ileri') ic = dolu('M50 8 L88 48 H64 V92 H36 V48 H12 Z');
+  else if (tip === 'geri') ic = dolu('M50 92 L88 52 H64 V8 H36 V52 H12 Z');
+  else if (tip === 'sag') ic = kalin('M30 90 V52 Q30 30 52 30 H62', 17) + dolu('M60 8 L94 30 L60 52 Z');
+  else if (tip === 'sol') ic = kalin('M70 90 V52 Q70 30 48 30 H38', 17) + dolu('M40 8 L6 30 L40 52 Z');
+  else if (tip === 'basla') ic = dolu('M28 12 L86 50 L28 88 Z');
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${ic}</svg>`;
+}
+const emo = (e, x, y, s, op = 1) => `<text x="${x + s / 2}" y="${y + s * .86}" font-size="${s * .88}" text-anchor="middle" opacity="${op}">${e}</text>`;
+function art(kod, x, y, s, op) {
+  const k = s / 100, g = ic => `<g transform="translate(${x} ${y}) scale(${k})" opacity="${op}">${ic}</g>`;
+  if (kod === 'AHIR') return g(`<path d="M6 92 H94" stroke="#65a30d" stroke-width="4" stroke-linecap="round"/><rect x="16" y="42" width="68" height="49" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/><polygon points="9,46 50,14 91,46" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3" stroke-linejoin="round"/><rect x="43" y="29" width="14" height="11" fill="#fef3c7" stroke="#7f1d1d" stroke-width="2.5"/><rect x="35" y="57" width="30" height="34" fill="#fff" stroke="#7f1d1d" stroke-width="3"/><path d="M35 57 L65 91 M65 57 L35 91" stroke="#7f1d1d" stroke-width="3"/>`);
+  if (kod === 'GOL') return g(`<path d="M14 40 V20 M20 42 V14 M10 44 V26" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/><ellipse cx="20" cy="18" rx="3.5" ry="7" fill="#92400e"/><ellipse cx="14" cy="24" rx="3" ry="6" fill="#92400e"/><ellipse cx="52" cy="60" rx="44" ry="28" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/><path d="M24 56 q6 -6 12 0 t12 0 M50 70 q6 -6 12 0 t12 0 M58 48 q5 -5 10 0" stroke="#0284c7" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M72 66 a9 7 0 1 1 1 0 z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>`);
+  if (kod === 'ELMA') return emo('🌳', x, y, s, op) + emo('🍎', x + s * .28, y + s * .22, s * .2, op) + emo('🍎', x + s * .55, y + s * .3, s * .2, op);
+  return emo(kod, x, y, s, op);
+}
+const robotG = () => `<polygon points="0,-50 -15,-31 15,-31" fill="#f97316" stroke="#9a3412" stroke-width="2.5" stroke-linejoin="round"/><rect x="-27" y="-27" width="54" height="54" rx="16" fill="#fff" stroke="#334155" stroke-width="5"/><circle cx="-10" cy="-10" r="6.5" fill="#1e293b"/><circle cx="10" cy="-10" r="6.5" fill="#1e293b"/><circle cx="-8" cy="-12" r="2" fill="#fff"/><circle cx="12" cy="-12" r="2" fill="#fff"/><path d="M-10 9 Q0 17 10 9" stroke="#334155" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+
+const L = 30, TP = 4, C = 100;
+const k2p = h => [h.charCodeAt(0) - 65, +h[1] - 1];
+const p2k = (x, y) => String.fromCharCode(65 + x) + (y + 1);
+const merkez = (x, y) => [L + x * C + C / 2, TP + (3 - y) * C + C / 2];
+
+function haritaSVG(g) {
+  const t = T[g.tema]; let s = '';
+  const xy = h => { const [x, y] = k2p(h); return [L + x * C, TP + (3 - y) * C]; };
+  for (const [h, ad, kod] of t.kareler) {
+    const [x, y] = xy(h);
+    s += `<rect x="${x}" y="${y}" width="${C}" height="${C}" fill="${t.acik}" stroke="${t.renk}" stroke-width="3"/>`;
+    s += art(kod, x + 22, y + 12, 56, .6);
+    s += `<text x="${x + 6}" y="${y + 17}" font-size="14" fill="${t.renk}">${h}</text><text x="${x + C / 2}" y="${y + C - 7}" font-size="12" text-anchor="middle" fill="#334155" font-family="'Baloo 2', system-ui, sans-serif" font-weight="800">${esc(ad)}</text>`;
+    if (g.engeller.includes(h)) s += `<rect x="${x + 4}" y="${y + 4}" width="${C - 8}" height="${C - 8}" rx="10" fill="#e5e7eb" stroke="#475569" stroke-width="4" stroke-dasharray="10 6"/>${emo('🪨', x + 18, y + 14, 64)}<text x="${x + C / 2}" y="${y + C - 8}" font-size="13" text-anchor="middle" fill="#334155" font-family="'Baloo 2', system-ui, sans-serif" font-weight="800">ENGEL</text>`;
+  }
+  for (let i = 0; i < 4; i++) s += `<text x="${L + i * C + C / 2}" y="${TP + 4 * C + 24}" font-size="20" text-anchor="middle" fill="#334155" font-family="'Baloo 2', system-ui, sans-serif" font-weight="800">${String.fromCharCode(65 + i)}</text><text x="${L / 2}" y="${TP + i * C + C / 2 + 7}" font-size="20" text-anchor="middle" fill="#334155" font-family="'Baloo 2', system-ui, sans-serif" font-weight="800">${4 - i}</text>`;
+  if (g.cizim) s += `<polyline points="${g.cizim.map(h => merkez(...k2p(h)).join(',')).join(' ')}" fill="none" stroke="#7c3aed" stroke-width="9" stroke-dasharray="16 10" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`;
+  else g.hedefler.forEach((h, i) => {
+    const [x, y] = xy(h);
+    if (h !== g.bas) s += `<rect x="${x + 5}" y="${y + 5}" width="${C - 10}" height="${C - 10}" rx="12" fill="none" stroke="#f59e0b" stroke-width="8"/>${emo('⭐', x + C - 40, y + 4, 34)}`;
+    if (g.hedefler.length > 1) s += `<circle cx="${x + 20}" cy="${y + C - 20}" r="15" fill="#f59e0b"/><text x="${x + 20}" y="${y + C - 13}" font-size="20" text-anchor="middle" fill="#fff" font-family="'Baloo 2', system-ui, sans-serif" font-weight="800">${i + 1}</text>`;
+  });
+  const [bx, by] = xy(g.bas);
+  s += `<rect x="${bx + 4}" y="${by + 4}" width="${C - 8}" height="${C - 8}" rx="12" fill="none" stroke="#f97316" stroke-width="5" stroke-dasharray="8 6"/>`;
+  s += `<polyline id="iz" points="" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+  s += `<g id="robot">${robotG()}</g>`;
+  return `<svg id="harita" viewBox="0 0 ${L + 4 * C + 4} ${TP + 4 * C + 30}" role="img" aria-label="${esc(t.ad)} matı, 4 x 4 harita">${s}</svg>`;
+}
+
+// ---- liste ----
+function liste(uyari) {
+  document.title = 'Görev Kartları · Robot Matları · Barış Öğretmen';
+  const ad = ['', '★ Beden ve yön', '★★ Robotla 3–5 komut', '★★★ Engel, iki hedef, çizim'];
+  let h = uyari ? `<p class="uyari">${uyari}</p>` : '';
+  h += `<h1>Görev Kartları</h1><p class="alt">Kartın QR kodunu tara ya da aşağıdan bir kart seç. Tale-Bot: İLERİ (yukarı) ve GERİ (aşağı) bir kare gider; SOL / SAĞ yerinde döner.</p><div class="liste">`;
+  for (const sv of [1, 2, 3]) h += `<h2>${ad[sv]}</h2><div class="lk">${G.filter(g => g.seviye === sv).map(g => `<a href="?k=${g.k}" style="border-color:${T[g.tema].renk}"><span>Kart ${g.k} · ${T[g.tema].ad}</span><b>${esc(g.baslik)}</b></a>`).join('')}</div>`;
+  $('#ana').innerHTML = h + '</div>';
+  $('#onceki').disabled = $('#sonraki').disabled = true;
+}
+
+// ---- kart sayfası ----
+let g, durum, oynuyor = false, adimNo = 0, tahmin = false, benim = [], iz = [];
+const kkHTML = (c, n, cls = '') => `<div class="kk ${c} ${cls}" data-i="${n}">${n ? `<i>${n}</i>` : ''}${okSVG(c === 'basla' ? 'basla' : c, '#fff', c === 'sol' ? '#5b4500' : null)}<b>${K[c].ad}</b></div>`;
+function kart(n) {
+  g = G.find(x => x.k === n);
+  const t = T[g.tema];
+  document.title = `Kart ${g.k}: ${g.baslik} · Robot Matları`;
+  const hedef = g.cizim ? 'Şekli çiz, başladığın yerde bitir' : g.hedefAd.map((a, i) => (g.hedefler.length > 1 ? (i + 1) + '. ' : '') + a + ' (' + g.hedefler[i] + ')').join(' → ');
+  $('#ana').innerHTML = `
+<div class="ust"><span class="yildiz">${'★'.repeat(g.seviye)}${'☆'.repeat(3 - g.seviye)}</span><span class="tema" style="background:${t.renk}">${esc(t.ad)} matı</span><span class="no">Kart ${g.k} / ${G.length}</span></div>
+<h1>${esc(g.baslik)}</h1><p class="alt">${esc(g.alt)}</p>
+<div class="duzen">
+ <div class="kart haritaKart">${haritaSVG(g)}<div class="bilgi"><span>Başla: <b>${g.bas}</b>, robot <b>${YON_AD[g.yon]}</b> bakıyor</span><span>Hedef: <b>${esc(hedef)}</b></span></div></div>
+ <div class="kart kontrol">
+  <div class="durum" id="durum" aria-live="polite"></div>
+  <div class="dizi" id="dizi"></div>
+  <div id="cozumDug" class="dugmeler">
+   <button class="b oyna" id="oyna">▶ Çözümü göster</button>
+   <button class="b adim" id="adim">👣 Adım adım</button>
+   <button class="b bas" id="bastan">↺ Baştan</button>
+   <button class="b tahmin" id="tahminAc">🤔 Tahmin et!</button>
+  </div>
+  <div id="tahminAlan" class="gizle">
+   <div class="palet">${['ileri', 'geri', 'sol', 'sag'].map(c => `<button class="${c}" data-c="${c}">${okSVG(c, '#fff', c === 'sol' ? '#5b4500' : null)}${K[c].ad}<small>${K[c].alt}</small></button>`).join('')}</div>
+   <div class="dugmeler">
+    <button class="b oyna" id="dene">▶ BAŞLAT</button>
+    <button class="b bas" id="sil">⌫ Sil</button>
+    <button class="b bas" id="temizle">🧹 Temizle</button>
+    <button class="b tahmin" id="tahminKapa">👀 Cevabı göster</button>
+   </div>
+  </div>
+  <p class="not">SOL / SAĞ: robot yerinde döner, kare değiştirmez. İLERİ (yukarı) ve GERİ (aşağı): robot baktığı yöne göre bir kare gider. Aynı kart basılı olarak da var: arkasında öğretmen cevabı.</p>
+ </div>
+</div>`;
+  $('#oyna').onclick = () => oynat(g.cozum, true);
+  $('#adim').onclick = birAdim;
+  $('#bastan').onclick = sifirla;
+  $('#tahminAc').onclick = () => tahminMod(true);
+  $('#tahminKapa').onclick = () => tahminMod(false);
+  $('#dene').onclick = () => { if (benim.length) oynat(benim, false); else yaz('Önce komut kartlarını seç.', 'kotu'); };
+  $('#sil').onclick = () => { if (oynuyor) return; benim.pop(); diziCiz(); sifirla(true); };
+  $('#temizle').onclick = () => { if (oynuyor) return; benim = []; diziCiz(); sifirla(true); };
+  document.querySelectorAll('.palet button').forEach(b => b.onclick = () => { if (oynuyor || benim.length >= 16) return; benim.push(b.dataset.c); diziCiz(); sifirla(true); });
+  $('#onceki').disabled = n <= 1; $('#sonraki').disabled = n >= G.length;
+  tahmin = false; benim = []; diziCiz(); sifirla();
+}
+function diziCiz() {
+  const d = $('#dizi');
+  if (tahmin) d.innerHTML = benim.length ? benim.map((c, i) => kkHTML(c, i + 1)).join('') + kkHTML('basla', 0) : '<span class="not" style="margin:0">Komut seç: kartlar burada sıralanır.</span>';
+  else d.innerHTML = g.cozum.map((c, i) => kkHTML(c, i + 1)).join('') + kkHTML('basla', 0);
+}
+function tahminMod(a) {
+  if (oynuyor) return;
+  tahmin = a; benim = [];
+  $('#cozumDug').classList.toggle('gizle', a); $('#tahminAlan').classList.toggle('gizle', !a);
+  diziCiz(); sifirla(true);
+  yaz(a ? 'Robot nasıl gitsin? Kartları sırayla seç, sonra BAŞLAT.' : '', '');
+}
+function yaz(m, c) { const d = $('#durum'); d.textContent = m; d.className = 'durum ' + (c || ''); }
+function robotKoy() {
+  const [cx, cy] = merkez(durum.x, durum.y);
+  $('#robot').setAttribute('transform', `translate(${cx} ${cy}) rotate(${durum.a})`);
+}
+function izCiz() { $('#iz').setAttribute('points', iz.map(p => merkez(...p).join(',')).join(' ')); }
+function sifirla(sessiz) {
+  oynuyor = false; adimNo = 0;
+  const [x, y] = k2p(g.bas); durum = { x, y, d: YL.indexOf(g.yon), a: YD[g.yon], ti: 0 };
+  iz = [[x, y]]; izCiz(); robotKoy();
+  document.querySelectorAll('#dizi .kk').forEach(e => e.classList.remove('su', 'bitti'));
+  if (!sessiz) yaz('', '');
+  ['oyna', 'adim'].forEach(i => { const b = $('#' + i); if (b) b.disabled = false; });
+}
+const bekle = ms => new Promise(r => setTimeout(r, ms));
+function tween(ms, f) { return new Promise(r => { const t0 = performance.now(); const s = t => { const p = Math.min(1, (t - t0) / ms); f(p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); if (p < 1) requestAnimationFrame(s); else r(); }; requestAnimationFrame(s); }); }
+// bir komutu uygula (animasyonlu). Dönüş: 'ok' | 'disari' | 'engel'
+async function uygula(c) {
+  const hiz = matchMedia('(prefers-reduced-motion: reduce)').matches ? 60 : 520;
+  if (c === 'sag' || c === 'sol') {
+    const a0 = durum.a, a1 = a0 + (c === 'sag' ? 90 : -90);
+    durum.d = (durum.d + (c === 'sag' ? 1 : 3)) % 4;
+    await tween(hiz, p => { durum.a = a0 + (a1 - a0) * p; robotKoy(); });
+    durum.a = a1; return 'ok';
+  }
+  const [dx, dy] = ADIM[YL[durum.d]], m = c === 'ileri' ? 1 : -1;
+  const nx = durum.x + dx * m, ny = durum.y + dy * m;
+  const x0 = durum.x, y0 = durum.y;
+  const disari = nx < 0 || nx > 3 || ny < 0 || ny > 3, engel = !disari && g.engeller.includes(p2k(nx, ny));
+  if (disari || engel) { // çarp ve geri dön
+    await tween(hiz / 2, p => { durum.x = x0 + dx * m * .35 * p; durum.y = y0 + dy * m * .35 * p; robotKoy(); });
+    await tween(hiz / 2, p => { durum.x = x0 + dx * m * .35 * (1 - p); durum.y = y0 + dy * m * .35 * (1 - p); robotKoy(); });
+    durum.x = x0; durum.y = y0; robotKoy();
+    return disari ? 'disari' : 'engel';
+  }
+  await tween(hiz, p => { durum.x = x0 + (nx - x0) * p; durum.y = y0 + (ny - y0) * p; robotKoy(); });
+  durum.x = nx; durum.y = ny; iz.push([nx, ny]); izCiz();
+  if (durum.ti < g.hedefler.length && p2k(nx, ny) === g.hedefler[durum.ti]) durum.ti++;
+  return 'ok';
+}
+function vardiMi() { return durum.ti === g.hedefler.length && p2k(durum.x, durum.y) === g.hedefler[g.hedefler.length - 1] && (!g.cizim || iz.map(p => p2k(...p)).join() === g.cizim.join()); }
+function vurgula(i) { document.querySelectorAll('#dizi .kk').forEach((e, j) => { e.classList.toggle('su', j === i); e.classList.toggle('bitti', j < i); }); }
+async function oynat(liste, cozum) {
+  if (oynuyor) return;
+  sifirla(true); oynuyor = true; yaz('Robot yolda…', '');
+  ['oyna', 'adim'].forEach(i => { const b = $('#' + i); if (b) b.disabled = true; });
+  const n = liste.length;
+  document.querySelectorAll('#dizi .kk')[n]?.classList.add('su'); await bekle(450);
+  let sonuc = 'ok';
+  for (let i = 0; i < n; i++) {
+    if (!oynuyor) return;
+    vurgula(i); sonuc = await uygula(liste[i]); await bekle(160);
+    if (sonuc !== 'ok') break;
+  }
+  if (!oynuyor) return;
+  vurgula(n + 1); oynuyor = false;
+  ['oyna', 'adim'].forEach(i => { const b = $('#' + i); if (b) b.disabled = false; });
+  if (sonuc === 'disari') yaz('Dikkat! Robot matın dışına çıkacaktı. Bir daha dene.', 'kotu');
+  else if (sonuc === 'engel') yaz('Engel var! Robot taşın üstünden geçemez.', 'kotu');
+  else if (vardiMi()) yaz(cozum ? '⭐ İşte çözüm! Robot görevi bitirdi.' : '⭐ Harika! Görev tamam.', 'iyi');
+  else yaz('Robot hedefe varamadı. Kartları değiştir, tekrar dene.', 'kotu');
+}
+async function birAdim() {
+  if (oynuyor) return;
+  if (adimNo >= g.cozum.length) { sifirla(); }
+  oynuyor = true; $('#adim').disabled = true;
+  vurgula(adimNo); const s = await uygula(g.cozum[adimNo]); adimNo++;
+  oynuyor = false; $('#adim').disabled = false;
+  if (adimNo >= g.cozum.length) { vurgula(g.cozum.length + 1); yaz(vardiMi() ? '⭐ Görev tamam! Tekrar için yine bas.' : 'Bitti.', 'iyi'); }
+  else yaz(`${adimNo}. adım: ${K[g.cozum[adimNo - 1]].ad} ${K[g.cozum[adimNo - 1]].alt}`, s === 'ok' ? '' : 'kotu');
+}
+
+// ---- yönlendirme ----
+const prm = new URLSearchParams(location.search);
+const kHam = prm.get('k');
+const kNo = Number(kHam);
+if (kHam === null || kHam === '') liste('');
+else if (Number.isInteger(kNo) && G.some(x => x.k === kNo)) kart(kNo);
+else liste(`“${esc(kHam)}” numaralı kart yok. Kartlar 1’den ${G.length}’a kadar. Aşağıdan seçebilirsin.`);
+const git = n => { location.search = '?k=' + n; };
+$('#onceki').onclick = () => g && g.k > 1 && git(g.k - 1);
+$('#sonraki').onclick = () => g && g.k < G.length && git(g.k + 1);
+$('#tum').onclick = () => { location.search = ''; };
+</script>
+</body>
+</html>
