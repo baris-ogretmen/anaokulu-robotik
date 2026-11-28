@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Dev Taşlar — Minik Satranç · Barış Öğretmen</title>
+<meta name="description" content="Anaokulu satranç oyunu: taşları tanı, kale yolu, kaleyi kodla, taşları diz, hangisi kayboldu. Akıllı tahta ve tablet için.">
+<meta name="theme-color" content="#fff7e8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%99%9C%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ileri:#16a34a; --geri:#dc2626; --sol:#facc15; --sag:#2563eb; --baslat:#f97316; --capraz:#a855f7; --lcol:#f97316;
+  --bg:#fff7e8; --ink:#3b2a1a; --soft:#7a6650; --card:#ffffff;
+  --sqL:#fcefd6; --sqD:#dcae78; --frame:#9a6a3a;
+  --bar:4.2rem;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{font-family:"Nunito","Baloo 2","Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans",sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 15% 10%,#ffe9c7 0,transparent 40%),radial-gradient(circle at 90% 90%,#dff3ff 0,transparent 45%),var(--bg);
+  user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+input{font:inherit}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+/* ---------- üst çubuk ---------- */
+#bar{height:var(--bar);flex:0 0 var(--bar);display:flex;align-items:center;gap:.6rem;padding:0 .8rem;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-bottom:2px solid #f3e2c4;z-index:20}
+.ib{min-width:3.4rem;height:3.4rem;border-radius:1.1rem;background:#fff;box-shadow:0 3px 0 #ead6b4,0 4px 12px rgba(120,80,30,.12);
+  font-size:1.6rem;display:inline-flex;align-items:center;justify-content:center;padding:0 .6rem;transition:transform .12s}
+.ib:active{transform:translateY(2px) scale(.97)}
+#bar .ttl{flex:1;min-width:0;font-weight:900;font-size:1.45rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.5rem}
+#bar .ttl small{font-weight:700;color:var(--soft);font-size:.85rem}
+#starTot{font-weight:900;font-size:1.2rem;background:#fff4cc;border-radius:1rem;padding:.45rem .8rem;white-space:nowrap}
+#helpBtn{opacity:.45;min-width:2.6rem;font-size:1.2rem}
+#main{flex:1;min-height:0;position:relative}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding:.8rem 1rem}
+/* ---------- ana sayfa ---------- */
+.hello{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
+.hello h1{margin:0;font-size:2rem;font-weight:900;flex:1;min-width:14rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border-radius:2rem;padding:.7rem 1.1rem;font-weight:800;font-size:1.1rem;
+  box-shadow:0 3px 0 #ead6b4;min-height:3.4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:1rem;align-content:center;flex:1}
+.mcard{position:relative;border-radius:1.8rem;padding:1.2rem 1rem 1.3rem;color:#fff;text-align:center;min-height:clamp(15rem,52vh,27rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
+  box-shadow:0 6px 0 rgba(0,0,0,.14),0 10px 24px rgba(0,0,0,.1);transition:transform .15s;overflow:hidden}
+.mcard:active{transform:translateY(4px)}
+.mcard .mp{width:9.5rem;height:9.5rem;flex:0 0 9.5rem;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18))}
+.mcard h2{margin:0 0 .25rem;font-size:1.55rem;font-weight:900;line-height:1.1;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.mcard p{margin:0 0 .5rem;font-size:1.02rem;font-weight:700;opacity:.95}
+.mcard .ms{display:inline-block;background:rgba(255,255,255,.28);border-radius:1rem;padding:.2rem .7rem;font-weight:900}
+.mcard .num{position:absolute;right:.9rem;top:.7rem;font-weight:900;font-size:1rem;opacity:.75}
+.foot{margin-top:auto;padding-top:1rem;text-align:center;color:var(--soft);font-weight:700;font-size:.95rem}
+.foot b{color:var(--ink)}
+/* ---------- oyun ekranı ---------- */
+.ghead{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.gtitle{font-weight:900;font-size:1.5rem;display:flex;align-items:center;gap:.5rem}
+.gtitle svg{width:2.6rem;height:2.6rem}
+.lvls{display:flex;gap:.45rem;flex-wrap:wrap;margin-left:auto}
+.lv{min-width:3.4rem;height:3.4rem;border-radius:1.7rem;background:#fff;box-shadow:0 3px 0 #ead6b4;font-weight:900;font-size:1.15rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:0 .3rem}
+.lv small{font-size:.62rem;letter-spacing:-1px;margin-top:.15rem;color:#e0a200}
+.lv.on{background:#ffd76a;box-shadow:0 3px 0 #d9a400}
+.say{margin:.6rem 0 .2rem;font-size:1.55rem;font-weight:900;text-align:center;min-height:2.2rem;line-height:1.25}
+.say .sm{display:block;font-size:1.05rem;font-weight:700;color:var(--soft)}
+.stage{flex:1;min-height:0;display:flex;gap:1rem;align-items:center;justify-content:center;padding:.4rem}
+.panel{display:flex;flex-direction:column;gap:.7rem;align-items:stretch;justify-content:center}
+.stage.side .panel{width:clamp(15rem,32%,27rem)}
+@media (orientation:portrait){ .stage.side{flex-direction:column} .stage.side .panel{width:100%} }
+.gctl{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;padding:.4rem 0 .2rem}
+.btn{min-height:4rem;border-radius:1.4rem;padding:0 1.4rem;font-weight:900;font-size:1.3rem;background:#fff;box-shadow:0 4px 0 #ead6b4;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;transition:transform .12s}
+.btn:active{transform:translateY(3px)}
+.btn.pri{background:#22c55e;color:#fff;box-shadow:0 4px 0 #15803d}
+.btn.org{background:var(--baslat);color:#fff;box-shadow:0 5px 0 #c2410c;font-size:1.7rem;min-height:4.8rem;padding:0 2rem;letter-spacing:.04em}
+.btn.blue{background:#3b82f6;color:#fff;box-shadow:0 4px 0 #1d4ed8}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--soft);font-size:1.05rem}
+.btn[disabled]{opacity:.45;pointer-events:none}
+/* ---------- tahta ---------- */
+.board{position:relative;border-radius:1.1rem;padding:0;background:var(--frame);box-shadow:0 0 0 .55rem var(--frame),0 12px 30px rgba(90,50,10,.28);touch-action:none;flex:0 0 auto}
+.grid{position:absolute;inset:0;display:grid;border-radius:.7rem;overflow:hidden}
+.sq{position:relative;background:var(--sqL);transition:background .25s}
+.sq.d{background:var(--sqD)}
+.sq.fill::after,.sq.glow::after,.sq.tgt::after,.sq.hint::after,.sq.path::after{content:"";position:absolute;inset:8%;border-radius:22%;pointer-events:none}
+.sq.glow::after{background:var(--gc,#22c55e);opacity:.75;box-shadow:0 0 18px 4px var(--gc,#22c55e);animation:glowIn .35s ease-out}
+.sq.fill::after{background:var(--gc,#22c55e);opacity:.85;animation:pop .35s ease-out}
+.sq.tgt::after{border:.35rem dashed rgba(34,197,94,.9);background:rgba(134,239,172,.35);animation:breath 1.6s ease-in-out infinite}
+.sq.tgt.faint::after{border-color:rgba(34,197,94,.35);background:rgba(134,239,172,.12)}
+.sq.hint::after{background:#fde047;opacity:.9;animation:breath .6s ease-in-out infinite}
+.sq.path::after{border:.3rem dotted #f97316;background:rgba(253,186,116,.25)}
+.sq.over{outline:.35rem solid #3b82f6;outline-offset:-.35rem}
+.sq.wob{animation:wob .45s}
+@keyframes glowIn{from{transform:scale(.3);opacity:0}}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes breath{50%{transform:scale(.88);opacity:.6}}
+@keyframes wob{0%,100%{transform:translateX(0)}20%{transform:translateX(-8%)}40%{transform:translateX(8%)}60%{transform:translateX(-5%)}80%{transform:translateX(4%)}}
+.pl{position:absolute;inset:0;pointer-events:none}
+.pz{position:absolute;display:flex;align-items:center;justify-content:center;transition:left .38s cubic-bezier(.4,1.4,.6,1),top .38s cubic-bezier(.4,1.4,.6,1),transform .3s}
+.pz svg{width:96%;height:96%;overflow:visible;filter:drop-shadow(0 4px 3px rgba(60,30,0,.25))}
+.pz.big svg{width:118%;height:118%;margin-top:-14%}
+.pz.mid svg{width:108%;height:108%;margin-top:-8%}
+.pz.gone{opacity:0;transform:scale(.3) translateY(-40%)}
+.pz.hop{animation:hop .5s}
+.pz.bump{animation:none}
+@keyframes hop{40%{transform:translateY(-22%) scale(1.05)}}
+.pz.dance svg{animation:dance 1.2s ease-in-out infinite}
+@keyframes dance{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+/* ---------- yön kartları ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.lg{display:inline-flex;align-items:center;gap:.35rem;border-radius:1rem;padding:.35rem .75rem;font-weight:900;font-size:1rem;color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.lg svg{width:1.4rem;height:1.4rem}
+.lg.u{background:var(--ileri)} .lg.d{background:var(--geri)} .lg.l{background:var(--sol);color:#3b2a1a} .lg.r{background:var(--sag)} .lg.x{background:var(--capraz)} .lg.L{background:var(--lcol)}
+.pal{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.ac{min-height:4.6rem;border-radius:1.3rem;color:#fff;font-weight:900;font-size:1.15rem;display:flex;align-items:center;justify-content:center;gap:.4rem;box-shadow:0 5px 0 rgba(0,0,0,.22);line-height:1.05;padding:.3rem .5rem;text-align:center}
+.ac svg{width:2.1rem;height:2.1rem;flex:0 0 2.1rem}
+.ac:active{transform:translateY(3px)}
+.ac.u{background:var(--ileri)} .ac.d{background:var(--geri)} .ac.l{background:var(--sol);color:#3b2a1a} .ac.r{background:var(--sag)}
+.seq{min-height:5.2rem;background:#fff;border-radius:1.2rem;border:.2rem dashed #e7cfa6;padding:.45rem;display:flex;flex-wrap:wrap;gap:.35rem;align-content:flex-start}
+.seq .empty{color:#b9a27f;font-weight:800;margin:auto;font-size:1rem;text-align:center}
+.sc{width:3.3rem;height:3.3rem;border-radius:.9rem;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.2);position:relative}
+.sc svg{width:2rem;height:2rem}
+.sc.u{background:var(--ileri)} .sc.d{background:var(--geri)} .sc.l{background:var(--sol)} .sc.r{background:var(--sag)}
+.sc.now{outline:.3rem solid #f97316;transform:scale(1.12)}
+.sc.bad{animation:blink .35s 5}
+@keyframes blink{50%{opacity:.15;transform:scale(.85)}}
+.row2{display:flex;gap:.6rem}
+.row2 .btn{flex:1}
+/* ---------- tepsi ---------- */
+.tray{background:#fff;border-radius:1.4rem;padding:.6rem;box-shadow:0 4px 0 #ead6b4;display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;min-height:6rem;align-content:center}
+.tp{width:var(--ts,4.6rem);height:var(--ts,4.6rem);touch-action:none;cursor:grab;border-radius:1rem;display:flex;align-items:center;justify-content:center;transition:transform .2s,opacity .2s}
+.tp svg{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(60,30,0,.25))}
+.tp.sel{background:#dbeafe;transform:scale(1.1);outline:.25rem solid #3b82f6}
+.tp.lift{opacity:.25}
+.dragGhost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.15);transition:none}
+.dragGhost svg{width:100%;height:100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
+.dragGhost.back{transition:left .3s ease,top .3s ease,transform .3s}
+.stepinfo{font-weight:900;font-size:1.2rem;text-align:center;background:#fff8e1;border-radius:1rem;padding:.6rem}
+/* ---------- tanış ---------- */
+.bigcard{background:#fff;border-radius:2rem;box-shadow:0 6px 0 #ead6b4,0 14px 30px rgba(120,80,30,.12);padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem}
+.bigcard .bp{width:100%;max-width:17rem;aspect-ratio:1}
+.bigcard .bp svg{width:100%;height:100%;animation:dance 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(60,30,0,.25))}
+.bigcard h2{margin:0;font-size:2.6rem;font-weight:900}
+.bigcard p{margin:0;font-size:1.3rem;font-weight:800;text-align:center;color:var(--soft)}
+@media (orientation:portrait){ .bigcard{flex-direction:row;padding:.6rem 1rem} .bigcard .bp{width:7.5rem;flex:0 0 7.5rem} .bigcard h2{font-size:2rem} .bigcard .tx{flex:1} .bigcard p{text-align:left;font-size:1.1rem} }
+/* ---------- kayıp ---------- */
+.shelf{position:relative;width:min(100%,64rem);background:linear-gradient(#fff,#fff6e6);border-radius:2rem;box-shadow:0 6px 0 #ead6b4;padding:1.2rem 1rem 1.6rem;display:flex;justify-content:center;gap:2%;align-items:flex-end;overflow:hidden}
+.shelf::after{content:"";position:absolute;left:4%;right:4%;bottom:1rem;height:.8rem;border-radius:1rem;background:#d9a86c}
+.slot{flex:1 1 0;min-width:0;max-width:11rem;aspect-ratio:1;position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+.slot svg{width:100%;height:100%;filter:drop-shadow(0 6px 4px rgba(60,30,0,.25))}
+.slot.jump{animation:hop .6s}
+.slot.q{flex:0 1 16%;border:.3rem dashed #e2c28f;border-radius:1.4rem;font-size:3rem;font-weight:900;color:#d4a45f;width:16%;margin-bottom:.6rem}
+.curtain{position:absolute;left:0;right:0;top:0;height:0;background:repeating-linear-gradient(90deg,#f472b6 0 2.2rem,#ec4899 2.2rem 4.4rem);z-index:3;transition:height .55s ease-in-out;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:2rem;overflow:hidden;border-radius:0 0 1.4rem 1.4rem}
+.curtain.down{height:100%}
+.tbar{width:min(100%,30rem);height:1rem;background:#f1e3cb;border-radius:1rem;overflow:hidden;margin:.6rem auto 0}
+.tbar i{display:block;height:100%;background:#22c55e;width:100%;transition:width linear}
+.opts{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.opt{width:9rem;height:9rem;border-radius:1.6rem;background:#fff;box-shadow:0 5px 0 #ead6b4;padding:.5rem;transition:transform .15s}
+.opt svg{width:100%;height:100%}
+.opt:active{transform:translateY(3px)}
+.opt.wob{animation:wob .45s}
+.opt.ok{background:#bbf7d0}
+.rdots{display:flex;gap:.5rem;justify-content:center;margin-top:.5rem}
+.rdots i{width:1.1rem;height:1.1rem;border-radius:50%;background:#eadbc0}
+.rdots i.on{background:#22c55e}
+/* ---------- pencereler ---------- */
+.dlgwrap{position:fixed;inset:0;z-index:50;background:rgba(60,40,20,.35);display:flex;align-items:center;justify-content:center;padding:1rem;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dlg{background:#fff;border-radius:2rem;max-width:44rem;width:100%;max-height:92vh;overflow:auto;padding:1.4rem;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:rise .25s ease-out;position:relative}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.dlg h3{margin:0 0 .8rem;font-size:1.7rem;font-weight:900}
+.dlg h4{margin:1.1rem 0 .5rem;font-size:1.2rem;font-weight:900;color:var(--soft)}
+.dlg .x{position:absolute;right:.8rem;top:.8rem}
+.trow{display:flex;align-items:center;gap:.8rem;justify-content:space-between;background:#fff8ec;border-radius:1.2rem;padding:.5rem .6rem .5rem 1rem;margin:.45rem 0;font-weight:800;font-size:1.15rem;min-height:4rem}
+.tg{min-width:7.5rem;min-height:3.4rem;border-radius:1.2rem;font-weight:900;background:#e5e7eb;box-shadow:0 3px 0 #c9cdd3}
+.tg.on{background:#22c55e;color:#fff;box-shadow:0 3px 0 #15803d}
+.segs{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg{min-height:3.2rem;padding:0 .9rem;border-radius:1rem;background:#eef2f7;font-weight:800}
+.seg.on{background:#3b82f6;color:#fff}
+.inp{width:100%;min-height:3.6rem;border-radius:1rem;border:.15rem solid #e7cfa6;padding:0 1rem;font-size:1.25rem;font-weight:800;background:#fffdf8;color:var(--ink)}
+.faint{opacity:.55;font-size:1rem}
+.ver{margin-top:1rem;text-align:center;color:#a08b70;font-weight:700;font-size:.95rem}
+.stars{display:flex;justify-content:center;gap:.6rem;margin:.5rem 0 1rem}
+.stars svg{width:5.5rem;height:5.5rem}
+.stars .s{animation:starIn .5s both}
+.stars .s:nth-child(2){animation-delay:.25s}.stars .s:nth-child(3){animation-delay:.5s}
+@keyframes starIn{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.center{text-align:center}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;margin-top:.6rem}
+.pin{display:flex;gap:.7rem;justify-content:center;margin:.6rem 0}
+.pin i{width:1.4rem;height:1.4rem;border-radius:50%;background:#eadbc0}
+.pin i.on{background:#3b2a1a}
+.keys{display:grid;grid-template-columns:repeat(3,5rem);gap:.6rem;justify-content:center}
+.keys button{height:4.4rem;border-radius:1.2rem;background:#fff4dd;font-size:1.7rem;font-weight:900;box-shadow:0 3px 0 #ead6b4}
+table.st{width:100%;border-collapse:collapse;font-size:1rem}
+table.st th,table.st td{padding:.45rem .4rem;border-bottom:1px solid #f0e1c8;text-align:left}
+table.st th{color:var(--soft)}
+.wel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4rem}
+.wel .wi{display:flex;gap:.3rem;justify-content:center}
+.wel .wi svg{width:5.5rem;height:5.5rem}
+.wel p{font-size:1.3rem;font-weight:800;margin:.2rem 0}
+.wdots{display:flex;gap:.4rem;justify-content:center;margin:.4rem 0}
+.wdots i{width:.9rem;height:.9rem;border-radius:50%;background:#eadbc0}.wdots i.on{background:#f97316}
+.qrbox{display:flex;justify-content:center;margin:.6rem 0}
+.qrbox svg{width:15rem;height:15rem}
+/* ---------- bildirim ---------- */
+#toasts{position:fixed;left:0;right:0;top:calc(var(--bar) + .6rem);display:flex;flex-direction:column;align-items:center;gap:.4rem;z-index:70;pointer-events:none}
+.toast{background:#3b2a1a;color:#fff;font-weight:900;font-size:1.35rem;border-radius:1.4rem;padding:.8rem 1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:rise .25s;max-width:90vw;text-align:center}
+.toast.good{background:#16a34a}.toast.warn{background:#ea580c}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+#cbBadge{position:fixed;right:.6rem;top:calc(var(--bar) + .3rem);font-size:.8rem;font-weight:800;opacity:.35;pointer-events:none;z-index:25;display:none}
+body.cocukBoyu #cbBadge{display:block}
+/* ---------- ÇOCUK BOYU: dokunulan her şey ekranın alt kısmına ---------- */
+body.cocukBoyu #app{flex-direction:column-reverse}
+body.cocukBoyu #bar{border-bottom:0;border-top:2px solid #f3e2c4}
+body.cocukBoyu .screen{justify-content:safe flex-end}
+body.cocukBoyu .home .hello{order:2;margin-top:.8rem}
+body.cocukBoyu .home .cards{align-content:end}
+body.cocukBoyu .mcard{min-height:clamp(13rem,40vh,21rem)}
+body.cocukBoyu .home .cards{order:1}
+body.cocukBoyu .home .foot{order:3;margin-top:.4rem;padding-top:.4rem}
+body.cocukBoyu .gscreen .ghead{order:3}
+body.cocukBoyu .gscreen .lvls{margin-left:0;margin-right:auto}
+body.cocukBoyu .gscreen .say{order:0}
+body.cocukBoyu .gscreen .stage{order:1}
+body.cocukBoyu .gscreen .gctl{order:2}
+body.cocukBoyu .dlgwrap{align-items:flex-end;padding-bottom:calc(var(--bar) + .6rem)}
+body.cocukBoyu .dlg{max-height:62vh}
+body.cocukBoyu #toasts{top:auto;bottom:calc(var(--bar) + 1rem);flex-direction:column-reverse}
+body.cocukBoyu #cbBadge{top:.4rem}
+@media (max-width:600px){
+  body.cocukBoyu .mcard{min-height:8.5rem}
+  .hello h1{font-size:1.55rem}
+  .mcard{min-height:8.5rem;flex-direction:row;text-align:left;justify-content:flex-start}.mcard .mp{width:5.5rem;height:5.5rem;flex-basis:5.5rem}.mcard h2{font-size:1.3rem}
+  .cards{grid-template-columns:1fr;flex:0 0 auto}
+  .say{font-size:1.25rem}
+  .gtitle{font-size:1.2rem}
+  .lv{min-width:2.9rem;height:2.9rem}
+  .opt{width:6.4rem;height:6.4rem}
+  #bar .ttl small{display:none}
+  .stars svg{width:4.2rem;height:4.2rem}
+  .ac{min-height:3.1rem;font-size:.95rem}.ac svg{width:1.6rem;height:1.6rem;flex-basis:1.6rem}
+  .sc{width:2.6rem;height:2.6rem}
+  .seq{min-height:3.4rem;padding:.3rem}
+  .pal{gap:.4rem}.panel{gap:.45rem}
+  .btn{min-height:3.3rem;font-size:1.1rem}
+  .btn.org{min-height:3.6rem;font-size:1.4rem}
+  .say .sm{font-size:.9rem}
+  .stage{padding:.2rem;gap:.5rem}
+}
+</style>
+</head>
+<body>
+<!-- ortak boyalar (taş gradyanları) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gW" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset=".55" stop-color="#f6ead2"/><stop offset="1" stop-color="#dcc79c"/></linearGradient>
+    <linearGradient id="gWb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe0bf"/><stop offset="1" stop-color="#c9ad7c"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a74ad"/><stop offset=".55" stop-color="#2d4271"/><stop offset="1" stop-color="#162342"/></linearGradient>
+    <linearGradient id="gBb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4373"/><stop offset="1" stop-color="#101a33"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+    <radialGradient id="gStar" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff7b0"/><stop offset=".6" stop-color="#facc15"/><stop offset="1" stop-color="#eab308"/></radialGradient>
+  </defs>
+</svg>
+<div id="app">
+  <div id="bar">
+    <button class="ib" id="homeBtn" aria-label="Ana sayfa">🏠</button>
+    <div class="ttl" id="ttl">♜ Dev Taşlar <small>Minik Satranç · Barış Öğretmen</small></div>
+    <div id="starTot">⭐ 0</div>
+    <button class="ib" id="helpBtn" aria-label="Yardım">?</button>
+    <button class="ib" id="setBtn" aria-label="Ayarlar">⚙️</button>
+  </div>
+  <div id="main"></div>
+</div>
+<div id="toasts"></div>
+<div id="cbBadge">📏 Çocuk Boyu</div>
+<canvas id="confetti"></canvas>
+
+<script>
+"use strict";
+/* =========================================================
+   Dev Taşlar — Minik Satranç · Barış Öğretmen
+   Tek dosya · çevrimdışı çalışır · konuşma sentezi (TTS) YOK
+   ========================================================= */
+const SURUM = 1;
+const SITE = "https://baris-ogretmen.github.io/site-1/";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+/* ---------------- ayarlar ---------------- */
+const AYAR = Object.assign({ ses: true, muzik: false, olcek: "oto" }, LS.get("devtaslar_ayar", {}));
+function ayarKaydet() { LS.set("devtaslar_ayar", AYAR); }
+
+/* ---------------- yönler (Tale-Bot renkleri) ---------------- */
+const YON = {
+  u: { dr: -1, dc: 0, renk: "#16a34a", ad: "İLERİ (yukarı)" },
+  d: { dr: 1, dc: 0, renk: "#dc2626", ad: "GERİ (aşağı)" },
+  l: { dr: 0, dc: -1, renk: "#facc15", ad: "SOL" },
+  r: { dr: 0, dc: 1, renk: "#2563eb", ad: "SAĞ" }
+};
+function okSVG(d, fill = "#fff") {
+  const rot = { u: 0, r: 90, d: 180, l: 270 }[d];
+  return `<svg viewBox="0 0 40 40"><g transform="rotate(${rot} 20 20)"><path d="M20 4 L34 20 H25 V35 H15 V20 H6 Z" fill="${fill}" stroke="rgba(0,0,0,.18)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>`;
+}
+function legendHTML(dirs) {
+  const map = { u: "u", d: "d", l: "l", r: "r" };
+  return `<div class="legend">${dirs.map(d => {
+    if (map[d]) return `<span class="lg ${d}">${okSVG(d, d === "l" ? "#3b2a1a" : "#fff")}${YON[d].ad}</span>`;
+    if (d === "x") return `<span class="lg x">↗ ÇAPRAZ</span>`;
+    if (d === "L") return `<span class="lg L">⤴ L ZIPLAR</span>`;
+    return "";
+  }).join("")}</div>`;
+}
+const STAR = (on = true, cls = "") => `<svg class="${cls}" viewBox="0 0 100 100"><path d="M50 6 L62 36 L94 38 L69 58 L77 90 L50 72 L23 90 L31 58 L6 38 L38 36 Z" fill="${on ? "url(#gStar)" : "#eadbc0"}" stroke="${on ? "#d39b00" : "#d8c6a5"}" stroke-width="4" stroke-linejoin="round"/>${on ? '<ellipse cx="40" cy="36" rx="9" ry="5" fill="#fff" opacity=".6"/>' : ""}</svg>`;
+
+/* ---------------- DEV TAŞLAR (özgün SVG oyuncak taşlar) ---------------- */
+const TASLAR = {
+  kale:  { ad: "Kale",  soz: "Kale düz gider, çapraz gitmez.", alt: "İLERİ (yukarı), GERİ (aşağı), SOL, SAĞ — dümdüz gider.", yanlis: "Kale çapraz gidemez!" },
+  piyon: { ad: "Piyon", soz: "Piyon ileri bir adım gider.", alt: "Minik piyon hep İLERİ (yukarı) yürür, geri dönmez.", yanlis: "Piyon sadece ileri bir adım gider!" },
+  fil:   { ad: "Fil",   soz: "Fil çapraz gider.", alt: "Fil çapraz, köşeden köşeye kayar.", yanlis: "Fil düz gidemez, çapraz gider!" },
+  at:    { ad: "At",    soz: "At L çizer (zıplar).", alt: "İki adım düz, bir adım yana — hop! Taşların üstünden zıplar.", yanlis: "At L harfi gibi zıplar!" },
+  vezir: { ad: "Vezir", soz: "Vezir hem düz hem çapraz gider.", alt: "Vezir en hünerli taş: kale gibi de, fil gibi de gider.", yanlis: "Vezir düz ya da çapraz gider!" },
+  sah:   { ad: "Şah",   soz: "Şah her yöne bir adım gider.", alt: "Şah yavaş ve dikkatli: her yöne sadece bir adım.", yanlis: "Şah sadece bir adım gider!" }
+};
+const SIRA = ["kale", "piyon", "fil", "at", "vezir", "sah"];
+function yuz(cx, cy, col, k = 1, tek = false) {
+  const e = col === "w" ? "#3b2a1a" : "#fff7e6";
+  const cheek = `<circle cx="${cx - 12 * k}" cy="${cy + 6 * k}" r="${3.6 * k}" fill="#ff8fa3" opacity=".55"/>` + (tek ? "" : `<circle cx="${cx + 12 * k}" cy="${cy + 6 * k}" r="${3.6 * k}" fill="#ff8fa3" opacity=".55"/>`);
+  const eye = (x) => col === "w"
+    ? `<circle cx="${x}" cy="${cy}" r="${3.3 * k}" fill="${e}"/><circle cx="${x + 1.1 * k}" cy="${cy - 1.2 * k}" r="${1.1 * k}" fill="#fff"/>`
+    : `<circle cx="${x}" cy="${cy}" r="${3.8 * k}" fill="#fff7e6"/><circle cx="${x + .5 * k}" cy="${cy + .3 * k}" r="${2 * k}" fill="#0b1226"/>`;
+  const eyes = tek ? eye(cx) : eye(cx - 7 * k) + eye(cx + 7 * k);
+  const smile = `<path d="M${cx - 5 * k} ${cy + 6 * k} Q${cx} ${cy + 11 * k} ${cx + 5 * k} ${cy + 6 * k}" fill="none" stroke="${e}" stroke-width="${2.4 * k}" stroke-linecap="round"/>`;
+  return cheek + eyes + (tek ? "" : smile);
+}
+function tasSVG(tip, col = "w", extra = "") {
+  const g = col === "w" ? "url(#gW)" : "url(#gB)";
+  const gb = col === "w" ? "url(#gWb)" : "url(#gBb)";
+  const st = col === "w" ? "#a88a5a" : "#0a1124";
+  const A = `fill="${g}" stroke="${st}" stroke-width="2.6" stroke-linejoin="round"`;
+  const shine = (x, y, h) => `<path d="M${x} ${y} q-3 ${h / 2} 0 ${h}" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity="${col === "w" ? .7 : .35}"/>`;
+  const base = `<ellipse cx="50" cy="93" rx="33" ry="5" fill="rgba(60,30,0,.18)"/>
+    <rect x="16" y="79" width="68" height="13" rx="6.5" fill="${gb}" stroke="${st}" stroke-width="2.6"/>
+    <rect x="23" y="73" width="54" height="9" rx="4.5" ${A}/>`;
+  let b = "";
+  if (tip === "kale") {
+    b = `<rect x="29" y="40" width="42" height="35" rx="5" ${A}/>
+      <path d="M22 17 h12 v8 h7 v-8 h18 v8 h7 v-8 h12 v20 q0 5 -5 5 h-46 q-5 0 -5 -5 z" ${A}/>
+      ${shine(34, 46, 22)}${yuz(50, 55, col)}`;
+  } else if (tip === "piyon") {
+    b = `<path d="M33 75 Q35 57 43 51 L57 51 Q65 57 67 75 Z" ${A}/>
+      <rect x="35" y="46" width="30" height="8" rx="4" ${A}/>
+      <circle cx="50" cy="31" r="17" ${A}/>${shine(40, 22, 14)}${yuz(50, 31, col, .85)}`;
+  } else if (tip === "fil") {
+    b = `<path d="M32 75 Q34 60 42 54 L58 54 Q66 60 68 75 Z" ${A}/>
+      <rect x="34" y="49" width="32" height="8" rx="4" ${A}/>
+      <path d="M50 15 C64 23 68 37 64 46 Q50 53 36 46 C32 37 36 23 50 15 Z" ${A}/>
+      <circle cx="50" cy="11" r="5.5" ${A}/>
+      <path d="M57 22 L50 31" stroke="${st}" stroke-width="3" stroke-linecap="round"/>
+      ${shine(41, 26, 14)}${yuz(50, 38, col, .8)}`;
+  } else if (tip === "at") {
+    b = `<path d="M30 75 C30 64 35 59 41 55 C33 55 23 53 21 45 C19 39 24 33 31 31 C35 23 43 18 51 17 L54 7 L61 15 C73 20 79 34 77 50 C75 61 71 68 71 75 Z" ${A}/>
+      <path d="M61 15 C70 22 74 34 73 48" stroke="${col === "w" ? "#c79a55" : "#7f9be0"}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".7"/>
+      <circle cx="26.5" cy="42" r="2" fill="${col === "w" ? "#3b2a1a" : "#fff7e6"}"/>
+      <path d="M27 49 Q33 52 39 48" fill="none" stroke="${col === "w" ? "#3b2a1a" : "#fff7e6"}" stroke-width="2.4" stroke-linecap="round"/>
+      ${yuz(47, 31, col, .9, true)}`;
+  } else if (tip === "vezir") {
+    b = `<path d="M30 75 Q34 53 40 45 L60 45 Q66 53 70 75 Z" ${A}/>
+      <path d="M32 40 L27 19 L40 29 L50 13 L60 29 L73 19 L68 40 Z" ${A}/>
+      <rect x="33" y="37" width="34" height="9" rx="4.5" ${A}/>
+      <circle cx="27" cy="17" r="4.8" fill="url(#gGold)" stroke="#b7791f" stroke-width="2"/>
+      <circle cx="50" cy="11" r="5.2" fill="url(#gGold)" stroke="#b7791f" stroke-width="2"/>
+      <circle cx="73" cy="17" r="4.8" fill="url(#gGold)" stroke="#b7791f" stroke-width="2"/>
+      ${shine(37, 51, 18)}${yuz(50, 59, col)}`;
+  } else if (tip === "sah") {
+    b = `<path d="M29 75 Q33 51 39 43 L61 43 Q67 51 71 75 Z" ${A}/>
+      <path d="M33 38 Q33 19 50 17 Q67 19 67 38 Z" ${A}/>
+      <rect x="31" y="35" width="38" height="10" rx="5" fill="url(#gGold)" stroke="#b7791f" stroke-width="2.2"/>
+      <circle cx="40" cy="40" r="2" fill="#ef4444"/><circle cx="50" cy="40" r="2" fill="#3b82f6"/><circle cx="60" cy="40" r="2" fill="#ef4444"/>
+      <path d="M50 3 L56 11 L50 19 L44 11 Z" fill="url(#gGold)" stroke="#b7791f" stroke-width="2"/>
+      ${shine(38, 24, 10)}${shine(37, 50, 18)}${yuz(50, 58, col)}`;
+  }
+  return `<svg viewBox="0 0 100 100" ${extra}>${base}${b}</svg>`;
+}
+
+/* ---------------- ses (WebAudio sentez — konuşma YOK) ---------------- */
+let AC = null, master = null, musicTimer = null;
+function ac() {
+  if (!AC) {
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    AC = new C(); master = AC.createGain(); master.gain.value = .9; master.connect(AC.destination);
+  }
+  if (AC.state === "suspended") AC.resume();
+  return AC;
+}
+function tone(f, t0, dur, type = "sine", vol = .18, slide = 0) {
+  const c = ac(); if (!c) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, c.currentTime + t0);
+  if (slide) o.frequency.exponentialRampToValueAtTime(f * slide, c.currentTime + t0 + dur);
+  g.gain.setValueAtTime(0.0001, c.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(vol, c.currentTime + t0 + .02);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+  o.connect(g); g.connect(master); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .05);
+}
+const SFX = {
+  tap() { tone(660, 0, .08, "triangle", .12); },
+  good() { tone(784, 0, .14, "triangle", .18); tone(1047, .1, .22, "triangle", .18); },
+  wrong() { tone(330, 0, .16, "sine", .14); tone(294, .12, .2, "sine", .12); },
+  step() { tone(520 + rnd(80), 0, .09, "square", .05); },
+  bump() { tone(180, 0, .18, "sine", .2, .7); },
+  snap() { tone(880, 0, .06, "triangle", .15); tone(1320, .05, .1, "triangle", .12); },
+  hop() { tone(440, 0, .18, "triangle", .14, 1.8); },
+  whoosh() { tone(300, 0, .4, "sine", .08, 2.2); },
+  win() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * .1, .3, "triangle", .17)); tone(1568, .55, .5, "sine", .1); }
+};
+function sfx(n) { if (AYAR.ses) try { SFX[n](); } catch (e) {} }
+const MELODI = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 880, 784, 659, 587];
+function muzikBasla() {
+  if (musicTimer || !AYAR.muzik) return;
+  if (!ac()) return;
+  let i = 0;
+  musicTimer = setInterval(() => {
+    if (!AYAR.muzik) return;
+    tone(MELODI[i % MELODI.length], 0, .38, "sine", .035);
+    if (i % 4 === 0) tone(MELODI[i % MELODI.length] / 4, 0, .9, "triangle", .03);
+    i++;
+  }, 430);
+}
+function muzikDur() { clearInterval(musicTimer); musicTimer = null; }
+
+/* ---------------- konfeti ---------------- */
+const CV = $("#confetti"), CX = CV.getContext("2d");
+let parts = [], confRAF = 0;
+function konfeti() {
+  CV.width = innerWidth; CV.height = innerHeight;
+  const cols = ["#16a34a", "#dc2626", "#facc15", "#2563eb", "#f97316", "#ec4899", "#a855f7"];
+  for (let i = 0; i < 160; i++) parts.push({ x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6, s: 6 + Math.random() * 9, c: cols[rnd(cols.length)], r: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 0 });
+  if (!confRAF) confRAF = requestAnimationFrame(confStep);
+}
+function confStep() {
+  CX.clearRect(0, 0, CV.width, CV.height);
+  parts.forEach(p => { p.vy += .42; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++;
+    CX.save(); CX.translate(p.x, p.y); CX.rotate(p.r); CX.fillStyle = p.c; CX.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66); CX.restore(); });
+  parts = parts.filter(p => p.y < CV.height + 40 && p.life < 260);
+  confRAF = parts.length ? requestAnimationFrame(confStep) : 0;
+  if (!parts.length) CX.clearRect(0, 0, CV.width, CV.height);
+}
+
+/* ---------------- bildirim / pencere ---------------- */
+function toast(msg, type = "", ms = 1900) {
+  const t = document.createElement("div"); t.className = "toast " + type; t.textContent = msg;
+  const box = $("#toasts"); while (box.children.length > 1) box.firstChild.remove();
+  box.appendChild(t); setTimeout(() => t.remove(), ms);
+}
+function openDlg(html, opt = {}) {
+  closeDlg();
+  const w = document.createElement("div"); w.className = "dlgwrap"; w.id = "dlg";
+  w.innerHTML = `<div class="dlg" role="dialog">${opt.noX ? "" : '<button class="ib x" data-close aria-label="Kapat">✖</button>'}${html}</div>`;
+  w.addEventListener("click", e => { if (e.target === w && !opt.modal) closeDlg(); if (e.target.closest("[data-close]")) { sfx("tap"); closeDlg(); } });
+  document.body.appendChild(w);
+  return w;
+}
+function closeDlg() { const d = $("#dlg"); if (d) d.remove(); }
+
+/* ---------------- oyuncu ve ilerleme ---------------- */
+let OYUNCU = LS.get("devtaslar_oyuncu", { grup: "", ad: "" });
+function oyKey(o = OYUNCU) { return (o.grup || "Misafir") + "|" + (o.ad || ""); }
+function veri() { return LS.get("devtaslar_veri", { oyuncular: {} }); }
+function oyKayit() {
+  const v = veri(), k = oyKey();
+  if (!v.oyuncular[k]) v.oyuncular[k] = { grup: OYUNCU.grup || "Misafir", ad: OYUNCU.ad || "", ilerleme: {}, tamam: 0, son: 0 };
+  return { v, o: v.oyuncular[k] };
+}
+function yildiz(mod, i) { const o = veri().oyuncular[oyKey()]; return (o && o.ilerleme[mod] && o.ilerleme[mod][i]) || 0; }
+function yildizYaz(mod, i, s) {
+  const { v, o } = oyKayit();
+  o.ilerleme[mod] = o.ilerleme[mod] || [];
+  o.ilerleme[mod][i] = Math.max(o.ilerleme[mod][i] || 0, s);
+  o.tamam = (o.tamam || 0) + 1; o.son = Date.now();
+  LS.set("devtaslar_veri", v); toplamGoster();
+}
+function modToplam(mod, o) { o = o || veri().oyuncular[oyKey()]; if (!o || !o.ilerleme[mod]) return 0; return o.ilerleme[mod].reduce((a, b) => a + (b || 0), 0); }
+function toplamGoster() { const t = MODLAR.reduce((a, m) => a + modToplam(m.id), 0); $("#starTot").textContent = "⭐ " + t; }
+
+/* ---------------- ekran ölçeği ---------------- */
+function olcekUygula() {
+  let s = { tablet: 1, tahta: 1.3, buyuk: 1.6 }[AYAR.olcek];
+  if (!s) s = Math.max(.85, Math.min(1.5, Math.min(innerWidth / 1250, innerHeight / 760)));
+  if (innerWidth < 600) s = Math.min(s, 1);
+  document.documentElement.style.setProperty("--olcek", s);
+  document.documentElement.style.fontSize = (16 * s).toFixed(2) + "px";
+}
+
+/* ---------------- ÇOCUK BOYU ---------------- */
+function buyukTahtaMi() {
+  const big = Math.max(screen.width, screen.height) >= 1600 || innerWidth >= 1500;
+  const touch = (navigator.maxTouchPoints || 0) > 0 || "ontouchstart" in window;
+  return big && touch && (window.devicePixelRatio || 1) <= 1.25;
+}
+window.ZIRVE_cocukBoyu = function (v) {
+  const on = v === undefined ? !document.body.classList.contains("cocukBoyu") : !!v;
+  document.body.classList.toggle("cocukBoyu", on);
+  try { localStorage.setItem("zirve_cocuk_boyu", on ? "1" : "0"); } catch (e) {}
+  setTimeout(() => G && G.fit && G.fit(), 30);
+  return on;
+};
+(function () {
+  let p = null; try { p = localStorage.getItem("zirve_cocuk_boyu"); } catch (e) {}
+  document.body.classList.toggle("cocukBoyu", p === null ? buyukTahtaMi() : p === "1");
+})();
+
+/* ---------------- modlar ---------------- */
+const MODLAR = [
+  { id: "tanis", ad: "Taşlarla Tanış", alt: "Her dev taşı yakından tanı", tas: ["kale", "w"], renk: "linear-gradient(135deg,#fbbf24,#f97316)", n: 6 },
+  { id: "yol", ad: "Kale Yolu", alt: "Kalenin gidebildiği karelere dokun", tas: ["kale", "b"], renk: "linear-gradient(135deg,#34d399,#16a34a)", n: 6 },
+  { id: "kodla", ad: "Kaleyi Kodla", alt: "Ok kartlarını diz, BAŞLAT'a bas", tas: ["kale", "w"], renk: "linear-gradient(135deg,#60a5fa,#2563eb)", n: 8 },
+  { id: "diz", ad: "Taşları Diz", alt: "Her taşı kendi evine taşı", tas: ["vezir", "w"], renk: "linear-gradient(135deg,#f472b6,#db2777)", n: 3 },
+  { id: "kayip", ad: "Hangisi Kayboldu?", alt: "Bak, hatırla, kaybolanı bul", tas: ["at", "b"], renk: "linear-gradient(135deg,#a78bfa,#7c3aed)", n: 6 }
+];
+let G = null; // aktif oyun
+function temizle() { if (G && G.stop) G.stop(); G = null; closeDlg(); }
+
+function anaSayfa() {
+  temizle();
+  $("#ttl").innerHTML = '♜ Dev Taşlar <small>Minik Satranç · Barış Öğretmen</small>';
+  const kim = OYUNCU.grup ? esc(OYUNCU.grup) + (OYUNCU.ad ? " · " + esc(OYUNCU.ad) : "") : "Misafir";
+  $("#main").innerHTML = `<div class="screen home">
+    <div class="hello"><h1>Merhaba! Hangi oyunu oynayalım?</h1>
+      <button class="chip" id="kimBtn">👤 ${kim} <span style="opacity:.5">▾</span></button></div>
+    <div class="cards">${MODLAR.map((m, i) => `<button class="mcard" data-mod="${m.id}" style="background:${m.renk}">
+      <span class="num">${i + 1}</span>
+      <span class="mp">${tasSVG(m.tas[0], m.tas[1])}</span>
+      <span><h2>${m.ad}</h2><p>${m.alt}</p><span class="ms">⭐ ${modToplam(m.id)} / ${m.n * 3}</span></span></button>`).join("")}</div>
+    <div class="foot">Barış Öğretmen · <b>baris-ogretmen.github.io/site-1</b></div>
+  </div>`;
+  $$(".mcard").forEach(b => b.onclick = () => { sfx("tap"); modAc(b.dataset.mod); });
+  $("#kimBtn").onclick = () => { sfx("tap"); kimOynuyor(); };
+  toplamGoster();
+}
+function modAc(id, lv) {
+  temizle();
+  const m = MODLAR.find(x => x.id === id);
+  if (lv === undefined) { lv = 0; for (let i = 0; i < m.n; i++) if (!yildiz(id, i)) { lv = i; break; } }
+  $("#ttl").innerHTML = `♜ Dev Taşlar <small>${m.ad}</small>`;
+  G = { mod: id, lv, timers: [], stop() { this.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); this.timers = []; } };
+  G.later = (fn, ms) => { const t = setTimeout(fn, ms); G.timers.push(t); return t; };
+  ({ tanis: Tanis, yol: KaleYolu, kodla: Kodla, diz: Diz, kayip: Kayip })[id](lv);
+}
+function iskelet(m, lv, sayHTML, stageCls = "") {
+  const mm = MODLAR.find(x => x.id === m);
+  $("#main").innerHTML = `<div class="screen gscreen">
+    <div class="ghead"><div class="gtitle">${tasSVG(mm.tas[0], mm.tas[1])}${mm.ad}</div>
+      <div class="lvls">${Array.from({ length: mm.n }, (_, i) => { const s = yildiz(m, i); return `<button class="lv ${i === lv ? "on" : ""}" data-lv="${i}">${i + 1}<small>${"★".repeat(s)}${"☆".repeat(3 - s)}</small></button>`; }).join("")}</div></div>
+    <div class="say" id="say">${sayHTML}</div>
+    <div class="stage ${stageCls}" id="stage"></div>
+    <div class="gctl" id="gctl"></div></div>`;
+  $$(".lv").forEach(b => b.onclick = () => { sfx("tap"); modAc(m, +b.dataset.lv); });
+}
+function say(html) { const s = $("#say"); if (s) s.innerHTML = html; }
+
+/* --- tahta --- */
+function tahta(n, opt = {}) {
+  const b = document.createElement("div"); b.className = "board"; b.style.setProperty("--n", n);
+  const g = document.createElement("div"); g.className = "grid"; g.style.gridTemplateColumns = `repeat(${n},1fr)`; g.style.gridTemplateRows = `repeat(${n},1fr)`;
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const s = document.createElement("div"); s.className = "sq" + ((r + c) % 2 ? " d" : ""); s.dataset.r = r; s.dataset.c = c; g.appendChild(s);
+  }
+  const pl = document.createElement("div"); pl.className = "pl";
+  const ov = document.createElementNS("http://www.w3.org/2000/svg", "svg"); ov.setAttribute("class", "ov"); ov.setAttribute("viewBox", `0 0 ${n * 100} ${n * 100}`); ov.setAttribute("preserveAspectRatio", "none");
+  b.append(g, ov, pl); b.n = n;
+  b.sq = (r, c) => g.children[r * n + c];
+  b.koy = (tip, col, r, c, cls = "") => {
+    const p = document.createElement("div"); p.className = "pz " + (n <= 5 ? "big " : n >= 8 ? "mid " : "") + cls;
+    p.style.width = p.style.height = (100 / n) + "%"; p.innerHTML = tasSVG(tip, col);
+    p.tasi = (rr, cc) => { p.style.left = (cc * 100 / n) + "%"; p.style.top = (rr * 100 / n) + "%"; p.r = rr; p.c = cc; };
+    p.tasi(r, c); p.tip = tip; p.col = col; pl.appendChild(p); return p;
+  };
+  b.ok = (r, c, d, len = .85) => { // tahta üstünde renkli yön oku
+    const Y = YON[d], x1 = c * 100 + 50 + Y.dc * 34, y1 = r * 100 + 50 + Y.dr * 34;
+    const x2 = x1 + Y.dc * 100 * len, y2 = y1 + Y.dr * 100 * len;
+    const px = -Y.dr, py = Y.dc;
+    ov.insertAdjacentHTML("beforeend", `<g opacity=".95"><line x1="${x1}" y1="${y1}" x2="${x2 - Y.dc * 18}" y2="${y2 - Y.dr * 18}" stroke="${Y.renk}" stroke-width="16" stroke-linecap="round"/>
+      <path d="M${x2 + Y.dc * 10} ${y2 + Y.dr * 10} L${x2 - Y.dc * 26 + px * 22} ${y2 - Y.dr * 26 + py * 22} L${x2 - Y.dc * 26 - px * 22} ${y2 - Y.dr * 26 - py * 22} Z" fill="${Y.renk}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>`);
+  };
+  b.okTemizle = () => { ov.innerHTML = ""; };
+  return b;
+}
+function fitGenel() {
+  const st = $("#stage"); if (!st) return;
+  const b = st.querySelector(".board"); if (!b) return;
+  const p = st.querySelector(".panel");
+  b.style.width = b.style.height = "40px";
+  const pad = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.6;
+  const W = st.clientWidth - pad, H = st.clientHeight - pad;
+  const row = getComputedStyle(st).flexDirection === "row";
+  let s = Math.min(W, H);
+  if (p) s = row ? Math.min(H, W - p.offsetWidth - pad * .7) : Math.min(W, H - p.offsetHeight - pad * .7);
+  s = Math.max(160, Math.floor(s / b.n) * b.n);
+  b.style.width = b.style.height = s + "px";
+}
+function hamleler(tip, r, c, n, engel = () => null, renk = "w") {
+  const out = [];
+  const ray = (dr, dc, dir, max = 99) => {
+    for (let k = 1, rr = r + dr, cc = c + dc; k <= max && rr >= 0 && cc >= 0 && rr < n && cc < n; k++, rr += dr, cc += dc) {
+      const e = engel(rr, cc);
+      if (e) { if (e !== renk) out.push({ r: rr, c: cc, dir, al: true }); break; }
+      out.push({ r: rr, c: cc, dir, k });
+    }
+  };
+  const straight = (max) => { ray(-1, 0, "u", max); ray(1, 0, "d", max); ray(0, -1, "l", max); ray(0, 1, "r", max); };
+  const diag = (max) => { ray(-1, -1, "x", max); ray(-1, 1, "x", max); ray(1, -1, "x", max); ray(1, 1, "x", max); };
+  if (tip === "kale") straight();
+  if (tip === "fil") diag();
+  if (tip === "vezir") { straight(); diag(); }
+  if (tip === "sah") { straight(1); diag(1); }
+  if (tip === "piyon") ray(-1, 0, "u", 1);
+  if (tip === "at") [[-2, -1], [-2, 1], [2, -1], [2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2]].forEach(([dr, dc]) => { const rr = r + dr, cc = c + dc; if (rr >= 0 && cc >= 0 && rr < n && cc < n) out.push({ r: rr, c: cc, dir: "L", k: 1 }); });
+  return out;
+}
+const DIRRENK = d => (YON[d] ? YON[d].renk : d === "x" ? "#a855f7" : "#f97316");
+
+/* --- kazanma penceresi --- */
+function kazandin(mod, lv, s, mesaj) {
+  yildizYaz(mod, lv, s); sfx("win"); konfeti();
+  const m = MODLAR.find(x => x.id === mod), son = lv >= m.n - 1;
+  const w = openDlg(`<div class="center"><h3>${["", "Aferin!", "Çok güzel!", "Harikasın!"][s]} 🎉</h3>
+    <div class="stars">${[1, 2, 3].map(i => STAR(i <= s, "s")).join("")}</div>
+    <p style="font-size:1.3rem;font-weight:800;margin:.2rem 0 1rem">${mesaj || ""}</p>
+    <div class="btns"><button class="btn" data-a="tekrar">🔁 Tekrar</button>
+    ${son ? '<button class="btn pri" data-a="menu">🏠 Menü</button>' : '<button class="btn pri" data-a="ileri">Sıradaki ▶</button>'}</div></div>`, { modal: true, noX: true });
+  w.querySelector('[data-a="tekrar"]').onclick = () => { sfx("tap"); modAc(mod, lv); };
+  const ileri = w.querySelector('[data-a="ileri"]'); if (ileri) ileri.onclick = () => { sfx("tap"); modAc(mod, lv + 1); };
+  const menu = w.querySelector('[data-a="menu"]'); if (menu) menu.onclick = () => { sfx("tap"); anaSayfa(); };
+}
+const yildizHesap = h => (h === 0 ? 3 : h <= 2 ? 2 : 1);
+
+/* =========================================================
+   1) TAŞLARLA TANIŞ
+   ========================================================= */
+function Tanis(lv) {
+  const tip = SIRA[lv], T = TASLAR[tip];
+  iskelet("tanis", lv, `${T.soz}<span class="sm">${T.alt}</span>`, "side");
+  const st = $("#stage");
+  const n = 7, pr = tip === "piyon" ? 4 : 3, pc = 3;
+  const card = document.createElement("div"); card.className = "panel";
+  card.innerHTML = `<div class="bigcard"><div class="bp">${tasSVG(tip, "w")}</div><div class="tx center"><h2>${T.ad}</h2><p>${["1.", "2.", "3.", "4.", "5.", "6."][lv]} taş · ${lv + 1}/6</p></div></div>`;
+  const b = tahta(n);
+  st.append(b, card);
+  const p = b.koy(tip, "w", pr, pc, "big");
+  const hm = hamleler(tip, pr, pc, n);
+  const dirs = [...new Set(hm.map(h => h.dir))];
+  card.insertAdjacentHTML("beforeend", legendHTML(dirs));
+  dirs.forEach(d => { if (YON[d]) b.ok(pr, pc, d, .7); });
+  // parlayan yollar (sırayla)
+  let anim = true;
+  function oynat() {
+    if (!anim) return;
+    $$(".sq.glow", b).forEach(s => s.classList.remove("glow"));
+    const byK = {}; hm.forEach(h => { (byK[h.k || 1] = byK[h.k || 1] || []).push(h); });
+    const ks = Object.keys(byK).map(Number).sort((a, c) => a - c);
+    ks.forEach((k, i) => G.later(() => { if (!anim) return; byK[k].forEach(h => { const s = b.sq(h.r, h.c); s.style.setProperty("--gc", DIRRENK(h.dir)); s.classList.add("glow"); }); sfx("step"); }, 300 + i * 260));
+    if (tip === "at") G.later(() => { p.classList.remove("hop"); void p.offsetWidth; p.classList.add("hop"); sfx("hop"); }, 200);
+    G.later(oynat, 300 + ks.length * 260 + 1700);
+  }
+  G.later(oynat, 400);
+  // Dene görevi
+  const gerek = Math.min(3, hm.length); let bulunan = new Set(), hata = 0, deneme = false;
+  $("#gctl").innerHTML = `<button class="btn" id="onc" ${lv === 0 ? "disabled" : ""}>◀ Önceki</button>
+    <button class="btn blue" id="dene">👆 Şimdi sen dene!</button>
+    <button class="btn pri" id="sira">${lv === 5 ? "🏠 Bitti" : "Sıradaki ▶"}</button>`;
+  $("#onc").onclick = () => { sfx("tap"); modAc("tanis", lv - 1); };
+  $("#sira").onclick = () => { sfx("tap"); lv === 5 ? anaSayfa() : modAc("tanis", lv + 1); };
+  $("#dene").onclick = () => {
+    sfx("tap"); anim = false; deneme = true; $$(".sq.glow", b).forEach(s => s.classList.remove("glow")); b.okTemizle();
+    say(`${T.ad} nereye gidebilir? ${gerek > 1 ? gerek + " kareye" : "Doğru kareye"} dokun!<span class="sm">Bulduğun kare parlayacak.</span>`);
+    $("#dene").disabled = true;
+  };
+  b.addEventListener("pointerdown", e => {
+    const s = e.target.closest(".sq"); if (!s) return;
+    if (!deneme) { $("#dene").click(); return; }
+    const r = +s.dataset.r, c = +s.dataset.c, h = hm.find(x => x.r === r && x.c === c);
+    if (r === pr && c === pc) return;
+    if (h) {
+      const key = r + "," + c; if (bulunan.has(key)) return;
+      bulunan.add(key); s.style.setProperty("--gc", DIRRENK(h.dir)); s.classList.add("fill"); sfx("good");
+      p.tasi(r, c); if (tip === "at") { p.classList.remove("hop"); void p.offsetWidth; p.classList.add("hop"); }
+      G.later(() => p.tasi(pr, pc), 650);
+      if (bulunan.size >= gerek) G.later(() => kazandin("tanis", lv, yildizHesap(hata), `${T.ad}: ${T.soz}`), 900);
+      else toast("Evet! " + (gerek - bulunan.size) + " kare daha", "good", 1200);
+    } else { hata++; s.classList.remove("wob"); void s.offsetWidth; s.classList.add("wob"); sfx("wrong"); toast(T.yanlis, "warn"); }
+  });
+  G.fit = fitGenel; fitGenel();
+  G.test = { hm, pr, pc, b };
+}
+
+/* =========================================================
+   2) KALE YOLU
+   ========================================================= */
+const YOL = [
+  { n: 5, k: [2, 2], e: [], msg: "Kale düz gider! Gidebildiği bütün karelere dokun." },
+  { n: 5, k: [4, 0], e: [], msg: "Kale köşede. Nerelere gidebilir?" },
+  { n: 8, k: [4, 3], e: [], msg: "Kocaman tahta! Kalenin yollarını bul." },
+  { n: 8, k: [5, 2], e: [[5, 5, "w", "piyon"]], msg: "Arkadaşının üstünden atlayamaz!" },
+  { n: 8, k: [3, 4], e: [[1, 4, "w", "piyon"], [3, 1, "w", "at"]], msg: "İki arkadaş yolu kapatıyor." },
+  { n: 8, k: [6, 3], e: [[2, 3, "w", "fil"], [6, 6, "w", "piyon"], [6, 0, "b", "piyon"]], msg: "Siyah piyonu alabilir ama arkasına geçemez!" }
+];
+function KaleYolu(lv) {
+  const L = YOL[lv], n = L.n, [kr, kc] = L.k;
+  iskelet("yol", lv, `${L.msg}<span class="sm">Kale düz gider, çapraz gitmez.</span>`, "side");
+  const st = $("#stage"), b = tahta(n);
+  const panel = document.createElement("div"); panel.className = "panel";
+  panel.innerHTML = `${legendHTML(["u", "d", "l", "r"])}<div class="stepinfo" id="kalan"></div>`;
+  st.append(b, panel);
+  const engel = (r, c) => { const e = L.e.find(x => x[0] === r && x[1] === c); return e ? e[2] : null; };
+  const ep = L.e.map(e => b.koy(e[3], e[2], e[0], e[1]));
+  const kale = b.koy("kale", "w", kr, kc, "dance");
+  const hm = hamleler("kale", kr, kc, n, engel, "w");
+  ["u", "d", "l", "r"].forEach(d => { if (hm.some(h => h.dir === d && (h.k === 1 || h.al && Math.abs(h.r - kr) + Math.abs(h.c - kc) === 1))) b.ok(kr, kc, d, .55); });
+  const bul = new Set(); let hata = 0, bitti = false;
+  const yaz = () => { $("#kalan").innerHTML = `Kalan: <b>${hm.length - bul.size}</b> kare<div class="rdots" style="flex-wrap:wrap">${hm.map((_, i) => `<i class="${i < bul.size ? "on" : ""}"></i>`).join("")}</div>`; };
+  yaz();
+  $("#gctl").innerHTML = `<button class="btn" id="ipucu">💡 İpucu</button><button class="btn ghost" id="bas">🔁 Baştan</button>`;
+  $("#bas").onclick = () => { sfx("tap"); modAc("yol", lv); };
+  $("#ipucu").onclick = () => {
+    sfx("tap"); hata++;
+    const h = hm.find(x => !bul.has(x.r + "," + x.c)); if (!h) return;
+    const s = b.sq(h.r, h.c); s.classList.add("hint"); G.later(() => s.classList.remove("hint"), 1600);
+  };
+  function dokun(r, c) {
+    if (bitti) return;
+    const s = b.sq(r, c), key = r + "," + c;
+    if (r === kr && c === kc || bul.has(key)) return;
+    const h = hm.find(x => x.r === r && x.c === c);
+    if (h) {
+      bul.add(key); s.style.setProperty("--gc", YON[h.dir].renk); s.classList.add("fill"); sfx("good");
+      if (h.al) { toast("Siyah piyonu aldı! 👏", "good"); const t = ep.find(x => x.r === r && x.c === c); if (t) t.classList.add("gone"); }
+      yaz();
+      if (bul.size === hm.length) { bitti = true; kale.classList.add("hop"); G.later(() => kazandin("yol", lv, yildizHesap(hata), "Kalenin bütün yollarını buldun!"), 700); }
+    } else {
+      hata++; s.classList.remove("wob"); void s.offsetWidth; s.classList.add("wob"); sfx("wrong");
+      let m = "Kale çapraz gidemez!";
+      if (engel(r, c) === "w") m = "Orada arkadaşı var, oraya gidemez!";
+      else if (r === kr || c === kc) m = "Arkadaşının üstünden atlayamaz!";
+      else if (Math.abs(r - kr) !== Math.abs(c - kc)) m = "Kale düz gider! Aynı sıra ya da sütun.";
+      toast(m, "warn");
+    }
+  }
+  b.addEventListener("pointerdown", e => { const s = e.target.closest(".sq"); if (s) dokun(+s.dataset.r, +s.dataset.c); });
+  G.fit = fitGenel; fitGenel();
+  G.test = { hedef: hm.map(h => [h.r, h.c]), dokun };
+}
+
+/* =========================================================
+   3) KALEYİ KODLA
+   ========================================================= */
+const KOD = [
+  { s: [4, 2], t: [2, 2], o: [], msg: "Kaleyi yıldıza götür! Ok kartı ekle, BAŞLAT'a bas." },
+  { s: [2, 0], t: [2, 3], o: [], msg: "Yıldız sağda! Kaç kart gerekir?" },
+  { s: [0, 2], t: [3, 2], o: [], msg: "Bu kez yıldız aşağıda: GERİ (aşağı)!" },
+  { s: [4, 0], t: [1, 3], o: [], msg: "Önce İLERİ (yukarı), sonra SAĞ." },
+  { s: [4, 1], t: [0, 1], o: [[2, 1]], msg: "Yolda engel var! Etrafından dolaş." },
+  { s: [0, 0], t: [4, 4], o: [[0, 2], [2, 0], [2, 2]], msg: "Engellere çarpma, yıldıza ulaş." },
+  { s: [4, 4], t: [0, 0], o: [[3, 3], [2, 1], [1, 3], [1, 0]], msg: "Uzun yol! Adım adım düşün." },
+  { s: [4, 2], t: [0, 2], o: [[3, 2], [1, 1], [1, 2], [1, 3]], msg: "Usta kodcu! Yıldız duvarın arkasında." }
+];
+function kodYol(L) { // en kısa yol (ipucu için)
+  const n = 5, key = (r, c) => r * n + c, prev = {}, q = [L.s], seen = new Set([key(...L.s)]);
+  const engel = (r, c) => L.o.some(o => o[0] === r && o[1] === c);
+  while (q.length) {
+    const [r, c] = q.shift();
+    if (r === L.t[0] && c === L.t[1]) { const path = []; let k = key(r, c); while (prev[k]) { path.unshift(prev[k].d); k = prev[k].p; } return path; }
+    for (const d of ["u", "r", "d", "l"]) { const rr = r + YON[d].dr, cc = c + YON[d].dc; if (rr < 0 || cc < 0 || rr >= n || cc >= n || engel(rr, cc) || seen.has(key(rr, cc))) continue; seen.add(key(rr, cc)); prev[key(rr, cc)] = { p: key(r, c), d }; q.push([rr, cc]); }
+  }
+  return null;
+}
+const engelSVG = `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="34" ry="6" fill="rgba(60,30,0,.18)"/><rect x="16" y="30" width="68" height="56" rx="12" fill="#a3e635" stroke="#4d7c0f" stroke-width="3"/><circle cx="34" cy="34" r="18" fill="#84cc16" stroke="#4d7c0f" stroke-width="3"/><circle cx="62" cy="30" r="20" fill="#84cc16" stroke="#4d7c0f" stroke-width="3"/><circle cx="40" cy="58" r="3" fill="#365314"/><circle cx="60" cy="58" r="3" fill="#365314"/><path d="M44 67 Q50 71 56 67" stroke="#365314" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="30" cy="70" r="5" fill="#f472b6"/><circle cx="72" cy="66" r="5" fill="#facc15"/></svg>`;
+function Kodla(lv) {
+  const L = KOD[lv], n = 5, MAX = 12;
+  iskelet("kodla", lv, `${L.msg}<span class="sm">Bir kart = bir kare. Kale düz gider; SOL ve SAĞ kartında kale dönmez, yana kayar.</span>`, "side");
+  const st = $("#stage"), b = tahta(n);
+  const panel = document.createElement("div"); panel.className = "panel";
+  panel.innerHTML = `<div class="pal">${["u", "d", "l", "r"].map(d => `<button class="ac ${d}" data-d="${d}">${okSVG(d, d === "l" ? "#3b2a1a" : "#fff")}<span>${YON[d].ad}</span></button>`).join("")}</div>
+    <div class="seq" id="seq"></div>
+    <div class="row2"><button class="btn" id="sil">⌫ Sil</button><button class="btn" id="tem">🧽 Temizle</button></div>
+    <button class="btn org" id="baslat">▶ BAŞLAT</button>`;
+  st.append(b, panel);
+  L.o.forEach(o => { const s = b.sq(o[0], o[1]); s.innerHTML = engelSVG; s.querySelector("svg").style.cssText = "width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))"; });
+  const ys = b.sq(L.t[0], L.t[1]); ys.innerHTML = STAR(true); ys.querySelector("svg").style.cssText = "width:80%;height:80%;margin:10%;animation:breath 1.4s infinite";
+  const kale = b.koy("kale", "w", L.s[0], L.s[1]);
+  let seq = [], calisiyor = false, deneme = 0;
+  const ciz = () => {
+    $("#seq").innerHTML = seq.length ? seq.map((d, i) => `<button class="sc ${d}" data-i="${i}" aria-label="${YON[d].ad}">${okSVG(d, d === "l" ? "#3b2a1a" : "#fff")}</button>`).join("") : `<span class="empty">Ok kartlarını buraya ekle</span>`;
+    $("#baslat").disabled = !seq.length;
+  };
+  ciz();
+  $$(".ac", panel).forEach(bt => bt.onclick = () => { if (calisiyor) return; if (seq.length >= MAX) { toast("En fazla " + MAX + " kart!", "warn"); return; } seq.push(bt.dataset.d); sfx("tap"); ciz(); });
+  $("#seq").onclick = e => { const c = e.target.closest(".sc"); if (!c || calisiyor) return; seq.splice(+c.dataset.i, 1); sfx("tap"); ciz(); };
+  $("#sil").onclick = () => { if (calisiyor) return; seq.pop(); sfx("tap"); ciz(); };
+  $("#tem").onclick = () => { if (calisiyor) return; seq = []; sfx("tap"); ciz(); };
+  $("#gctl").innerHTML = `<button class="btn" id="ipucu">💡 İpucu</button>`;
+  $("#ipucu").onclick = () => {
+    sfx("tap"); deneme++;
+    const yol = kodYol(L); let r = L.s[0], c = L.s[1];
+    yol.forEach(d => { r += YON[d].dr; c += YON[d].dc; const s = b.sq(r, c); s.classList.add("path"); G.later(() => s.classList.remove("path"), 2600); });
+    toast("Turuncu noktaları takip et!", "", 2200);
+  };
+  const engel = (r, c) => L.o.some(o => o[0] === r && o[1] === c);
+  function geriDon() { kale.tasi(L.s[0], L.s[1]); $$(".sc", panel).forEach(x => x.classList.remove("now")); calisiyor = false; }
+  function baslat() {
+    if (calisiyor || !seq.length) return;
+    calisiyor = true; deneme++; sfx("tap");
+    let r = L.s[0], c = L.s[1], i = 0;
+    const cards = $$(".sc", panel);
+    const adim = () => {
+      cards.forEach(x => x.classList.remove("now"));
+      if (i >= seq.length) {
+        sfx("wrong"); toast("Yıldıza biraz daha var! Kart ekle.", "warn", 2200);
+        G.later(geriDon, 900); return;
+      }
+      const d = seq[i], card = cards[i]; card.classList.add("now");
+      const rr = r + YON[d].dr, cc = c + YON[d].dc;
+      if (rr < 0 || cc < 0 || rr >= n || cc >= n || engel(rr, cc)) {
+        // nazikçe çarp ve geri sek
+        kale.style.left = ((c + YON[d].dc * .3) * 100 / n) + "%"; kale.style.top = ((r + YON[d].dr * .3) * 100 / n) + "%";
+        sfx("bump");
+        G.later(() => { kale.tasi(r, c); card.classList.add("bad"); }, 260);
+        toast(rr < 0 || cc < 0 || rr >= n || cc >= n ? "Tahtanın dışına çıkamaz! Yanıp sönen kartı değiştir." : "Engel var! Yanıp sönen kartı değiştir.", "warn", 2600);
+        G.later(() => { card.classList.remove("bad"); geriDon(); }, 2000);
+        return;
+      }
+      r = rr; c = cc; kale.tasi(r, c); sfx("step"); i++;
+      if (r === L.t[0] && c === L.t[1]) {
+        G.later(() => { cards.forEach(x => x.classList.remove("now")); kale.classList.add("hop"); kazandin("kodla", lv, deneme <= 1 ? 3 : deneme === 2 ? 2 : 1, `${seq.length} kartla yıldıza ulaştın!`); }, 500);
+        return;
+      }
+      G.later(adim, 520);
+    };
+    G.later(adim, 250);
+  }
+  $("#baslat").onclick = baslat;
+  G.fit = fitGenel; fitGenel();
+  G.test = { cozum: kodYol(L), ekle: d => { seq.push(d); ciz(); }, baslat };
+}
+
+/* =========================================================
+   4) TAŞLARI DİZ
+   ========================================================= */
+function dizAdimlar(col) {
+  const arka = col === "w" ? 7 : 0, on = col === "w" ? 6 : 1, rn = col === "w" ? "Beyaz" : "Siyah";
+  return [
+    { tip: "piyon", col, kare: [0, 1, 2, 3, 4, 5, 6, 7].map(c => [on, c]), msg: `${rn} piyonlar en öne! Bütün sıra piyonların.` },
+    { tip: "kale", col, kare: [[arka, 0], [arka, 7]], msg: "Kale köşede oturur." },
+    { tip: "at", col, kare: [[arka, 1], [arka, 6]], msg: "Atlar kalenin yanına." },
+    { tip: "fil", col, kare: [[arka, 2], [arka, 5]], msg: "Filler atın yanına." },
+    { tip: "vezir", col, kare: [[arka, 3]], msg: col === "w" ? "Vezir kendi renginde: beyaz vezir beyaz kareye!" : "Vezir kendi renginde: siyah vezir siyah kareye!" },
+    { tip: "sah", col, kare: [[arka, 4]], msg: "Şah son boş kareye, vezirin yanına." }
+  ];
+}
+function Diz(lv) {
+  let adimlar;
+  if (lv === 0) adimlar = dizAdimlar("w");
+  else if (lv === 1) adimlar = dizAdimlar("b");
+  else { const w = dizAdimlar("w"), bl = dizAdimlar("b"); adimlar = w.map((a, i) => ({ tip: a.tip, ikili: [a, bl[i]], kare: a.kare.concat(bl[i].kare), msg: a.msg.replace(/^Beyaz /, "Beyaz ve siyah ").replace("beyaz vezir beyaz kareye!", "beyaz vezir beyaz kareye, siyah vezir siyah kareye!") })); }
+  iskelet("diz", lv, "", "side");
+  const st = $("#stage"), b = tahta(8);
+  const panel = document.createElement("div"); panel.className = "panel";
+  panel.innerHTML = `<div class="stepinfo" id="adimNo"></div><div class="tray" id="tray"></div>`;
+  st.append(b, panel);
+  if (lv === 1) dizAdimlar("w").forEach(a => a.kare.forEach(k => b.koy(a.tip, "w", k[0], k[1])));
+  let ai = 0, hata = 0, dolu = new Set(), secili = null;
+  const tray = $("#tray");
+  function adimKur() {
+    const A = adimlar[ai];
+    say(`${A.msg}<span class="sm">Taşı sürükle ya da önce taşa sonra kareye dokun.</span>`);
+    $("#adimNo").innerHTML = `Adım ${ai + 1} / ${adimlar.length}`;
+    $$(".sq.tgt", b).forEach(s => s.classList.remove("tgt", "faint"));
+    A.kare.forEach(k => { const s = b.sq(k[0], k[1]); s.classList.add("tgt"); if (lv === 2) s.classList.add("faint"); });
+    const parcalar = A.ikili ? A.ikili.flatMap(x => x.kare.map(() => x.col)) : A.kare.map(() => A.col);
+    tray.innerHTML = parcalar.map(col => `<div class="tp" data-tip="${A.tip}" data-col="${col}">${tasSVG(A.tip, col)}</div>`).join("");
+    const ts = parcalar.length > 8 ? "4rem" : parcalar.length > 4 ? "4.8rem" : "6.4rem"; tray.style.setProperty("--ts", ts);
+    $$(".tp", tray).forEach(baglaSurukle);
+    G.fit && G.fit();
+  }
+  function gecerli(r, c, tip, col) {
+    const A = adimlar[ai]; if (dolu.has(r + "," + c)) return false;
+    const list = A.ikili ? A.ikili.find(x => x.col === col).kare : A.kare;
+    return tip === A.tip && list.some(k => k[0] === r && k[1] === c);
+  }
+  function yerlestir(el, r, c) {
+    dolu.add(r + "," + c); const p = b.koy(el.dataset.tip, el.dataset.col, r, c); p.classList.add("hop");
+    b.sq(r, c).classList.remove("tgt", "faint"); el.remove(); sfx("snap");
+    if (!$(".tp", tray)) {
+      ai++;
+      if (ai >= adimlar.length) { G.later(() => kazandin("diz", lv, yildizHesap(Math.max(0, hata - 1)), lv === 0 ? "Beyaz taşlar yerinde! Şimdi sıra siyahlarda." : lv === 1 ? "Siyah taşlar da yerinde!" : "Bütün taşları dizdin, satranca hazırsın!"), 500); }
+      else { sfx("good"); toast("Süper! Sıradaki taşlar geliyor.", "good", 1300); G.later(adimKur, 700); }
+    }
+  }
+  function yanlis(sq) { hata++; sfx("wrong"); if (sq) { sq.classList.remove("wob"); void sq.offsetWidth; sq.classList.add("wob"); } toast("Parlayan karelere bak!", "warn", 1500); if (lv === 2) $$(".sq.tgt", b).forEach(s => s.classList.remove("faint")); }
+  function kareBul(x, y) { const el = document.elementFromPoint(x, y); return el && el.closest && el.closest(".board .sq"); }
+  function baglaSurukle(el) {
+    el.addEventListener("pointerdown", e => {
+      e.preventDefault(); ac();
+      const sx = e.clientX, sy = e.clientY, rect = el.getBoundingClientRect();
+      let ghost = null, over = null, moved = false;
+      try { el.setPointerCapture(e.pointerId); } catch (er) {}
+      const sqSize = b.getBoundingClientRect().width / 8;
+      const mv = ev => {
+        if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
+        if (!moved) {
+          moved = true; ghost = document.createElement("div"); ghost.className = "dragGhost";
+          ghost.style.width = ghost.style.height = Math.max(sqSize * 1.05, 48) + "px"; ghost.innerHTML = el.innerHTML; document.body.appendChild(ghost); el.classList.add("lift");
+          if (secili) { secili.classList.remove("sel"); secili = null; }
+        }
+        ghost.style.left = ev.clientX + "px"; ghost.style.top = ev.clientY + "px";
+        const s = kareBul(ev.clientX, ev.clientY); if (over !== s) { over && over.classList.remove("over"); over = s; over && over.classList.add("over"); }
+      };
+      const up = ev => {
+        el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+        over && over.classList.remove("over");
+        if (!moved) { // dokun-seç
+          if (secili === el) { el.classList.remove("sel"); secili = null; return; }
+          secili && secili.classList.remove("sel"); secili = el; el.classList.add("sel"); sfx("tap"); return;
+        }
+        const s = kareBul(ev.clientX, ev.clientY);
+        if (s && gecerli(+s.dataset.r, +s.dataset.c, el.dataset.tip, el.dataset.col)) { ghost.remove(); yerlestir(el, +s.dataset.r, +s.dataset.c); }
+        else { // kayarak geri döner
+          yanlis(s);
+          ghost.classList.add("back"); ghost.style.left = (rect.left + rect.width / 2) + "px"; ghost.style.top = (rect.top + rect.height * .6) + "px"; ghost.style.transform = "translate(-50%,-60%) scale(.9)";
+          setTimeout(() => { ghost.remove(); el.classList.remove("lift"); }, 320);
+        }
+      };
+      el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    });
+  }
+  b.addEventListener("pointerdown", e => {
+    const s = e.target.closest(".sq"); if (!s || !secili) return;
+    if (gecerli(+s.dataset.r, +s.dataset.c, secili.dataset.tip, secili.dataset.col)) { const el = secili; secili = null; yerlestir(el, +s.dataset.r, +s.dataset.c); }
+    else yanlis(s);
+  });
+  $("#gctl").innerHTML = `<button class="btn ghost" id="bas">🔁 Baştan</button>`;
+  $("#bas").onclick = () => { sfx("tap"); modAc("diz", lv); };
+  G.fit = fitGenel; adimKur(); fitGenel();
+  G.test = { adim: () => adimlar[ai], b };
+}
+
+/* =========================================================
+   5) HANGİSİ KAYBOLDU?
+   ========================================================= */
+const KAYIP = [{ k: 3, renk: "w" }, { k: 3, renk: "w" }, { k: 4, renk: "w" }, { k: 4, renk: "wb" }, { k: 5, renk: "wb" }, { k: 5, renk: "wb" }];
+function Kayip(lv) {
+  const L = KAYIP[lv], TUR = 3;
+  iskelet("kayip", lv, "Bak ve hatırla!", "");
+  const st = $("#stage"); st.style.flexDirection = "column";
+  let tur = 0, dogruIlk = 0, dizi = [], kayip = -1, hataBuTur = false, bekle = true;
+  st.innerHTML = `<div class="shelf" id="shelf"></div><div class="tbar" id="tbar"><i></i></div><div class="opts" id="opts"></div><div class="rdots" id="rd"></div>`;
+  $("#gctl").innerHTML = `<button class="btn ghost" id="bas">🔁 Baştan</button>`;
+  $("#bas").onclick = () => { sfx("tap"); modAc("kayip", lv); };
+  const havuz = () => { const a = []; SIRA.forEach(t => { a.push([t, "w"]); if (L.renk === "wb") a.push([t, "b"]); }); return a; };
+  function rdots() { $("#rd").innerHTML = Array.from({ length: TUR }, (_, i) => `<i class="${i < tur ? "on" : ""}"></i>`).join(""); }
+  function raf(goster) {
+    $("#shelf").innerHTML = dizi.map((p, i) => (goster || i !== kayip) ? `<div class="slot">${tasSVG(p[0], p[1])}</div>` : `<div class="slot q">?</div>`).join("") + `<div class="curtain" id="cur">🙈</div>`;
+  }
+  function turBasla() {
+    bekle = true; hataBuTur = false; rdots();
+    const h = shuffle(havuz()); dizi = h.slice(0, L.k); kayip = rnd(L.k);
+    raf(true); $("#opts").innerHTML = "";
+    say(`Bak ve hatırla! <span class="sm">${L.k} taş var. Hepsine iyi bak.</span>`);
+    const sure = 2600 + L.k * 600, bar = $("#tbar i");
+    bar.style.transition = "none"; bar.style.width = "100%"; void bar.offsetWidth; bar.style.transition = `width ${sure}ms linear`; bar.style.width = "0%";
+    G.later(() => {
+      $("#cur").classList.add("down"); sfx("whoosh"); say("Gözlerini kapat... 🙈");
+      G.later(() => {
+        raf(false); const c = $("#cur"); c.classList.add("down"); void c.offsetWidth; c.classList.remove("down"); sfx("whoosh");
+        say("Hangisi kayboldu?<span class='sm'>Aşağıdan kaybolan taşa dokun.</span>");
+        const kalan = h.slice(L.k); const secenek = shuffle([dizi[kayip], ...shuffle(kalan).slice(0, 2)]);
+        $("#opts").innerHTML = secenek.map(p => `<button class="opt" data-t="${p[0]}" data-c="${p[1]}" aria-label="${TASLAR[p[0]].ad}">${tasSVG(p[0], p[1])}</button>`).join("");
+        bekle = false; G.cevap = dizi[kayip];
+      }, 1100);
+    }, sure);
+  }
+  $("#opts").addEventListener("click", e => {
+    const o = e.target.closest(".opt"); if (!o || bekle) return;
+    if (o.dataset.t === dizi[kayip][0] && o.dataset.c === dizi[kayip][1]) {
+      bekle = true; o.classList.add("ok"); sfx("good"); if (!hataBuTur) dogruIlk++;
+      raf(true); $$(".slot", $("#shelf"))[kayip].classList.add("jump");
+      toast(`Evet! ${dizi[kayip][1] === "b" ? "Siyah" : "Beyaz"} ${TASLAR[dizi[kayip][0]].ad} kaybolmuştu.`, "good", 1600);
+      tur++; rdots();
+      if (tur >= TUR) G.later(() => kazandin("kayip", lv, Math.max(1, dogruIlk), "Hafızan çok güçlü!"), 1200);
+      else G.later(turBasla, 1700);
+    } else { hataBuTur = true; sfx("wrong"); o.classList.remove("wob"); void o.offsetWidth; o.classList.add("wob"); toast("Bir daha düşün!", "warn", 1200); }
+  });
+  G.fit = () => {};
+  turBasla();
+}
+
+/* =========================================================
+   Oyuncu seçimi, Ayarlar, Öğretmen Paneli, QR, Karşılama
+   ========================================================= */
+function kimOynuyor() {
+  const v = veri(); const gruplar = [...new Set(Object.values(v.oyuncular).map(o => o.grup).filter(g => g && g !== "Misafir"))];
+  const w = openDlg(`<h3>👤 Kim oynuyor?</h3>
+    <p class="faint" style="margin:0 0 .6rem">Öğretmen grup adını yazabilir (örn. Papatyalar). Çocuğun adı isteğe bağlı.</p>
+    <input class="inp" id="gIn" placeholder="Grup adı (örn. Papatyalar)" value="${esc(OYUNCU.grup)}" maxlength="30">
+    ${gruplar.length ? `<div class="segs" style="margin:.5rem 0">${gruplar.map(g => `<button class="seg" data-g="${esc(g)}">${esc(g)}</button>`).join("")}</div>` : ""}
+    <input class="inp" id="aIn" placeholder="Çocuğun adı (isteğe bağlı)" value="${esc(OYUNCU.ad)}" maxlength="24" style="margin-top:.5rem">
+    <div class="btns"><button class="btn pri" id="kBas">✔ Başla</button><button class="btn org" id="misafir" style="font-size:1.3rem">😊 Misafir olarak oyna</button></div>`);
+  $$(".seg", w).forEach(s => s.onclick = () => { $("#gIn").value = s.dataset.g; sfx("tap"); });
+  $("#kBas").onclick = () => { OYUNCU = { grup: $("#gIn").value.trim(), ad: $("#aIn").value.trim() }; LS.set("devtaslar_oyuncu", OYUNCU); sfx("good"); anaSayfa(); };
+  $("#misafir").onclick = () => { OYUNCU = { grup: "", ad: "" }; LS.set("devtaslar_oyuncu", OYUNCU); sfx("good"); anaSayfa(); };
+}
+function ayarlar() {
+  const cb = document.body.classList.contains("cocukBoyu");
+  const w = openDlg(`<h3>⚙️ Ayarlar</h3>
+    <h4>🧰 Araçlar</h4>
+    <div class="trow">📏 Çocuk Boyu <button class="tg ${cb ? "on" : ""}" id="tCb">${cb ? "Açık" : "Kapalı"}</button></div>
+    <div class="trow">🔊 Ses <button class="tg ${AYAR.ses ? "on" : ""}" id="tSes">${AYAR.ses ? "Açık" : "Kapalı"}</button></div>
+    <div class="trow">🎵 Müzik <button class="tg ${AYAR.muzik ? "on" : ""}" id="tMz">${AYAR.muzik ? "Açık" : "Kapalı"}</button></div>
+    <div class="trow" style="flex-wrap:wrap">🔍 Ekran ölçeği <div class="segs">${[["oto", "Otomatik"], ["tablet", "Tablet"], ["tahta", "Akıllı Tahta"], ["buyuk", "Büyük Tahta"]].map(([k, a]) => `<button class="seg ${AYAR.olcek === k ? "on" : ""}" data-o="${k}">${a}</button>`).join("")}</div></div>
+    <div class="trow">♻️ İlerlemeyi sıfırla <button class="tg" id="tSif">Sıfırla</button></div>
+    <h4>👨‍🏫 Öğretmen</h4>
+    <div class="btns" style="justify-content:flex-start"><button class="btn" id="ogr">🔒 Öğretmen Paneli</button><button class="btn" id="kim2">👤 Kim oynuyor?</button></div>
+    <div class="btns" style="justify-content:flex-start;margin-top:.8rem"><button class="btn ghost faint" id="qrB">📲 QR</button><button class="btn ghost faint" id="welB">❔ Tanıtımı göster</button>
+      <a class="btn ghost faint" href="${SITE}" style="text-decoration:none">🌐 Siteye dön</a></div>
+    <div class="ver">Dev Taşlar · Sürüm ${SURUM}<br>Barış Öğretmen · baris-ogretmen.github.io/site-1</div>`);
+  $("#tCb").onclick = () => { ZIRVE_cocukBoyu(); sfx("tap"); ayarlar(); };
+  $("#tSes").onclick = () => { AYAR.ses = !AYAR.ses; ayarKaydet(); sfx("tap"); ayarlar(); };
+  $("#tMz").onclick = () => { AYAR.muzik = !AYAR.muzik; ayarKaydet(); AYAR.muzik ? muzikBasla() : muzikDur(); sfx("tap"); ayarlar(); };
+  $$("[data-o]", w).forEach(s => s.onclick = () => { AYAR.olcek = s.dataset.o; ayarKaydet(); olcekUygula(); sfx("tap"); G && G.fit && G.fit(); ayarlar(); });
+  $("#tSif").onclick = () => {
+    if (!confirm("Bu oyuncunun yıldızları silinsin mi?")) return;
+    const v = veri(); delete v.oyuncular[oyKey()]; LS.set("devtaslar_veri", v); toplamGoster(); toast("İlerleme sıfırlandı"); anaSayfa();
+  };
+  $("#ogr").onclick = () => { sfx("tap"); pinSor(); };
+  $("#kim2").onclick = () => { sfx("tap"); kimOynuyor(); };
+  $("#qrB").onclick = () => { sfx("tap"); qrGoster(); };
+  $("#welB").onclick = () => { sfx("tap"); karsilama(); };
+}
+function pinSor() {
+  let gir = "";
+  const pin = String(LS.get("devtaslar_pin", "1234"));
+  const w = openDlg(`<h3 class="center">🔒 Öğretmen PIN</h3><div class="pin" id="pd">${"<i></i>".repeat(4)}</div>
+    <div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9, "⌫", 0, "✔"].map(k => `<button data-k="${k}">${k}</button>`).join("")}</div>
+    <p class="faint center">İlk PIN: 1234 (panelden değiştirilebilir)</p>`);
+  const goster = () => $$("#pd i").forEach((d, i) => d.classList.toggle("on", i < gir.length));
+  $$("[data-k]", w).forEach(bt => bt.onclick = () => {
+    const k = bt.dataset.k; sfx("tap");
+    if (k === "⌫") gir = gir.slice(0, -1); else if (k !== "✔" && gir.length < 4) gir += k;
+    goster();
+    if (gir.length === 4 || k === "✔") { if (gir === pin) ogretmenPaneli(); else if (gir.length === 4) { toast("PIN yanlış", "warn"); gir = ""; goster(); } }
+  });
+}
+function ogretmenPaneli() {
+  const v = veri(), list = Object.values(v.oyuncular).sort((a, b) => (a.grup + a.ad).localeCompare(b.grup + b.ad, "tr"));
+  const tarih = t => t ? new Date(t).toLocaleString("tr-TR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "-";
+  const w = openDlg(`<h3>👨‍🏫 Öğretmen Paneli</h3>
+    ${list.length ? `<div style="overflow-x:auto"><table class="st"><tr><th>Grup</th><th>Ad</th>${MODLAR.map(m => `<th>${m.ad.split(" ")[0]}</th>`).join("")}<th>Toplam</th><th>Son</th></tr>
+    ${list.map(o => `<tr><td>${esc(o.grup)}</td><td>${esc(o.ad) || "-"}</td>${MODLAR.map(m => `<td>⭐${modToplam(m.id, o)}</td>`).join("")}<td><b>${MODLAR.reduce((a, m) => a + modToplam(m.id, o), 0)}</b></td><td>${tarih(o.son)}</td></tr>`).join("")}</table></div>`
+      : `<p>Henüz kayıt yok. Çocuklar oynadıkça burada görünecek.</p>`}
+    <div class="btns" style="justify-content:flex-start"><button class="btn pri" id="tsv">📋 Excel'e kopyala</button><button class="btn" id="pinD">🔑 PIN değiştir</button><button class="btn ghost" id="hepsiSil">🗑 Tüm kayıtları sil</button></div>
+    <textarea id="tsvAlan" style="position:absolute;left:-9999px"></textarea>`);
+  $("#tsv").onclick = () => {
+    const satir = [["Grup", "Ad", ...MODLAR.map(m => m.ad + " ⭐"), "Toplam ⭐", "Tamamlanan bölüm", "Son oynama"].join("\t")]
+      .concat(list.map(o => [o.grup, o.ad, ...MODLAR.map(m => modToplam(m.id, o)), MODLAR.reduce((a, m) => a + modToplam(m.id, o), 0), o.tamam || 0, tarih(o.son)].join("\t"))).join("\n");
+    const ok = () => toast("Kopyalandı! Excel'e yapıştırabilirsiniz.", "good");
+    const yedek = () => { const t = $("#tsvAlan"); t.value = satir; t.select(); try { document.execCommand("copy"); ok(); } catch (e) { toast("Kopyalanamadı", "warn"); } };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(satir).then(ok, yedek); else yedek();
+  };
+  $("#pinD").onclick = () => { const p = prompt("Yeni 4 haneli PIN:"); if (p && /^\d{4}$/.test(p)) { LS.set("devtaslar_pin", p); toast("PIN değişti", "good"); } else if (p) toast("PIN 4 rakam olmalı", "warn"); };
+  $("#hepsiSil").onclick = () => { if (confirm("Bütün grupların kayıtları silinsin mi?")) { LS.set("devtaslar_veri", { oyuncular: {} }); toplamGoster(); ogretmenPaneli(); } };
+}
+function qrGoster() {
+  const url = location.href;
+  const w = openDlg(`<h3>📲 QR ile paylaş</h3><div class="qrbox" id="qrBox"><p class="faint">QR hazırlanıyor…</p></div>
+    <input class="inp" value="${esc(url)}" readonly id="qrUrl"><div class="btns"><button class="btn" id="kop">📋 Bağlantıyı kopyala</button></div>`);
+  $("#kop").onclick = () => { const i = $("#qrUrl"); i.select(); try { (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast("Kopyalandı", "good"), () => { document.execCommand("copy"); toast("Kopyalandı", "good"); }); } catch (e) {} };
+  const not = m => { const q = $("#qrBox"); if (q) q.innerHTML = `<p style="font-weight:800;text-align:center">${m}</p>`; };
+  if (location.protocol === "file:") { not("Bu oyun bilgisayardan (dosya olarak) açıldı. QR için oyunu siteden açın: baris-ogretmen.github.io/site-1 🙂"); return; }
+  const yap = () => { try { const q = qrcode(0, "M"); q.addData(url); q.make(); $("#qrBox").innerHTML = q.createSvgTag(6, 8); } catch (e) { not("QR oluşturulamadı. Bağlantıyı kopyalayabilirsiniz."); } };
+  if (window.qrcode) return yap();
+  const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+  const to = setTimeout(() => not("İnternet yok gibi görünüyor. Bağlantıyı kopyalayabilirsiniz."), 6000);
+  s.onload = () => { clearTimeout(to); yap(); }; s.onerror = () => { clearTimeout(to); not("İnternet yok gibi görünüyor. Bağlantıyı kopyalayabilirsiniz."); };
+  document.head.appendChild(s);
+}
+const KARSILAMA = [
+  { t: ["kale", "w", "vezir", "b", "at", "w"], h: "Dev Taşlar'a hoş geldin!", p: "Kocaman satranç taşlarıyla oynayıp öğreneceğiz. Önce kale, sonra diğer taşlar." },
+  { t: ["kale", "w", "piyon", "w", "fil", "b"], h: "Taşlarla Tanış · Kale Yolu", p: "Her taşın nasıl gittiğini gör. Sonra kalenin gidebildiği karelere dokun." },
+  { t: ["kale", "w"], h: "Kaleyi Kodla", p: "Renkli ok kartlarını diz: İLERİ (yukarı) yeşil, GERİ (aşağı) kırmızı, SOL sarı, SAĞ mavi. Turuncu BAŞLAT'a bas!", ok: true },
+  { t: ["sah", "w", "vezir", "w", "at", "b"], h: "Taşları Diz · Hangisi Kayboldu?", p: "Taşları evlerine taşı, kaybolan taşı bul. Öğretmen paneli ⚙️ Ayarlar'da." }
+];
+function karsilama(i = 0) {
+  const K = KARSILAMA[i], son = i === KARSILAMA.length - 1;
+  const ikon = []; for (let j = 0; j < K.t.length; j += 2) ikon.push(tasSVG(K.t[j], K.t[j + 1]));
+  const w = openDlg(`<div class="wel"><div class="wi">${ikon.join("")}</div><h3>${K.h}</h3><p>${K.p}</p>
+    ${K.ok ? `<div class="legend">${["u", "d", "l", "r"].map(d => `<span class="lg ${d}">${okSVG(d, d === "l" ? "#3b2a1a" : "#fff")}${YON[d].ad}</span>`).join("")}<span class="lg" style="background:#f97316">▶ BAŞLAT</span></div>` : ""}
+    <div class="wdots">${KARSILAMA.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>
+    <div class="btns">${i > 0 ? '<button class="btn" id="wG">◀</button>' : ""}<button class="btn pri" id="wI">${son ? "Başlayalım! 🎉" : "İleri ▶"}</button></div></div>`, { modal: true });
+  LS.set("zirve_karsilama_goruldu_devtaslar", 1);
+  if (i > 0) $("#wG").onclick = () => { sfx("tap"); karsilama(i - 1); };
+  $("#wI").onclick = () => { sfx(son ? "good" : "tap"); if (son) { closeDlg(); LS.set("zirve_karsilama_goruldu_devtaslar", 1); } else karsilama(i + 1); };
+  w.querySelector("[data-close]") && w.querySelector("[data-close]").addEventListener("click", () => LS.set("zirve_karsilama_goruldu_devtaslar", 1));
+}
+function evMenusu() {
+  const w = openDlg(`<h3>🏠 Nereye gidelim?</h3><div class="btns" style="flex-direction:column;align-items:stretch">
+    <button class="btn pri" id="hMenu" style="min-height:4.6rem">♜ Oyun menüsü</button>
+    <a class="btn blue" href="${SITE}" style="text-decoration:none;min-height:4.6rem">🌐 Siteye dön</a></div>
+    <p class="faint center">baris-ogretmen.github.io/site-1</p>`);
+  $("#hMenu").onclick = () => { sfx("tap"); anaSayfa(); };
+}
+
+/* ---------------- başlat ---------------- */
+$("#homeBtn").onclick = () => { sfx("tap"); evMenusu(); };
+$("#setBtn").onclick = () => { sfx("tap"); ayarlar(); };
+$("#helpBtn").onclick = () => { sfx("tap"); karsilama(); };
+document.addEventListener("pointerdown", () => { if (AYAR.ses || AYAR.muzik) ac(); if (AYAR.muzik) muzikBasla(); }, { capture: true });
+let rzT = 0;
+addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(() => { olcekUygula(); G && G.fit && G.fit(); }, 80); });
+olcekUygula();
+anaSayfa();
+if (!LS.get("zirve_karsilama_goruldu_devtaslar", 0)) setTimeout(karsilama, 300);
+window.__DT = { modAc, anaSayfa, get G() { return G; }, KOD, kodYol, SURUM };
+</script>
+</body>
+</html>
