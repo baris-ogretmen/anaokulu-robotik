@@ -16,7 +16,7 @@ function ciz(bulut){
  let yay={};
  if(bulut&&bulut.yayin&&bulut.yayin[ok])Object.keys(bulut.yayin[ok]).forEach(n=>{if(+n>=1&&+n<=28)yay[+n]=bulut.yayin[ok][n]});
  once.forEach((n,i)=>{if(!yay[n])yay[n]=i+1});
- if(hp&&!yay[hp]){const tum=once.concat(sira);const ix=tum.indexOf(hp);(ix>=0?tum.slice(0,ix+1):[hp]).forEach((n,i)=>{if(!yay[n])yay[n]=100+i})}
+ if(hp&&!yay[hp]){const enSon=Math.max(1000,...Object.values(yay));if(bulut){yay[hp]=enSon+1}else{const tum=once.concat(sira);const ix=tum.indexOf(hp);(ix>=0?tum.slice(0,ix+1):[hp]).filter(n=>!yay[n]).forEach((n,i)=>{yay[n]=enSon+1+i})}}
  const liste=Object.keys(yay).map(Number).sort((a,b)=>yay[a]-yay[b]);
  const sec=hp||(liste.length?liste[liste.length-1]:0);
  const ekler=(bulut&&bulut.ekler&&bulut.ekler[ok])||{};
@@ -49,6 +49,6 @@ function ciz(bulut){
  s+=`<div class="alt-not">${esc(O.ad)} · Robotik ve Kodlama · Barış Öğretmen<br>Bu sayfada çocuk adı veya fotoğrafı yer almaz.</div>`;
  app.innerHTML='<div class="w">'+s+'</div>';
 }
-ciz(null);
-const b=await bulutOku();if(b)ciz(b);else if(!OKULLAR[ok]&&!P.get('ad'))app.querySelector('h2')&&(app.querySelector('h2').textContent='Bağlantı kurulamadı, lütfen sayfayı yenileyin');
+app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🤖</div><p class="ip">Yükleniyor…</p></div></div>';
+const b=await Promise.race([bulutOku(),new Promise(r=>setTimeout(()=>r('zaman'),6000))]);if(b&&b!=='zaman')ciz(b);else{ciz(null);if(!OKULLAR[ok]&&!P.get('ad')&&app.querySelector('h2'))app.querySelector('h2').textContent='Bağlantı kurulamadı, lütfen sayfayı yenileyin'}
 })();
