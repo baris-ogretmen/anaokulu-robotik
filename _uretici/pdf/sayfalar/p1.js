@@ -15,6 +15,7 @@ module.exports = {
     const kartlar = ['I', 'G', 'L', 'S', 'B'].map((c, i) => C.okKart(c, .5 + i * 14.3, .5, 12.4, {})).join('');
     const yaslar = [3, 4, 5, 6].map(y => { const Y = C.YAS[y]; return `<div class="ky" style="--y:${Y.renk};--ya:${Y.acik}"><b>${y}</b><span>yaş</span><i>${'★'.repeat(Y.yildiz)}</i></div>`; }).join('');
     const sayfalar = [['✏️', 'Çizgi Ustası', 'üzerinden geç, yol izle'], ['🧩', 'Kod Kartları', 'sırala, kodla'], ['🔁', 'Örüntü Avcısı', 'tekrarı bul'], ['🔍', 'Hata Avcısı', 'bul ve düzelt'], ['✂️', 'Robot Atölyesi', 'aileyle yap, oyna']].slice(0, toplam - 1);
+    if (k.no >= 29) sayfalar[0] = ['🎯', 'Haftanın konusu', 'konuya özel'];
     // dekor: köşelerde küçük robotlar ve yol
     const sahne = C.svg(70, 56, `<path d="M6,54 C20,40 26,58 40,44 S58,30 64,14" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="2.6 2.2" stroke-linecap="round"/>` + C.basla(6, 54, 2.4) + C.ikon(k.tema[0], 63, 11, 13, {}) + C.robot(34, 32, 34, {}) + C.ikon(k.tema[1], 12, 14, 9, {}) + C.ikon(k.tema[2], 56, 52, 9, {}));
     return `<div class="page kapak" style="--d:${k.donemRenk}">

@@ -1,10 +1,13 @@
 /* Sayfa 2 · Çizgi Ustası — üzerinden geç (ince motor + yön + sayma) */
 'use strict';
 const TRK = require('../core').IKON_TR;
+const OZEL = require('./konu-ozel');
 module.exports = {
-  baslik: 'Çizgi Ustası', emoji: '✏️',
-  alt: k => 'Kesik çizgilerin üzerinden geç · kalemi kaldırmadan, yavaşça',
-  olustur(k, { C, r, yasKomut }) {
+  baslik: k => OZEL.var(k.no) ? '🎯 Bu haftanın konusu' : '✏️ Çizgi Ustası', emoji: '',
+  alt: k => OZEL.var(k.no) ? 'Konuya özel etkinlikler · üzerinden geç, eşleştir, sırala, kodla' : 'Kesik çizgilerin üzerinden geç · kalemi kaldırmadan, yavaşça',
+  olustur(k, ctx) {
+    if (OZEL.var(k.gercekNo || k.no) && (k.gercekNo || k.no) >= 29) return OZEL.olustur(k.gercekNo || k.no, ctx);
+    const { C, r, yasKomut } = ctx;
     const W = 172, H = 44, T = k.tema;
     const out = [];
 

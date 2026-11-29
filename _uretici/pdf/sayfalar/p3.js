@@ -223,7 +223,7 @@ module.exports = {
           sira.forEach((ic, i) => { g += `<circle cx="${f(bx + 48 + i * 15)}" cy="34" r="6" fill="#fff" stroke="#94a3b8" stroke-width=".4" stroke-dasharray="1 .7"/>` + C.ikon(ic, bx + 48 + i * 15, 34, 8.5, {}); });
           dogrula(ayni(son(bas, kom), varis), '5 yaş nereye');
           const dn = dongu ? ' "' + dongu.n + ' kez" = içindeki kartı ' + dongu.n + ' kez yap.' : '';
-          out.push({ yas: 5, yonerge: 'Kodu oku, Robi\'yi parmağınla yürüt. Hangi resmin üstünde durur? Yuvarlak içine al.', beceri: 'kod okuma · takip', icerik: C.svg(W, H, g), veliNotu: 'Cevap: ' + C.IKON_TR[ikonlar[0]] + '. ' + C.IKON_TR[ikonlar[1]] + ' yolun üstünde ama Robi orada durmaz.' + dn });
+          out.push({ yas: 5, yonerge: 'Kodu oku, Robi\'yi parmağınla yürüt. Hangi resmin üstünde durur? Yuvarlak içine al.', beceri: 'kod okuma · takip', icerik: C.svg(W, H, g), veliNotu: 'Cevap: ' + C.IKON_TR[ikonlar[0]] + '. ' + (t => t.charAt(0).toLocaleUpperCase('tr-TR') + t.slice(1))(C.IKON_TR[ikonlar[1]]) + ' yolun üstünde ama Robi orada durmaz.' + dn });
         }
       }
     }
