@@ -35,7 +35,7 @@ document.write(h);window.MUDIRE_OKUL=o})();</script>
 (async function(){
 const ok=window.MUDIRE_OKUL,app=document.getElementById('app');
 const gun=(ts,u)=>ts>1e11?new Date(ts).toLocaleDateString('tr-TR',u?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'}):'';
-function uygMetin(O){const link=okulLink(ok);return `🤖 *${O.ad}*\n*Robotik ve Kodlama uygulamamız hazır!* 📲\n\nDeğerli velilerimiz, Robotik ve Kodlama derslerimizde işlediğimiz her konu artık okulumuzun amblemli uygulamasında. Bir ders işlendiğinde uygulamada kendiliğinden açılır: konu, kazanım, evde 5 dakikalık oyun, 6 sayfalık etkinlik kitapçığı (3, 4, 5 ve 6 yaş bölümleriyle, evde yazdırıp üzerine yazabilirsiniz), “Sözün Özü” ders videosu ve oyunlar.\n\n👇 Bir kez açıp ana ekranınıza ekleyin:\n${link}\n\n📱 iPhone: Paylaş ⬆️ → “Ana Ekrana Ekle” → Ekle\n🤖 Android: ⋮ menü → “Ana ekrana ekle”\n\n🔔 *Bildirimler için:* Uygulamayı ana ekrandaki simgeden açın, “🔔 Aç”a dokunup *İzin Ver* deyin. (iPhone'da bildirimler yalnız ana ekrana eklenen uygulamada çalışır.)\n\nÜcretsizdir; mağazadan indirmeniz gerekmez. Kurarken sorun yaşarsanız Barış Öğretmen'e yazabilirsiniz: ${telYaz(WHATSAPP)}`}
+function uygMetin(O){const link=okulLink(ok);return `🤖 *${O.ad}* · Robotik ve Kodlama\n\nDeğerli velilerimiz, Robotik ve Kodlama derslerimizi artık okulumuzun uygulamasından takip edebilirsiniz. Her ders işlendiğinde konu, evde 5 dakikalık oyun ve yazdırılabilir etkinlik kitapçığı uygulamaya kendiliğinden gelir.\n\n👇 Bir kez açıp ana ekranınıza ekleyin:\n${link}\n📱 iPhone: Paylaş ⬆️ → Ana Ekrana Ekle\n🤖 Android: ⋮ → Ana ekrana ekle\n🔔 Sonra uygulamayı açıp “🔔 Aç” → *İzin Ver* deyin.\n\nÜcretsizdir. Sorun olursa Barış Öğretmen'e yazabilirsiniz: ${telYaz(WHATSAPP)}`}
 function ciz(b){
  const O=okulBilgi(ok,b);
  if(!O){app.innerHTML=`<div class="w"><div class="kart" style="text-align:center"><div style="font-size:46px">🏫</div><h2>${b?'Okul bulunamadı':'Bağlantı kurulamadı'}</h2><p class="ip">Barış Öğretmen'in gönderdiği bağlantıyı açın.</p><a class="btn y" href="https://wa.me/${WHATSAPP}">💬 Barış Öğretmen</a></div></div>`;return}
@@ -80,5 +80,5 @@ window.AR_YENILE=async function(){const b2=await bulutOku();if(b2)ciz(b2);return
 app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🏫</div><p class="ip">Yükleniyor…</p></div></div>';
 const b=await Promise.race([bulutOku(),new Promise(r=>setTimeout(()=>r(null),6000))]);ciz(b);
 })();
-</script><script src="kasa.js?v=8"></script><script src="uygulama.js?v=8"></script>
+</script><script src="kasa.js?v=10"></script><script src="uygulama.js?v=8"></script>
 </body></html>

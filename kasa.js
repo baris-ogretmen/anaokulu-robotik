@@ -8,7 +8,7 @@
     VAPID: 'BIXVUEpl8HJuKI61AtSnjS3WTdVvW7-TZeCZUTwJyw1Gd5hxFrUMvt95U_LHmEplAhaf9hqF0tS7zX3JRAcUfEk'
   };
   function ls(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || 'null'); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
-  K.url = function () { return String(ls('ar_kasa_url') || K.URL).replace(/\/+$/, ''); };
+  K.url = function () { var u = String(ls('ar_kasa_url') || '').trim(); if (!/^https:\/\/[^\s@\/]+\.[^\s@]+/.test(u)) { if (u) ls('ar_kasa_url', null); u = K.URL; } return u.replace(/\/+$/, ''); }; /* Sürüm 10: iPhone e-postayı adres kutusuna yazarsa yok sayılır */
   K.cihaz = (function () { var i = ls('ar_cihaz'); if (!i) { i = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); ls('ar_cihaz', i); } return i; })();
   K.post = async function (yol, govde) {
     var r = await fetch(K.url() + yol, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(govde) });
