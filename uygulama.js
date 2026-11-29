@@ -72,6 +72,8 @@
 
   /* ---------- service worker ---------- */
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () { });
+  /* Sürüm 13: uygulama açılınca okunmuş sayılır → bildirim merkezindeki eski bildirimler silinir */
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.ready.then(function (r) { return r.getNotifications ? r.getNotifications() : []; }).then(function (l) { (l || []).forEach(function (n) { n.close(); }); }).catch(function () { }); if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () { }); } catch (e) { }
   w.addEventListener('beforeinstallprompt', function (ev) { ev.preventDefault(); kurulum = ev; });
   w.addEventListener('appinstalled', function () { tost('🎉 Uygulama ana ekranınıza eklendi!'); var b = d.querySelector('.ar-ban'); if (b) b.remove(); });
 

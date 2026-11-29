@@ -49,7 +49,7 @@ textarea.f{min-height:170px;font-size:14px}
 <div class="mod" id="mod"><div class="ic" id="modIc"></div></div><div class="toast" id="toast"></div>
 <script src="ortak.js?v=12"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
 <script>
-const SURUM=12;
+const SURUM=13;
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('g');clearTimeout(t._z);t._z=setTimeout(()=>t.classList.remove('g'),2800)}
 const ANAHTAR='anaokulu_yonetim_v1';
@@ -137,7 +137,7 @@ function mesajMetni(tur,ok,n){const O=tumOkullar()[ok],A=S.okulAyar[ok],h=HAFTAL
  if(tur==='mudur')return `Merhaba ${A.hitap||'Müdirem'} 🌸\n\nBugün ${O.kisa||O.ad} miniklerimizle *Robotik ve Kodlama ${no}. dersimizi* işledik: *${h.ad}* 🤖\n\nDers, okulumuzun Robotik ve Kodlama uygulamasında açıldı; uygulamayı ekleyen veliler ayrıca bir şey yapmadan görecek. Dilerseniz veli gruplarına iletmeniz için kısa metni de ardından gönderiyorum.\n\nÇocuklarımız harikaydı, emeğiniz için teşekkür ederim 🙏\nBarış Öğretmen`;
  return `🤖 *${O.ad}*\n*Robotik ve Kodlama · ${no}. ders (Konu ${n})*\n\n✨ Bugün derste: *${h.ad}*\n🧩 ${h.ne}\n🎯 Kazanım: ${h.kaz}\n\n🏠 *Evde 5 dakika:* ${h.ev}\n\n👇 Dersin sayfası (oyunlar, video, evde etkinlik PDF'i):\n${link}${ek?'\n\n'+ek:''}\n\n— Barış Öğretmen · Robotik ve Kodlama\n💬 ${telYaz(WHATSAPP)}`}
 function skartHTML(ok,n){const O=tumOkullar()[ok],h=HAFTALAR[n-1],dc=DONEM[h.d],no=dersNo(ok,n);return `<div class="skart" id="skart"><div class="skapak" style="background:linear-gradient(135deg,${dc[1]},#1d4ed8 80%)">${O.logo?`<img class="lg" src="${esc(O.logo)}" alt="">`:''}<span class="et">🤖 Robotik ve Kodlama · ${no}. ders</span><h3>${esc(h.ad)}</h3><div style="font-size:13px;opacity:.95">${esc(O.ad)}</div><div class="renk"><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i style="background:var(--s)"></i><i style="background:var(--m)"></i><i style="background:var(--t)"></i></div></div>
- <div class="sgovde"><b>${esc(h.ad)}</b><p>${esc(h.kaz)}</p><span class="rozet">📄 PDF</span><span class="rozet">🎮 ${dersBaglantilari(ok,n,S.ekler[ok][n]).filter(x=>x.tur==='oyun').length} oyun</span><span class="rozet">🏠 Evde 5 dk</span>${(S.ekler[ok][n]||[]).length?'<span class="rozet">🎬 Video</span>':''}<span class="rozet">💬 ${telYaz(WHATSAPP)}</span></div></div>`}
+ <div class="sgovde"><b>${esc(h.ad)}</b><p>${esc(h.kaz)}</p><span class="rozet">📄 PDF</span><span class="rozet">🎮 ${dersBaglantilari(ok,n,S.ekler[ok][n]).filter(x=>x.tur==='oyun').length} oyun</span><span class="rozet">🏠 Evde 5 dk</span>${(S.ekler[ok][n]||[]).length?'<span class="rozet">🔗 Bağlantı</span>':''}<span class="rozet">💬 ${telYaz(WHATSAPP)}</span></div></div>`}
 function cGonder(){const ok=S.okul,O=tumOkullar()[ok];const ys=dersSirasi(ok);if(GH==null)GH=ys.length?ys[ys.length-1]:(sonraki(ok)||1);const n=GH,y=yayinda(ok,n),g=S.gonderildi[ok+'|'+n],tum=siraTum(ok);
  const ek=S.ekler[ok][n]||[];
  $('#ic').innerHTML=`<div class="kart"><h2>📤 ${esc(O.kisa||O.ad)} · ders gönderimi</h2><label class="f">Ders</label><select class="f" onchange="GH=+this.value;cGonder()">${tum.map((k,i)=>`<option value="${k}" ${k===n?'selected':''}>${tamam(ok,k)?'🟢 '+dersNo(ok,k)+'. ders ·':'⚪'} ${esc(HAFTALAR[k-1].ad)} (Konu ${k})</option>`).join('')}</select>
@@ -297,4 +297,64 @@ async function kasaTest(t){const o=$('#kOut');o.textContent='Soruluyor…';try{
 function yedekAl(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='anaokulu-yonetim-yedek.json';a.click()}
 function yedekYukle(f){if(!f)return;f.text().then(t=>{try{const y=JSON.parse(t);if(!y.yayin)throw 0;S=Object.assign(S,y);['program','ekler','ekOkullar','okulAyar','gonderildi'].forEach(k=>S[k]=S[k]||{});hazirla();kaydet();toast('✅ Yedek yüklendi');ciz()}catch(e){toast('Bu dosya yedek değil')}})}
 ciz();fbBaslat();
+</script><style id="s13">.bag-s{display:grid;gap:6px;margin-top:6px}.bag-o{display:grid;grid-template-columns:28px 1fr;text-align:left;gap:0 8px;padding:9px 10px;border:2px solid #e2e8f0;border-radius:12px;background:#fff;cursor:pointer;font:inherit}.bag-o span{grid-row:span 2;font-size:20px;align-self:center}.bag-o b{font-size:14px;line-height:1.3}.bag-o small{color:#64748b;font-size:12px}.bag-o:active{background:#eff6ff;border-color:#93c5fd}#modIc .skart{margin:8px 0}</style><script>
+/* ===== Sürüm 13: İşledim → önizleme penceresi (Gönder'e basmadan hiçbir şey gitmez) · dersi düzenle · sitemden bağlantı ekle ===== */
+let SITE_LISTE=null;
+const siteUrl=l=>/^https?:\/\//i.test(l)?l:SITE+String(l).replace(/^\.?\//,'').split('/').map(encodeURIComponent).join('/');
+async function siteListesi(){if(SITE_LISTE&&SITE_LISTE.length)return SITE_LISTE;const L=[['⭐','Barış Öğretmen Setleri','setler.html'],['⭐','Bana Özel (setler, çalışmalar, demo)','ozel-ders.html'],['⭐','Adım Adım Robotik Kodlama seti','adim-adim-robotik-kodlama.html'],['⭐','Hamle Hamle Satranç seti','hamle-hamle-satranc.html'],['⭐','Barış Öğretmen sitesi (ana sayfa)','']].map(([e,b,u])=>({e:'🔗',b,u:SITE+u,k:'⭐ öne çıkan'}));
+ try{const r=await fetch(SITE+'veri/icerik-yedek.json',{cache:'no-cache'});const d=await r.json();const gor=new Set(L.map(x=>x.u));
+  const ekle=(x,e,tur)=>{if(!x||x.arsivlendi||!x.link||!x.baslik)return;const u=siteUrl(x.link);if(gor.has(u))return;gor.add(u);L.push({e,b:String(x.baslik).slice(0,90),u,k:tur+(x.kategori?' · '+x.kategori:'')})};
+  const dz=v=>Array.isArray(v)?v:Object.values(v||{});
+  dz(d.projeler).forEach(x=>ekle(x,'🎮','oyun/uygulama'));dz(d.kitaplar).forEach(x=>ekle(x,'📘','kitap'));dz(d.kaynaklar).forEach(x=>ekle(x,'📄','kaynak'));dz(d.videolar).forEach(x=>ekle(x,'🎬','video'));
+  SITE_LISTE=L}catch(e){toast('Site listesi alınamadı; linki elle yapıştırabilirsin')}
+ return L}
+function bagEditor(id,liste){window['BAG_'+id]=(liste||[]).map(x=>({t:x.t,u:x.u,e:x.e||'🔗'}));
+ return `<div id="${id}" class="bag-l"></div><input class="f" id="${id}A" placeholder="🔎 Sitemden ara: oyun, kitap, set…" autocomplete="off" oninput="bagAra('${id}')" onfocus="bagAra('${id}')"><div id="${id}S" class="bag-s"></div>
+ <details style="margin-top:6px"><summary class="ip" style="cursor:pointer">➕ ya da başka bir link yapıştır (YouTube, Drive…)</summary><input class="f" id="${id}T" placeholder="Başlık (örn. Dersimizden video)" autocomplete="off"><input class="f" id="${id}U" placeholder="https://…" inputmode="url" autocomplete="off" style="margin-top:6px"><div class="btnsira"><button type="button" class="kbtn g" onclick="bagElle('${id}')">➕ Ekle</button></div></details>`}
+function bagCiz(id){const L=window['BAG_'+id],el=$('#'+id);if(!el)return;el.innerHTML=L.length?L.map((x,i)=>`<div class="hs" style="--c:#2563eb"><div class="orta"><b>${esc((x.e||'🔗')+' '+x.t)}</b><small style="word-break:break-all">${esc(x.u)}</small></div><button type="button" class="kbtn g" onclick="window['BAG_${id}'].splice(${i},1);bagCiz('${id}')">🗑️</button></div>`).join(''):'<p class="ip" style="margin:4px 0">Henüz bağlantı yok.</p>'}
+async function bagAra(id){const g=$('#'+id+'A'),s=$('#'+id+'S');if(!g||!s)return;const q=(g.value||'').trim().toLocaleLowerCase('tr');if(!SITE_LISTE)s.innerHTML='<p class="ip">⏳ Sitedeki çalışmalar yükleniyor…</p>';const L=await siteListesi();if(($('#'+id+'A')||{}).value!==g.value)return;
+ const R=L.filter(x=>!q||(x.b+' '+x.k).toLocaleLowerCase('tr').includes(q)).slice(0,8);
+ s.innerHTML=R.length?R.map(x=>`<button type="button" class="bag-o" data-i="${L.indexOf(x)}"><span>${x.e}</span><b>${esc(x.b)}</b><small>${esc(x.k)}</small></button>`).join(''):'<p class="ip">Bulunamadı. Aşağıdan linki yapıştırabilirsin.</p>';
+ s.querySelectorAll('.bag-o').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i],B=window['BAG_'+id];if(B.some(y=>y.u===x.u)){toast('Bu bağlantı zaten ekli');return}B.push({t:x.b,u:x.u,e:x.e});bagCiz(id);s.innerHTML='';g.value='';toast('➕ Eklendi: '+x.b)})}
+function bagElle(id){const t=$('#'+id+'T').value.trim()||'Bağlantı',u=$('#'+id+'U').value.trim();if(!/^https?:\/\/\S+\.\S+/i.test(u)){toast('Link https:// ile başlamalı');return}window['BAG_'+id].push({t,u,e:/youtu|\.mp4/i.test(u)?'🎬':'🔗'});$('#'+id+'T').value='';$('#'+id+'U').value='';bagCiz(id)}
+function varsBildirim(ok,n){const O=tumOkullar()[ok],h=HAFTALAR[n-1],ad=O.kisa||O.ad;return {b:'🤖 '+ad+' · Yeni ders: '+h.ad,g:'Derste: '+(h.ne.length>140?h.ne.slice(0,138)+'…':h.ne)+' Kitapçık ve oyunlar uygulamada.'}}
+function isledimSor(n){dersPencere(n,true)}
+function dersPencere(n,yeni){const ok=S.okul,O=tumOkullar()[ok],h=HAFTALAR[n-1],bugun=isoGun(new Date()),ts=+S.yayin[ok][String(n)]||0,nt=(S.notlar[ok]||{})[n]||{},vb=varsBildirim(ok,n);
+ modAc(`<h2 style="margin:0 0 2px">${yeni?'👁️ Önizleme':'✏️ Dersi düzenle'}</h2><p class="ip" style="margin-top:0">${esc(O.ad)} · ${esc(h.ad)} · Konu ${n}</p>
+ ${!KULLANICI?`<div class="uyari">⚠️ <b>Giriş yapılmadı.</b> Gönderebilmek için önce yönetici hesabıyla giriş yap.</div>`:''}
+ ${skartHTML(ok,n)}
+ <div class="onz">${[1,2,3].map(i=>`<a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,i)}" alt="" loading="lazy"><span>${esc(pdfSayfa(n)[i-1][1])}</span></a>`).join('')}</div>
+ ${yeni||ts>1e11?`<label class="f">📅 Ne zaman işlendi?</label><input class="f" type="date" id="itarih" value="${ts>1e11?isoGun(new Date(ts)):bugun}" max="${bugun}">`:'<input type="hidden" id="itarih" value="">'}
+ <label class="f">💬 Velilere ve müdireye kısa not <span class="ip">(isteğe bağlı)</span></label><textarea class="f" id="dpNot" style="min-height:70px" placeholder="Örn. Bugün çocuklar robotla kare çizdi, çok keyifliydi 🤖">${esc(nt.t||'')}</textarea>
+ <label class="f">🔗 Derse bağlantı ekle <span class="ip">(sitemden ya da başka bir link)</span></label>${bagEditor('bgD',S.ekler[ok][n]||[])}
+ <label class="f" style="display:flex;gap:8px;align-items:center;margin-top:14px"><input type="checkbox" id="dpBil" ${yeni?'checked':''} style="width:20px;height:20px"> 🔔 Velilere bildirim gönder</label>
+ <div id="dpBilA" style="display:${yeni?'block':'none'}"><input class="f" id="dpBB" value="${esc(vb.b)}" maxlength="110"><textarea class="f" id="dpBG" style="min-height:64px;margin-top:6px" maxlength="220">${esc(vb.g)}</textarea></div>
+ <div class="btnsira"><button type="button" class="btn y" id="dpGon">${yeni?'📤 Gönder':'💾 Kaydet'}</button><button type="button" class="btn g" onclick="modKapat()">Vazgeç</button></div>
+ <p class="ip" style="margin-bottom:0">${yeni?'“Gönder”e basmadan hiçbir şey okula gitmez. Gönderince ders veli uygulamasında ve müdire panelinde açılır.':'Değişiklik veli uygulamasına ve müdire paneline anında yansır.'}</p>`);
+ bagCiz('bgD');$('#dpBil').onchange=e=>{$('#dpBilA').style.display=e.target.checked?'block':'none'};$('#dpGon').onclick=()=>dersGonder(n,yeni);try{$('#modIc').scrollTop=0}catch(e){}}
+async function dersGonder(n,yeni){const ok=S.okul;if(!KULLANICI){toast('⚠️ Önce giriş yap; giriş yapmadan okula gitmez');return}
+ const t=$('#itarih').value,ts=t?new Date(t+'T12:00:00').getTime():Date.now();if(ts>Date.now()+864e5){toast('İleri bir tarih seçilemez');return}
+ const digerleri=Object.keys(S.yayin[ok]).filter(k=>k!==String(n)).map(k=>+S.yayin[ok][k]).filter(v=>v>1e11),enSon=digerleri.length?Math.max(...digerleri):0;
+ if(yeni&&ts<enSon&&!confirm('Bu tarih son işlenen dersten önce. Ders numaraları tarihe göre sıralanır. Yine de kaydedilsin mi?'))return;
+ const not=$('#dpNot').value.trim(),bag=(window.BAG_bgD||[]).slice(),bil=$('#dpBil').checked,bb=$('#dpBB').value.trim(),bg=$('#dpBG').value.trim();
+ if(bil&&(!bb||!bg)){toast('Bildirim başlığı ve metni boş olamaz');return}
+ const btn=$('#dpGon');btn.disabled=true;btn.textContent='⏳ Gönderiliyor…';
+ S.notlar[ok]=S.notlar[ok]||{};const eskiNot=S.notlar[ok][n],notDegisti=(eskiNot&&eskiNot.t||'')!==not;
+ let yeniNot=null;if(not){yeniNot={t:not,ts:(eskiNot&&eskiNot.ts)||Date.now(),bitis:(eskiNot&&eskiNot.bitis>Date.now())?eskiNot.bitis:0};if(eskiNot&&notDegisti)yeniNot.duz=Date.now()}
+ const ts0=+S.yayin[ok][String(n)]||0,yts=yeni?ts:(ts0>1e11?ts:ts0);const r1=(yts&&yts!==ts0)?await bulutaYaz(['yayin',ok,String(n)],yts):true;const r2=r1?await bulutaYaz(['ekler',ok,String(n)],bag):false;const r3=r1&&r2?(notDegisti?(yeniNot?await bulutaYaz(['notlar',ok,String(n)],yeniNot):await bulutaYaz(['notlar',ok,String(n)])):true):false;
+ if(!(r1&&r2&&r3)){btn.disabled=false;btn.textContent=yeni?'📤 Gönder':'💾 Kaydet';toast('⚠️ Gönderilemedi (internet ya da giriş). Hiçbir şey kaybolmadı, tekrar bas.');return}
+ if(yts)S.yayin[ok][String(n)]=yts;S.ekler[ok][n]=bag;if(yeniNot)S.notlar[ok][n]=yeniNot;else delete S.notlar[ok][n];if(yeni)S.gonderildi[ok+'|'+n]=Date.now();kaydet();modKapat();
+ toast(yeni?'✅ Gönderildi: veli uygulamasında ve müdire panelinde açıldı':'✅ Güncellendi');
+ if(bil)bildirimOzel(ok,n,bb,bg);if(yeni)hatOtomatik();GH=n;SEKME='liste';ciz()}
+async function bildirimOzel(ok,n,baslik,govde){if(!window.KASA){toast('🔕 Bildirim için kasa bağlı değil (Ayarlar)');return}try{const j=await KASA.olay({sinif:ok},{baslik:baslik.slice(0,110),govde:govde.slice(0,220),url:okulLink(ok,n-1),etiket:'ders-'+ok+'-'+n});const g=j&&(j.gonderilen!=null?j.gonderilen:j.toplam);toast('🔔 Bildirim gönderildi'+(g!=null?' · '+g+' cihaz':''))}catch(e){toast('🔕 Bildirim gönderilemedi: '+(e.message||'kasa'))}}
+/* Duyurulara bağlantı */
+const _duzenlePencere=duzenlePencere;
+duzenlePencere=function(o){_duzenlePencere(o);if(!o.bag)return;const yer=$('#dzS');const d=document.createElement('div');d.innerHTML=`<label class="f">🔗 Bağlantı ekle <span class="ip">(isteğe bağlı · sitemden ya da başka)</span></label>${bagEditor('bgY',o.bag)}`;yer.parentNode.insertBefore(d,yer.previousElementSibling);bagCiz('bgY');
+ const k=$('#dzK'),eski=k.onclick;k.onclick=async()=>{o._bag=(window.BAG_bgY||[]).slice();await eski()}};
+duyuruYeni=function(){const ok=S.okul;const o={baslik:'📢 Yeni duyuru · '+(tumOkullar()[ok].kisa||''),metin:'',varsayilan:'7',bildirVars:true,bag:[],kaydet:async(t,b,bil)=>{S.duyuru=S.duyuru||{};const L=(S.duyuru[ok]||[]).slice();const d={id:'d'+simdi().toString(36),t,ts:simdi(),bitis:b||0,l:o._bag||[]};L.unshift(d);const ok2=await bulutaYaz(['duyuru',ok],L);if(!ok2){toast('⚠️ Buluta yazılamadı, giriş yap');return}S.duyuru[ok]=L;kaydet();toast('📢 Duyuru okula gitti');if(bil)duyuruBildir(ok,d);cListe()}};duzenlePencere(o)};
+duyuruDuzenle=function(i){const ok=S.okul,L=(S.duyuru[ok]||[]).slice(),d=L[i];const o={baslik:'✏️ Duyuruyu düzenle',metin:d.t,bitis:d.bitis,bag:d.l||[],kaydet:async(t,b,bil)=>{L[i]=Object.assign({},d,{t,bitis:b||0,duz:simdi(),l:o._bag||[]});const ok2=await bulutaYaz(['duyuru',ok],L);if(!ok2){toast('⚠️ Buluta yazılamadı');return}S.duyuru[ok]=L;kaydet();toast('✅ Güncellendi');if(bil)duyuruBildir(ok,L[i]);cListe()}};duzenlePencere(o)};
+/* Gönderdiklerim: her derse "✏️ Düzenle" */
+const _cListe=cListe;
+cListe=function(){_cListe();const ok=S.okul;document.querySelectorAll('#ic button[onclick^="notDuzenle("]').forEach(b=>{const n=+(b.getAttribute('onclick').match(/\d+/)||[0])[0];if(!n)return;const d=document.createElement('button');d.className='kbtn';d.style.cssText='background:#2563eb;color:#fff';d.textContent='✏️ Düzenle · bağlantı ekle';d.onclick=()=>dersPencere(n,false);b.parentNode.insertBefore(d,b);const ek=(S.ekler[ok]||{})[n]||[];if(ek.length){const o=b.closest('.hs').querySelector('.orta');const s=document.createElement('small');s.style.cssText='display:block;color:#1d4ed8';s.textContent='🔗 '+ek.map(x=>x.t).join(' · ');o.appendChild(s)}});
+ const D=(S.duyuru||{})[ok]||[];document.querySelectorAll('#ic button[onclick^="duyuruDuzenle("]').forEach(b=>{const i=+(b.getAttribute('onclick').match(/\d+/)||[0])[0],d=D[i];if(d&&d.l&&d.l.length){const o=b.closest('.hs').querySelector('.orta');const s=document.createElement('small');s.style.cssText='display:block;color:#1d4ed8';s.textContent='🔗 '+d.l.map(x=>x.t).join(' · ');o.appendChild(s)}})};
 </script></body></html>

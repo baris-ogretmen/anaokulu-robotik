@@ -53,7 +53,7 @@ function ciz(b){
  ${OKULLAR[ok]?`<img class="kk-img" src="img/app/${esc(ok)}-kurulum.png" alt="Kurulum kartı">`:''}
  <div class="btnsira" style="justify-content:center">${OKULLAR[ok]?`<button class="btn" id="kartPay">🖼️ Kartı paylaş</button>`:''}<a class="btn y" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(uygMetin(O))}">🟢 Veli grubuna gönder</a><button class="btn g" id="linkKop">🔗 Linki kopyala</button></div></div>`;
  s+=`<div class="kart" id="ilgi" style="display:flex;gap:12px;align-items:center"><div style="font-size:34px">👪</div><div style="flex:1"><b style="font-size:16px">Velilerin ilgisi</b><div class="ip" id="ilgiSay">Bildirim açan veli sayısı yükleniyor…</div></div></div>`;
- if(DY.length)s+=`<div class="kart" style="border:3px solid #fcd34d;background:#fffbeb"><h2>📢 Velilere giden duyuru${DY.length>1?'lar':''}</h2>${DY.map(d=>`<div style="padding:8px 0;border-top:1px dashed #fde68a">${esc(d.t)}<br><small class="ip">${gun(d.ts)}${d.bitis?' · '+gun(d.bitis)+' tarihine kadar':''}</small></div>`).join('')}</div>`;
+ if(DY.length)s+=`<div class="kart" style="border:3px solid #fcd34d;background:#fffbeb"><h2>📢 Velilere giden duyuru${DY.length>1?'lar':''}</h2>${DY.map(d=>`<div style="padding:8px 0;border-top:1px dashed #fde68a">${esc(d.t)}${(Array.isArray(d.l)?d.l:[]).filter(x=>x&&/^https?:\/\//i.test(x.u||'')).map(x=>`<br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc((x.e||'🔗')+' '+(x.t||'Bağlantı'))}</a>`).join('')}<br><small class="ip">${gun(d.ts)}${d.bitis?' · '+gun(d.bitis)+' tarihine kadar':''}</small></div>`).join('')}</div>`;
  if(son){const h=HAFTALAR[son-1],nt=notlar[son];
   s+=`<div class="hk" id="buhafta"><div class="hb" style="background:linear-gradient(135deg,${DONEM[h.d][1]},#1d4ed8)"><span class="et">⭐ Son dersimiz · ${liste.length}. ders${gun(yay[son])?' · '+gun(yay[son]):''}</span><h2>${esc(h.ad)}</h2><div style="opacity:.9;font-size:14px;margin-top:4px">${h.d}. dönem: ${esc(DONEM[h.d][0])} · Konu ${son}</div></div><div class="hi">
   ${h.neden?`<div class="sat" style="--bg:#fdf4ff;--c:#a21caf"><em>💡</em><div><b>Bu dersi neden yapıyoruz?</b>${esc(h.neden)}</div></div>`:''}<div class="sat" style="--bg:#eff6ff;--c:#1d4ed8"><em>🧩</em><div><b>Derste</b>${esc(h.ne)}</div></div>
@@ -82,5 +82,5 @@ window.AR_YENILE=async function(){const b2=await bulutOku();if(b2)ciz(b2);return
 app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🏫</div><p class="ip">Yükleniyor…</p></div></div>';
 const b=await Promise.race([bulutOku(),new Promise(r=>setTimeout(()=>r(null),6000))]);ciz(b);
 })();
-</script><script src="kasa.js?v=10"></script><script src="uygulama.js?v=11"></script>
+</script><script src="kasa.js?v=10"></script><script src="uygulama.js?v=13"></script>
 </body></html>
