@@ -53,7 +53,7 @@ module.exports = {
         g += t(X + 26, 35.5, 'kartlarla ona yürü!', { boy: 3, kalin: 700 });
         g += `<path d="M${X + 6},40 h40" stroke="#cbd5e1" stroke-width=".5"/>` + [0, 1, 2, 3].map(j => `<rect x="${f(X + 6 + j * 10)}" y="38.5" width="10" height="3" fill="none" stroke="#94a3b8" stroke-width=".35"/>`).join('');
         const not = c => ({ I: 'yeşil İLERİ = öne', G: 'kırmızı GERİ = geriye', S: 'mavi SAĞ = sağa', L: 'sarı SOL = sola' }[c]);
-        out.push({ yas: 3, yonerge: 'Robi kartlarını boya! Kartı görünce sen de Robi gibi o yöne bir adım at.', beceri: 'beden · yön', icerik: C.svg(W, H, g),
+        out.push({ yas: 3, yonerge: 'Kartlardaki Robi\'yi boya! Kartı görünce sen de Robi gibi o yöne bir adım at.', beceri: 'beden · yön', icerik: C.svg(W, H, g),
           veliNotu: `Kartları siz kesin. Kartı gösterin, çocuk o yöne bir adım atsın (${yk.map(not).join(', ')}). Sonra rolleri değişin.` });
       } else {
         /* Robi boyama + düğmeler Tale-Bot renklerinde + konu ikonu */

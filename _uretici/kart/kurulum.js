@@ -20,7 +20,7 @@ return `<!doctype html><html><head><meta charset="utf-8"><style>
 .tel{position:absolute;right:58px;top:170px;width:330px;height:600px;border-radius:52px;background:#0f172a;padding:14px;box-shadow:0 30px 60px #1e3a8a55}
 .ekran{width:100%;height:100%;border-radius:40px;background:linear-gradient(170deg,#7dd3fc,#c4b5fd);padding:60px 18px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 10px;align-content:start}
 .ap{display:flex;flex-direction:column;align-items:center;gap:6px}.ap i{width:72px;height:72px;border-radius:18px;opacity:.75}.ap span{font-size:15px;color:#fff;font-weight:900;text-shadow:0 1px 3px #0005;white-space:nowrap}
-.biz img{width:88px;height:88px;border-radius:22px;background:#fff;box-shadow:0 0 0 6px #facc15,0 10px 24px #0005}.biz span{font-size:16px}
+.biz img{width:88px;height:88px;border-radius:22px;background:#fff;box-shadow:0 0 0 6px #facc15,0 10px 24px #0005}.biz span{font-size:13px;max-width:100px;overflow:hidden;text-overflow:ellipsis}
 .ok{position:absolute;right:300px;top:395px;font-size:70px;transform:rotate(-20deg)}
 .adim{position:absolute;left:56px;top:560px;width:560px;display:flex;flex-direction:column;gap:18px}
 .k{background:#fff;border-radius:30px;padding:22px 26px;box-shadow:0 8px 24px #0f172a14}.k b{font-family:B;font-weight:800;font-size:36px;display:block;margin-bottom:6px}

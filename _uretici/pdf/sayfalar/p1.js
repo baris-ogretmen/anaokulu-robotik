@@ -10,7 +10,7 @@ function qrSvg(metin, boy) {
 module.exports = {
   html(k, { C, okul, toplam }) {
     const O = okul, kod = O.kod;
-    const uygulama = DEPO + (['tugcem', 'melisa', 'ornek'].includes(kod) ? kod + '.html' : '');
+    const uygulama = DEPO + (['tugcem', 'melisa', 'ornek'].includes(kod) ? kod + '.html' : 'okul.html');
     const oyun = DEPO + 'o/' + k.no + '.html';
     const kartlar = ['I', 'G', 'L', 'S', 'B'].map((c, i) => C.okKart(c, .5 + i * 14.3, .5, 12.4, {})).join('');
     const yaslar = [3, 4, 5, 6].map(y => { const Y = C.YAS[y]; return `<div class="ky" style="--y:${Y.renk};--ya:${Y.acik}"><b>${y}</b><span>yaş</span><i>${'★'.repeat(Y.yildiz)}</i></div>`; }).join('');
@@ -66,7 +66,7 @@ module.exports = {
  <div class="qr">${qrSvg(oyun, 21)}<p><b>🎮 Bu haftanın oyunu</b>Okutun, oyun açılsın. Bir büyükle birlikte, 10–15 dakika.</p></div>
  <div class="pas"><b>🏅 Robotçu Pasaportum</b><div class="yl">★★★★★</div><p>Bitirdiğin her sayfa için bir yıldız boya. Kitapçığı derse getir, Barış Öğretmen damgasını vursun!</p></div>
 </div>
-<div class="not">💡 Kalem tutmak, çizgide kalmak ve sırayla düşünmek zamanla gelişir. Çocuğunuzu bitirmesi için zorlamayın; birlikte konuşarak, oyun gibi yapın. Cevaplar her bölümün altındaki 👨‍👩‍👧 notta yazılıdır.</div>
+<div class="not">💡 Kalem tutmak, çizgide kalmak ve sırayla düşünmek zamanla gelişir. Çocuğunuzu bitirmesi için zorlamayın; birlikte konuşarak, oyun gibi yapın. Cevaplar her bölümün altındaki “Veliye” notunda yazılıdır. Kâğıttaki oklar harita gibidir: SAĞ = bir kare sağa, SOL = bir kare sola. Gerçek Tale-Bot'ta SAĞ/SOL robotu yerinde döndürür; derste ikisini de öğreniyoruz.</div>
 <footer class="sf" style="margin-top:auto"><span>${C.esc(O.ad)} · Robotik ve Kodlama · <b>Barış Öğretmen</b> · WhatsApp 0507 631 92 87</span><span>baris-ogretmen.github.io/site-1</span></footer>
 </div>`;
   }

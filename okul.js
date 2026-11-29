@@ -9,7 +9,7 @@ let tahminiDis=new Set();const gunYaz=ts=>ts>1e11&&!tahminiDis.has(ts)?new Date(
 function ciz(bulut){
  let O=okulBilgi(ok,bulut);
  if(!O&&P.get('ad'))O={ad:P.get('ad'),kisa:P.get('ad'),ig:P.get('ig')||'',yer:P.get('yer')||'',web:'',logo:''};
- if(!O){app.innerHTML=`<div class="w"><div class="kart" style="text-align:center"><div style="font-size:48px">🤖</div><h2>${!ok?'Robotik ve Kodlama · Barış Öğretmen':bulut?'Bu okul bulunamadı':'Okul bilgisi yükleniyor…'}</h2><p class="ip">Linki Barış Öğretmen'in gönderdiği şekliyle açtığınızdan emin olun.</p>${(()=>{const L=Object.keys(OKULLAR).filter(k=>!OKULLAR[k].ornek).map(k=>[k,OKULLAR[k].ad]).concat(bulut&&bulut.okullar?Object.keys(bulut.okullar).filter(k=>!OKULLAR[k]).map(k=>[k,bulut.okullar[k].ad||k]):[]);return L.length?'<h3 style="margin:14px 0 6px">🏫 Okulunuzu seçin</h3><div class="btnsira" style="justify-content:center">'+L.map(([k,a])=>`<a class="btn g" href="${OKULLAR[k]?k+'.html':'okul.html?o='+encodeURIComponent(k)}${hp?(OKULLAR[k]?'?':'&')+'h='+hp:''}">${esc(a)}</a>`).join('')+'</div>':''})()}<a class="btn y" href="https://wa.me/${WHATSAPP}">💬 Barış Öğretmen</a></div></div>`;return}
+ if(!O){app.innerHTML=`<div class="w"><div class="kart" style="text-align:center"><div style="font-size:48px">🤖</div><h2>${!ok?'Robotik ve Kodlama · Barış Öğretmen':bulut?'Bu okul bulunamadı':'Okul bilgisi yükleniyor…'}</h2><p class="ip">Linki Barış Öğretmen'in gönderdiği şekliyle açtığınızdan emin olun.</p>${(()=>{const L=Object.keys(OKULLAR).filter(k=>!OKULLAR[k].ornek).map(k=>[k,OKULLAR[k].ad]).concat(bulut&&bulut.okullar?Object.keys(bulut.okullar).filter(k=>!OKULLAR[k]).map(k=>[k,bulut.okullar[k].ad||k]):[]);return L.length?'<h3 style="margin:14px 0 6px">🏫 Okulunuzu seçin</h3><div class="btnsira" style="justify-content:center">'+L.map(([k,a])=>`<a class="btn g" href="${OKULLAR[k]?k+'.html':'okul.html?o='+encodeURIComponent(k)}${hp?(OKULLAR[k]?'?':'&')+'h='+hp:''}">${esc(a)}</a>`).join('')+'</div>':''})()}<a class="btn y" href="https://wa.me/${WHATSAPP}">💬 Barış Öğretmen</a></div></div>`;window.AR_DURUM={ok:'',O:null,liste:[],bulut:!!bulut};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}return}
  document.title=O.ad+' · Robotik ve Kodlama · Barış Öğretmen';
  const pr=(bulut&&bulut.program&&bulut.program[ok])||programVarsayilan(ok);
  const once=(pr.once||[]).filter(n=>n>=1&&n<=28),sira=(pr.sira||[]).filter(n=>n>=1&&n<=28);
@@ -52,7 +52,7 @@ function ciz(bulut){
  s+=`<div class="alt-not">${esc(O.ad)} · Robotik ve Kodlama · Barış Öğretmen<br>Bu sayfada çocuk adı veya fotoğrafı yer almaz.</div>`;
  app.innerHTML='<div class="w">'+s+'</div>';
  /* Sürüm 4: uygulama katmanına (uygulama.js) durum bildir */
- window.AR_DURUM={ok,O,liste,yay,sec,hp};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
+ window.AR_DURUM={ok,O,liste,yay,sec,hp,bulut:!!bulut};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
 }
 app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🤖</div><p class="ip">Yükleniyor…</p></div></div>';
 window.AR_YENILE=async function(){const b2=await bulutOku();if(b2)ciz(b2);return !!b2};

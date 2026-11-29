@@ -1,5 +1,6 @@
 /* Sayfa 2 · Çizgi Ustası — üzerinden geç (ince motor + yön + sayma) */
 'use strict';
+const TRK = require('../core').IKON_TR;
 module.exports = {
   baslik: 'Çizgi Ustası', emoji: '✏️',
   alt: k => 'Kesik çizgilerin üzerinden geç · kalemi kaldırmadan, yavaşça',
@@ -18,7 +19,7 @@ module.exports = {
           g += C.kesik(`M${C.f(x)},${H - 14} L${C.f(x)},${14}`, { kalin: 1.8 }) + C.basla(x, H - 14, 2.2);
           g += `<path d="M${C.f(x - 3)},19 L${C.f(x)},15.5 L${C.f(x + 3)},19" fill="none" stroke="#16a34a" stroke-width="1" stroke-linecap="round"/>`;
         }
-        out.push({ yas: 3, yonerge: 'Robi İLERİ (yukarı) gidiyor! Parmağınla, sonra kalemle çizginin üzerinden geç.', beceri: 'ince motor · yukarı', icerik: C.svg(W, H, g), veliNotu: 'Çizerken birlikte söyleyin: "İleri, ileri, yukarı!" Önce parmakla 2 kez, sonra kalemle.' });
+        out.push({ yas: 3, yonerge: ['Robi İLERİ (yukarı) gidiyor! Parmağınla, sonra kalemle çizginin üzerinden geç.', `Robi'ler ${TRK[T[0]]} resmine uzanıyor! Aşağıdan yukarı çizgiyi çiz.`, 'Yeşil noktadan başla, oka kadar yukarı çiz. Dört Robi seni bekliyor!'][k.no % 3], beceri: 'ince motor · yukarı', icerik: C.svg(W, H, g), veliNotu: 'Çizerken birlikte söyleyin: "İleri, ileri, yukarı!" Önce parmakla 2 kez, sonra kalemle.' });
       } else { // yatay
         const n = 3, ara = H / n;
         for (let i = 0; i < n; i++) {
@@ -45,7 +46,7 @@ module.exports = {
         if (t === 'kivrim') for (let j = 1; j <= n; j++) d += ` C${C.f(x0 + L * (j - .2) / n)},${C.f(y - a * 2)} ${C.f(x0 + L * (j - .9) / n)},${C.f(y - a * 2)} ${C.f(x0 + L * j / n)},${C.f(y + a * .6)}`;
         g += C.robot(9, y + .5, 10, {}) + C.basla(x0, y, 1.8) + C.kesik(d, { kalin: 1.1 }) + C.ikon(T[(i + 1) % T.length], W - 7, y, 10, {});
       });
-      out.push({ yas: 4, yonerge: 'Robi\'nin yolu kıvrılıyor! Kalemi kaldırmadan çizgilerin üzerinden geç.', beceri: 'kalem kontrolü', icerik: C.svg(W, H, g), veliNotu: 'Hız değil, çizgide kalmak önemli. Çizgi dışına çıkarsa "Robi yoldan çıktı, geri dönelim" diyerek devam edin.' });
+      out.push({ yas: 4, yonerge: ['Robi\'nin yolu kıvrılıyor! Kalemi kaldırmadan çizgilerin üzerinden geç.', `Robi ${TRK[T[1]]} resmine gidiyor: dalgalı yolu kalemle izle!`, 'Tepeler, dalgalar, basamaklar! Her yolu baştan sona kalemi kaldırmadan çiz.', `Üç Robi, üç yol! Her Robi'yi kendi resmine (${TRK[T[1]]}, ${TRK[T[2]]}, ${TRK[T[0]]}) götür.`][k.no % 4], beceri: 'kalem kontrolü', icerik: C.svg(W, H, g), veliNotu: 'Hız değil, çizgide kalmak önemli. Çizgi dışına çıkarsa "Robi yoldan çıktı, geri dönelim" diyerek devam edin.' });
     }
 
     /* İLERİ/GERİ'nin tek bilindiği konular: sütun düzeni (her robot yukarı gider) */
@@ -64,7 +65,7 @@ module.exports = {
     /* ---- 5 YAŞ: mattaki yolu izle ve adımları say ---- */
     if (!yasKomut(5).some(c => c === 'S' || c === 'L')) {
       const { g, cev } = sutunModu(5);
-      out.push({ yas: 5, yonerge: 'Her robot İLERİ (yukarı) gidiyor. Yolu çiz, kaç kare gittiğini kutuya yaz ya da nokta koy.', beceri: 'yol izleme · sayma', icerik: C.svg(W, H, g), veliNotu: 'Cevaplar soldan sağa: ' + cev.join(', ') + '. Robot\'un durduğu ilk kare sayılmaz.' });
+      out.push({ yas: 5, yonerge: 'Her robot İLERİ (yukarı) gidiyor. Yolu çiz, kaç kare gittiğini kutuya yaz ya da nokta koy.', beceri: 'yol izleme · sayma', icerik: C.svg(W, H, g), veliNotu: 'Cevaplar soldan sağa: ' + cev.join(', ') + '. Robi\'nin durduğu ilk kare sayılmaz.' });
     } else {
       const sut = 9, sat = 4, hu = 9.6, X = 4, Y = (H - sat * hu) / 2;
       const yk = yasKomut(5).filter(c => c !== 'G' || k.no <= 2);

@@ -240,7 +240,7 @@ module.exports = {
       const yk = yasKomut(6);
       if (!yk.some(c => c === 'S' || c === 'L')) {
         const { g, cev } = sutunHata(6);
-        out.push({ yas: 6, yonerge: 'Bir kod doğru, ötekilerde hata var! Hatalı kartı X\'le, yanına doğrusunu çiz.', beceri: 'hata ayıklama · düzeltme', icerik: C.svg(W, H, g), veliNotu: `Cevap (soldan sağa): ${cev.join(' · ')}. Doğru kodda Robi gülüyor; hatalılarda nerede durduğuna bakın.` });
+        out.push({ yas: 6, yonerge: 'Bir kod doğru, ötekilerde hata var! Hatalı kart(lar)ı X\'le, yanına doğrusunu çiz.', beceri: 'hata ayıklama · düzeltme', icerik: C.svg(W, H, g), veliNotu: `Cevap (soldan sağa): ${cev.join(' · ')}. Doğru kodda Robi gülüyor; hatalılarda nerede durduğuna bakın.` });
       } else {
         const sut = 7, sat = 4, hu = 9.4;
         const uz = Math.min(8, 4 + k.seviye);

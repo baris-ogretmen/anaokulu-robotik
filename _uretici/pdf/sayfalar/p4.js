@@ -42,8 +42,9 @@ module.exports = {
       const yk = yasKomut(3); let g = ''; let A, B, metin, yon, not;
       const n = 6, x0 = 22, ara = (W - x0 - 2) / n;
       g += C.robot(9, H / 2 + 2, 15, {});
-      if (okMod) {
-        A = yk[0]; B = yk[1];
+      const ok3 = okMod && k.no % 3 !== 1; // konudan konuya değişsin: bazı haftalar resimli
+      if (ok3) {
+        A = yk[k.no % 2]; B = yk[(k.no + 1) % 2];
         const boy = 16.5;
         for (let i = 0; i < n; i++) {
           const c = i % 2 ? B : A, cx = x0 + ara * i + (ara - boy) / 2, cy = (H - boy * 1.28) / 2;
@@ -52,9 +53,9 @@ module.exports = {
         metin = `${kisa(A)}, ${kisa(B)}`;
         yon = 'Yeşil-mavi gibi sıra var! Sıradaki iki kartı doğru renge boya.';
         not = `Örüntü: ${kisa(A)}, ${kisa(B)}, ${kisa(A)}, ${kisa(B)}… Cevap: 5. kart ${kisa(A)} (${C.YON[A].ad === 'SAĞ' ? 'mavi' : C.YON[A].ad === 'SOL' ? 'sarı' : C.YON[A].ad === 'GERİ' ? 'kırmızı' : 'yeşil'}), 6. kart ${kisa(B)}.`;
-        if (yk.includes('S') && yk.includes('L')) yon = 'Sağ, sol, sağ, sol… Sıradaki iki kartı doğru renge boya!';
-        else if (yk.includes('G')) yon = 'İleri, geri, ileri, geri… Sıradaki iki kartı doğru renge boya!';
-        else yon = 'İleri, sağ, ileri, sağ… Sıradaki iki kartı doğru renge boya!';
+        if (yk.includes('S') && yk.includes('L')) yon = (A === 'L' ? 'Sol, sağ, sol, sağ…' : 'Sağ, sol, sağ, sol…') + ' Sıradaki iki kartı doğru renge boya!';
+        else if (yk.includes('G')) yon = (A === 'G' ? 'Geri, ileri, geri, ileri…' : 'İleri, geri, ileri, geri…') + ' Sıradaki iki kartı doğru renge boya!';
+        else yon = (A === 'S' ? 'Sağ, ileri, sağ, ileri…' : 'İleri, sağ, ileri, sağ…') + ' Sıradaki iki kartı doğru renge boya!';
       } else {
         A = T[0]; B = T[1];
         for (let i = 0; i < n; i++) {

@@ -13,14 +13,14 @@
   /* ---------- stil ---------- */
   var css = d.createElement('style');
   css.textContent = [
-    '.ar-ban{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#0f172a,#1e3a8a);color:#fff;border-radius:22px;padding:12px 14px;margin:0 0 12px;box-shadow:0 6px 20px #1e3a8a40;position:relative;overflow:hidden}',
+    '.ar-ban{display:flex;gap:12px;align-items:center;padding-right:34px!important;background:linear-gradient(120deg,#0f172a,#1e3a8a);color:#fff;border-radius:22px;padding:12px 14px;margin:0 0 12px;box-shadow:0 6px 20px #1e3a8a40;position:relative;overflow:hidden}',
     '.ar-ban:after{content:"";position:absolute;right:-30px;top:-40px;width:120px;height:120px;border-radius:50%;background:#ffffff12}',
     '.ar-ban img{width:52px;height:52px;border-radius:14px;background:#fff;flex:none;box-shadow:0 2px 8px #0004}',
     '.ar-ban b{display:block;font-size:15.5px;line-height:1.25}.ar-ban small{display:block;opacity:.8;font-size:12.5px;line-height:1.3;margin-top:2px}',
     '.ar-ban .ar-bt{display:flex;flex-direction:column;gap:6px;flex:none;z-index:1}',
     '.ar-ban button{border:0;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13.5px;background:#facc15;color:#1e293b;white-space:nowrap}',
     '.ar-ban button.ar-p{background:#ffffff22;color:#fff}',
-    '.ar-ban .ar-x{position:absolute;right:8px;top:4px;background:none;color:#fff9;padding:2px 6px;font-size:18px;z-index:2}',
+    '.ar-ban .ar-x{position:absolute;right:4px;top:2px;background:none;color:#fff9;padding:2px 6px;font-size:18px;z-index:2}',
     '.ar-mod{position:fixed;inset:0;background:#0f172acc;z-index:90;display:flex;align-items:flex-end;justify-content:center;animation:arF .2s}',
     '.ar-mod .ar-ic{background:#fff;width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:arU .28s ease-out}',
     '@media(min-width:600px){.ar-mod{align-items:center}.ar-mod .ar-ic{border-radius:26px}}',
@@ -28,7 +28,7 @@
     '.ar-ad{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:2px solid #e2e8f0;border-radius:18px;padding:11px 12px;margin:8px 0}',
     '.ar-ad i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#2563eb;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}',
     '.ar-ad .ar-t{display:block;font-size:15.5px;line-height:1.35}.ar-ad span{display:block;color:#475569;font-size:13.5px;margin-top:2px}',
-    '.ar-sim{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#e0f2fe;color:#0369a1;vertical-align:middle;margin:0 2px}',
+    '.ar-ad .ar-sim,.ar-sim{display:inline-flex!important;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#e0f2fe;color:#0369a1;vertical-align:middle;margin:0 2px}',
     '.ar-ana{display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0 6px;padding:14px;border-radius:20px;background:linear-gradient(160deg,#dbeafe,#f5f3ff)}',
     '.ar-ana img{width:60px;height:60px;border-radius:15px;box-shadow:0 3px 10px #0003;background:#fff}.ar-ana b{font-size:12px;display:block;text-align:center;margin-top:4px;color:#1e293b}',
     '.ar-buyuk{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-weight:900;font-size:17px;color:#fff;background:#16a34a;margin-top:10px}',
@@ -94,7 +94,7 @@
     var m = el('<div class="ar-mod"><div class="ar-ic"><h3>📲 Uygulamayı ekleyin</h3><p class="ar-al">Bir kez ekleyin; her işlediğimiz ders uygulamada kendiliğinden açılır. Bağlantı aramanıza gerek kalmaz.</p>' +
       adim.map(function (a, i) { return '<div class="ar-ad"><i>' + (i + 1) + '</i><div><b>' + a[0] + '</b>' + (a[1] ? '<span>' + a[1] + '</span>' : '') + '</div></div>'; }).join('') +
       '<div class="ar-ana"><div><img src="' + e(ik) + '" alt=""><b>' + e(ad) + '</b></div></div>' +
-      '<p class="ar-al" style="text-align:center;margin:0">Ücretsizdir, mağazadan indirmeniz gerekmez, telefonunuzda yer kaplamaz.</p>' +
+      '<p class="ar-al" style="text-align:center;margin:0">Ücretsizdir, mağazadan indirmeniz gerekmez, telefonunuzda çok az yer kaplar.</p>' +
       '<button class="ar-buyuk" data-x="pay">💬 Diğer velilerle paylaş</button><button class="ar-buyuk ar-g" data-x="kapat">Tamam</button></div></div>');
     m.addEventListener('click', function (ev) { var x = ev.target.getAttribute && ev.target.getAttribute('data-x'); if (ev.target === m || x === 'kapat') m.remove(); if (x === 'pay') paylas(); });
     d.body.appendChild(m);
@@ -150,7 +150,7 @@
   /* ---------- yeni ders kutlaması ---------- */
   var bekleyen = null;
   function kontrol() {
-    if (!durum || !durum.ok || durum.hp) return;
+    if (!durum || !durum.ok || durum.hp || (!durum.bulut && !(durum.O && durum.O.ornek))) return; // bulut yoksa görülenler kaydedilmez (yanlış kutlama olmasın)
     var k = 'ar_gor_' + durum.ok, gor = ls(k), liste = durum.liste || [];
     if (!gor) { ls(k, liste); return; } // ilk açılış: hepsi görülmüş sayılır
     var yeni = liste.filter(function (n) { return gor.indexOf(n) < 0; });
