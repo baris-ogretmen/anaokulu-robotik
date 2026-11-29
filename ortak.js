@@ -4,7 +4,7 @@ const HAFTALAR=[
 {t:'2026-12-14',d:1,ad:'Ok kartlarıyla yol bulma',ne:'Renkli ok kartlarını (İLERİ (yukarı) yeşil, GERİ (aşağı) kırmızı, SOL sarı, SAĞ mavi) sıraya dizip arkadaşına yol göstermek.',kaz:'Ok kartının gösterdiği yönü hareketle eşleştirir.',ev:'Kâğıda 4 renkli ok çizip oyuncağa odada yol bulmak.',o:['robi','sagsol']},
 {t:'2026-12-21',d:1,ad:'Ben robotum!',ne:'Bir çocuk komut verir, öbürü robot olur; komutların sırası önemlidir.',kaz:'İki-üç komutu sırayla verir ve uygular.',ev:'Ebeveyn robot olur, çocuk komut verir; sonra yer değiştirin.',o:['minik']},
 {t:'2026-12-28',d:1,ad:'Robot matında kare kare',ne:'Robot matında kare sayarak ilerleme, hedef kareyi bulma.',kaz:'Bir hedefe kaç adımda gidileceğini sayarak tahmin eder.',ev:'Yerdeki halı/fayans karelerinde "kaç adımda varırım?" oyunu.',o:['robi','minik']},
-{t:'2027-01-04',d:1,ad:'Tale-Bot ile ilk adım',ne:'Robotun İLERİ (yukarı) ve GERİ (aşağı) düğmeleri; önce tahmin et, sonra dene.',kaz:'Robota tek adımlık ileri-geri komutu verir.',ev:'"Robot kaç adımda kapıya varır?" diye tahmin oyunu.',o:['canli','minik']},
+{t:'2027-01-04',d:1,ad:'Tale-Bot ile ilk adım',ne:'Robotun İLERİ (yukarı) ve GERİ (aşağı) düğmeleri; önce tahmin et, sonra dene.',kaz:'Robota tek adımlık İLERİ (yukarı) ve GERİ (aşağı) komutu verir.',ev:'"Robot kaç adımda kapıya varır?" diye tahmin oyunu.',o:['canli','minik']},
 {t:'2027-01-11',d:1,ad:'Tale-Bot sağa-sola döner',ne:'Dönüş düğmeleri; robotun sağı ile bizim sağımız aynı mı?',kaz:'Robotun yönüne göre sağa-sola dönüş komutu verir.',ev:'Bir oyuncağı elinde tutup "sağa dön, sola dön" pratiği.',o:['canli','sagsol']},
 {t:'2027-01-18',d:1,ad:'Yön Ustası rozeti',ne:'Kısa görev parkuru ve dönem kutlaması; her çocuk rozetini alır.',kaz:'Dört yönü (İLERİ (yukarı), GERİ (aşağı), sağ, sol) oyun içinde doğru kullanır.',ev:'Çocuğunuzdan robotla ne yaptığını size anlatmasını isteyin.',o:['sagsol','minik']},
 {t:'2027-02-08',d:2,ad:'Robotun düğmeleri',ne:'Tale-Bot\'un renkli düğmeleri ve turuncu BAŞLAT düğmesi; komut gir, sonra başlat.',kaz:'Komutları girip BAŞLAT ile çalıştırmanın farkını açıklar.',ev:'"Önce plan, sonra başla" oyunu: üç hareketi söyleyip sonra yapmak.',o:['canli']},
@@ -37,7 +37,7 @@ const OYUNLAR={
  dev:['♜','Dev Taşlar (satranç)','dev-taslar.html']
 };
 
-/* ===== Anaokulu Robotik ve Kodlama · ortak veri (Sürüm 1) ===== */
+/* ===== Anaokulu Robotik ve Kodlama · ortak veri (Sürüm 4) ===== */
 const SITE='https://baris-ogretmen.github.io/site-1/';
 const DEPO='https://baris-ogretmen.github.io/anaokulu-robotik/';
 const WHATSAPP='905076319287';
@@ -56,7 +56,7 @@ const isoGun=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return 
 function haftaTahmin(){const b=isoGun(new Date());let i=0;HAFTALAR.forEach((h,k)=>{if(h.t<=b)i=k});return i}
 function haftaAraligi(i){const a=new Date(HAFTALAR[i].t+'T12:00:00'),b=new Date(a);b.setDate(b.getDate()+4);return a.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' – '+b.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}
 /* ===== Sürüm 2: okul programları, ders bağlantıları, dinamik okullar ===== */
-const SURUM_SISTEM=2;
+const SURUM_SISTEM=4;
 const ARALIK=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 /* Okulun konu sırası. once = bu sistemden önce işlenmiş konular. */
 const PROGRAM_VARSAYILAN={
@@ -69,19 +69,21 @@ const ORNEK_YAYIN={1:Date.parse('2026-12-03T12:00:00'),2:Date.parse('2026-12-10T
 function paylasLink(ok,n){return DEPO+'d/'+(OKULLAR[ok]?ok:'genel')+'-'+n+'.html'+(OKULLAR[ok]?'':'?o='+encodeURIComponent(ok))}
 function oyunYonLink(n){return DEPO+'o/'+n+'.html'}
 function programVarsayilan(ok){const p=PROGRAM_VARSAYILAN[ok];return p?{once:p.once.slice(),sira:p.sira.slice()}:{once:[],sira:ARALIK(1,28)}}
-const FILM={2:['WALL·E (2008)','Genel izleyici · çöp toplayan sevimli robot'],3:['WALL·E (2008)','Genel izleyici · robotun yolculuğu'],4:['Vahşi Robot (The Wild Robot, 2024)','7+ önerilir, izlemeden önce göz atın'],5:['Vahşi Robot (The Wild Robot, 2024)','7+ önerilir, izlemeden önce göz atın']};
+const FILM={2:['WALL·E (2008)','Genel izleyici · çöp toplayan sevimli robot'],3:['WALL·E (2008)','Genel izleyici · robotun yolculuğu'],4:['WALL·E (2008)','Genel izleyici · aileyle birlikte'],5:['WALL·E (2008)','Genel izleyici · aileyle birlikte']};
 const EV_KAYNAK=[['ScratchJr (tablet uygulaması, ücretsiz)','https://www.scratchjr.org/'],['Code.org (ücretsiz kodlama oyunları)','https://code.org/']];
 function dersBaglantilari(ok,n,ekler){const h=HAFTALAR[n-1],L=[];
  (ekler||[]).forEach(x=>{if(x&&x.u)L.push({e:x.e||'🎬',t:x.t||'Video',u:x.u,tur:'video'})});
  h.o.forEach((k,i)=>L.push({e:OYUNLAR[k][0],t:(i===0?'Ders oyunu: ':'Atölye oyunu: ')+OYUNLAR[k][1],u:oyunLink(k),tur:'oyun'}));
  if(h.d<=2)L.push({e:'🧭',t:'Atölye oyunu: Yön Ustası',u:'yon-ustasi.html',tur:'oyun'});
  if(h.d>=2)L.push({e:'🤖',t:'Atölye oyunu: Robotun Yolu',u:'robot-yolu.html',tur:'oyun'});
- L.push({e:'▶️',t:'Konu videosu: '+h.ad,u:'https://www.youtube.com/results?search_query='+encodeURIComponent(h.ad+' okul öncesi'),alt:'YouTube araması · izlemeden önce göz atın',tur:'yt'});
+ if(YT_ARAMA)L.push({e:'▶️',t:'Konu videosu: '+h.ad,u:'https://www.youtube.com/results?search_query='+encodeURIComponent(h.ad+' okul öncesi'),alt:'YouTube araması · izlemeden önce göz atın',tur:'yt'});
  if(h.d>=3)L.push({e:'🏠',t:'Evde denemek isterseniz: '+EV_KAYNAK[0][0],u:EV_KAYNAK[0][1],tur:'dis'});
  const f=FILM[h.d];if(f)L.push({e:'🎬',t:'Film: '+f[0]+' · nerede izlenir?',u:'https://www.justwatch.com/tr/arama?q='+encodeURIComponent(f[0].split(' (')[0]),alt:f[1],tur:'film'});
- L.push({e:'📄',t:"Dersin PDF'i (veli bülteni + evde etkinlik)",u:pdfLink(ok,n-1),tur:'pdf'});
+ L.push({e:'📄',t:"Dersin kitapçığı (6 sayfa · 3-4-5-6 yaş etkinlikleri)",u:pdfLink(ok,n-1),tur:'pdf'});
  L.push({e:'🌐',t:'Sitemden: Barış Öğretmen çalışmaları',u:SITE,tur:'site'});
  return L}
+/* Sürüm 4: süzülmemiş YouTube araması çocuklara uygun olmayabilir → kapalı (bağımsız kontrol). Video gerekiyorsa panelden elle eklenir. */
+const YT_ARAMA=false;
 const BAG_RENK={video:'#dc2626',oyun:'#2563eb',yt:'#dc2626',dis:'#16a34a',film:'#7c3aed',pdf:'#f97316',site:'#0891b2'};
 function alanAdi(u){try{return new URL(u,location.href).hostname.replace(/^www\./,'')}catch(e){return ''}}
 function dersListesiHTML(L){return '<div class="bag">'+L.map((x,i)=>`<a class="bg" style="--c:${BAG_RENK[x.tur]||'#2563eb'}" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="bn">${i+1}</span><span class="be">${x.e}</span><span class="bt"><b>${esc(x.t)}</b><small>${esc(x.alt||alanAdi(x.u))}</small></span><span class="ba">Aç ›</span></a>`).join('')+'</div>'}
@@ -91,6 +93,8 @@ async function bulutOku(){try{const r=await fetch('https://firestore.googleapis.
 async function yayinOku(){const b=await bulutOku();return b?(b.yayin||{}):null}
 function okulBilgi(ok,bulut){return OKULLAR[ok]||(bulut&&bulut.okullar&&bulut.okullar[ok])||null}
 function pdfLink(ok,i){return 'pdf/'+(OKULLAR[ok]?ok:'genel')+'-hafta-'+String(i+1).padStart(2,'0')+'.pdf'}
-function onizLink(ok,i,s){return 'pdf/onizleme/'+(OKULLAR[ok]?ok:'genel')+'-hafta-'+String(i+1).padStart(2,'0')+'-'+(s||1)+'.jpg'}
+/* Sürüm 4: PDF 6 sayfa. 1. sayfa okula özel önizleme, 2-6 ortak (konu-NN-S.jpg). Eski 3 sayfalık PDF'ler pdf/eski/ içinde. */
+const PDF_SAYFA=[['📰','Kapak ve veli bülteni'],['✏️','Çizgi Ustası'],['🧩','Kod Kartları'],['🔁','Örüntü Avcısı'],['🔍','Hata Avcısı'],['✂️','Robot Atölyesi']];
+function onizLink(ok,i,s){s=s||1;const nn=String(i+1).padStart(2,'0');return s===1?'pdf/onizleme/'+(OKULLAR[ok]?ok:'genel')+'-hafta-'+nn+'-1.jpg':'pdf/onizleme/konu-'+nn+'-'+s+'.jpg'}
 function okulLink(ok,i){const st=!!OKULLAR[ok];return DEPO+(st?ok+'.html':'okul.html?o='+encodeURIComponent(ok))+(i!=null?(st?'?':'&')+'h='+(i+1):'')}
 const TUS_HTML='<div class="tus"><span style="background:#16a34a">⬆️ İLERİ<small>(yukarı)</small></span><span style="background:#dc2626">⬇️ GERİ<small>(aşağı)</small></span><span style="background:#facc15;color:#1e293b">⬅️ SOL<small>&nbsp;</small></span><span style="background:#2563eb">➡️ SAĞ<small>&nbsp;</small></span><span style="background:#f97316">▶️ BAŞLAT<small>&nbsp;</small></span></div><p class="ip" style="margin:6px 0 0;text-align:center">Tale-Bot’ta SOL ve SAĞ düğmesi robotu olduğu yerde döndürür.</p>';

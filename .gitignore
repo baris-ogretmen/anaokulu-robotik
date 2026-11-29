@@ -1,2 +1,7 @@
 _test-*
 pdf/onizleme.jpg
+
+_test*
+_uretici/pdf/cikti/
+_uretici/pdf/node_modules/
+_uretici/kart/*.html

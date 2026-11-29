@@ -63,6 +63,7 @@ body.cocukBoyu .dlg{max-height:62vh}
 /* tost */
 #tostlar{position:fixed;left:50%;transform:translateX(-50%);top:76px;z-index:90;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(560px,92vw)}
 body.cocukBoyu #tostlar{top:auto;bottom:96px}
+@media(max-width:700px){#tostlar{top:auto;bottom:calc(24px + env(safe-area-inset-bottom))}}
 .tost{background:#fff;border-radius:16px;padding:10px 16px;font-weight:800;box-shadow:0 8px 24px rgba(15,23,42,.18);font-size:clamp(1rem,2vw,1.3rem);text-align:center;animation:yuk .25s}
 .tost.iyi{background:#dcfce7}.tost.nazik{background:#fef9c3}
 /* yüzen kısayollar */
@@ -162,7 +163,7 @@ body.cocukBoyu #yuzen{bottom:90px}
 .kontrol{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:640px}
 .serit{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:62px;background:#fff;border-radius:18px;padding:8px;width:100%;box-shadow:inset 0 0 0 3px #e2e8f0}
 .serit .bos{width:46px;height:46px;border-radius:12px;border:2px dashed #cbd5e1}
-.kk{width:46px;height:46px;border-radius:12px;border:0;display:grid;place-items:center;font-size:1.6rem;font-weight:900;color:#fff}
+.kk .kke{display:block;font-size:8.5px;line-height:1;font-weight:900;margin-top:-2px}.kk{width:46px;height:46px;border-radius:12px;border:0;display:grid;place-items:center;align-content:center;font-size:1.6rem;font-weight:900;color:#fff}
 .kk.ileri{background:var(--ileri)}.kk.geri{background:var(--geri)}.kk.sol{background:var(--sol);color:#422006}.kk.sag{background:var(--sag)}
 .kk.simdi{outline:4px solid #f97316;transform:scale(1.12)}
 .kk.yanlisKart{animation:yanip .35s 4}
@@ -399,7 +400,7 @@ function kabukKur(){$('#bGeri').onclick=()=>{Ses.cal('tik');if(geriFn)geriFn()};
 
 /* ================= YÖN USTASI · oyun ================= */
 const RENK={sag:'#2563eb',sol:'#facc15',ileri:'#16a34a',geri:'#dc2626'};
-const YON_ETIKET={ileri:'İLERİ (yukarı)',geri:'GERİ (aşağı)',sol:'SOL',sag:'SAĞ'};
+const KKISA={ileri:'İLERİ',geri:'GERİ',sol:'SOL',sag:'SAĞ'},YON_ETIKET={ileri:'İLERİ (yukarı)',geri:'GERİ (aşağı)',sol:'SOL',sag:'SAĞ'};
 let OTOKEN=0;
 const yildizHesap=h=>h===0?3:h<=2?2:1;
 function noktalar(n,i,el){el.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<i?'ok':k===i?'su':''}"></i>`).join('')}
@@ -553,7 +554,7 @@ function bolum3(si,tok){const L=B3[si],MAX=12,opt=enKisa(L);let seri=[],calisiyo
   const yr=$('#yr',e),serit=$('#serit',e),ip=$('#ipucu',e);
   const yerles=(r,c)=>{yr.style.left=(c*20)+'%';yr.style.top=(r*20)+'%'};
   const sifirla=()=>{yr.style.transition='none';yerles(L.s[0],L.s[1]);void yr.offsetWidth;yr.style.transition=''};sifirla();
-  function ciz(){serit.innerHTML=seri.map((y,i)=>`<button class="kk ${y}" data-i="${i}" aria-label="${YON_ETIKET[y]}">${OKG[y]}</button>`).join('')+(seri.length<MAX?'<span class="bos"></span>':'');
+  function ciz(){serit.innerHTML=seri.map((y,i)=>`<button class="kk ${y}" data-i="${i}" aria-label="${YON_ETIKET[y]}"><span>${OKG[y]}</span><small class="kke">${KKISA[y]||''}</small></button>`).join('')+(seri.length<MAX?'<span class="bos"></span>':'');
     $$('.kk',serit).forEach(k=>k.onclick=()=>{if(calisiyor)return;seri.splice(+k.dataset.i,1);Ses.cal('tik');ciz()})}
   ciz();
   $$('.palet .yb',e).forEach(b=>b.onclick=()=>{if(calisiyor)return;if(seri.length>=MAX){tost('En çok '+MAX+' kart 🙂','nazik');return}seri.push(b.dataset.y);Ses.cal('kart');ciz()});

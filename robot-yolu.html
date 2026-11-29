@@ -63,6 +63,7 @@ body.cocukBoyu .dlg{max-height:62vh}
 /* tost */
 #tostlar{position:fixed;left:50%;transform:translateX(-50%);top:76px;z-index:90;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:min(560px,92vw)}
 body.cocukBoyu #tostlar{top:auto;bottom:96px}
+@media(max-width:700px){#tostlar{top:auto;bottom:calc(24px + env(safe-area-inset-bottom))}}
 .tost{background:#fff;border-radius:16px;padding:10px 16px;font-weight:800;box-shadow:0 8px 24px rgba(15,23,42,.18);font-size:clamp(1rem,2vw,1.3rem);text-align:center;animation:yuk .25s}
 .tost.iyi{background:#dcfce7}.tost.nazik{background:#fef9c3}
 /* yüzen kısayollar */
@@ -136,7 +137,7 @@ body.cocukBoyu #yuzen{bottom:90px}
 .serit{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:62px;background:#fff;border-radius:18px;padding:8px;width:100%;box-shadow:inset 0 0 0 3px #e2e8f0}
 .serit .bos{width:46px;height:46px;border-radius:12px;border:2px dashed #cbd5e1}
 .serit .sayac{align-self:center;font-size:.8rem;color:#64748b;font-weight:800;margin-left:4px}
-.kk{width:46px;height:46px;border-radius:12px;border:0;display:grid;place-items:center;font-size:1.5rem;font-weight:900;color:#fff;transition:transform .15s;position:relative}
+.kk .kke{display:block;font-size:8.5px;line-height:1;font-weight:900;letter-spacing:.2px;margin-top:-2px}.kk{width:46px;height:46px;border-radius:12px;border:0;display:grid;place-items:center;align-content:center;font-size:1.5rem;font-weight:900;color:#fff;transition:transform .15s;position:relative}
 .kk.ileri{background:var(--ileri)}.kk.geri{background:var(--geri)}.kk.sol{background:var(--sol);color:#422006}.kk.sag{background:var(--sag)}
 .kk.simdi{outline:4px solid #f97316;transform:scale(1.14)}
 .kk.secili{outline:4px dashed #0ea5e9}
@@ -380,7 +381,7 @@ function kabukKur(){$('#bGeri').onclick=()=>{Ses.cal('tik');if(geriFn)geriFn()};
 
 /* ================= ROBOTUN YOLU · oyun ================= */
 const KOD_IKON={ileri:'▲',geri:'▼',sol:'↺',sag:'↻'};
-const KOD_AD={ileri:'İLERİ (yukarı)',geri:'GERİ (aşağı)',sol:'SOL (yerinde dön)',sag:'SAĞ (yerinde dön)'};
+const KKISA={ileri:'İLERİ',geri:'GERİ',sol:'SOL',sag:'SAĞ'};const KOD_AD={ileri:'İLERİ (yukarı)',geri:'GERİ (aşağı)',sol:'SOL (yerinde dön)',sag:'SAĞ (yerinde dön)'};
 const H=[[-1,0],[0,1],[1,0],[0,-1]]; /* 0 yukarı, 1 sağ, 2 aşağı, 3 sol (ekrana göre) */
 const TEMA={ciftlik:{ad:'Çiftlik',engel:'🪵',hedef:'🥕',dk:['🌾','🌻','🐔']},orman:{ad:'Orman',engel:'🌳',hedef:'🍎',dk:['🍄','🍂','🌿']},sehir:{ad:'Şehir',engel:'🚧',hedef:'🏫',dk:['🏠','🚲','🌳']}};
 const MAXK=12;
@@ -511,7 +512,7 @@ function oyna(mi,si){OTOKEN++;const tok=OTOKEN;const mod=OYUN.bolumler[mi].id;co
     $('#merkez',e).onclick=()=>{if(mesgul)return;Ses.cal('tik');R.basa();hamle=0;carpma=0;bitti=false;ip.textContent='Bipi başa döndü 🙂'};return}
   /* kod tabanlı modlar */
   let seri=mod==='m4'?L.verilen.slice():[],deneme=0,secili=-1;const serit=$('#serit',e);
-  function ciz(){serit.innerHTML=seri.map((k,i)=>`<button class="kk ${k} ${i===secili?'secili':''}" data-i="${i}" aria-label="${KOD_AD[k]}">${KOD_IKON[k]}</button>`).join('')+(mod!=='m4'&&seri.length<MAXK?'<span class="bos"></span>':'')+(mod!=='m4'?`<span class="sayac">${seri.length}/${MAXK}</span>`:'');
+  function ciz(){serit.innerHTML=seri.map((k,i)=>`<button class="kk ${k} ${i===secili?'secili':''}" data-i="${i}" aria-label="${KOD_AD[k]}"><span>${KOD_IKON[k]}</span><small class="kke">${KKISA[k]||''}</small></button>`).join('')+(mod!=='m4'&&seri.length<MAXK?'<span class="bos"></span>':'')+(mod!=='m4'?`<span class="sayac">${seri.length}/${MAXK}</span>`:'');
     $$('.kk',serit).forEach(k=>k.onclick=()=>{if(mesgul)return;const i=+k.dataset.i;Ses.cal('tik');if(mod==='m4'){secili=i;ciz();secici()}else{seri.splice(i,1);ciz()}})}
   function secici(){const a=$('#secAlan',e);if(secili<0){a.innerHTML='<span class="kucuk">Değiştirmek istediğin karta dokun.</span>';return}
     a.innerHTML=`<div class="secici">${[I,G,SO,SA].map(k=>`<button class="kk ${k}" data-k="${k}" aria-label="${KOD_AD[k]}">${KOD_IKON[k]}</button>`).join('')}</div>`;

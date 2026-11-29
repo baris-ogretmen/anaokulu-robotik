@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Robotik ve Kodlama · Barış Öğretmen</title>
 <meta property="og:title" content="Anaokulu Robotik ve Kodlama · Barış Öğretmen">
 <meta property="og:description" content="Dersin konusu, evde 5 dakika, PDF, oyunlar ve videolar">
-<meta name="theme-color" content="#2563eb"><link rel="stylesheet" href="stil.css?v=3"></head><body>
+<meta name="theme-color" content="#2563eb"><link rel="stylesheet" href="stil.css?v=4">
+<link rel="manifest" href="uygulama-okul.webmanifest"><link rel="apple-touch-icon" href="img/app/genel-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Okul Robotik"></head><body>
 <div id="app"></div>
-<script src="ortak.js?v=3"></script><script src="okul.js?v=3"></script>
+<script>/* uygulama ana ekrandan açılınca son okulu hatırla */try{var q=new URLSearchParams(location.search);if(!q.get("o")){var so=localStorage.getItem("ar_okul");if(so&&!/^(tugcem|melisa|ornek)$/.test(so))history.replaceState(null,"","okul.html?o="+encodeURIComponent(so)+(q.get("app")?"&app=1":""))}}catch(e){}</script>
+<script src="ortak.js?v=4"></script><script src="okul.js?v=4"></script><script src="uygulama.js?v=4"></script>
 </body></html>

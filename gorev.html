@@ -172,7 +172,7 @@ function liste(uyari) {
 
 // ---- kart sayfası ----
 let g, durum, oynuyor = false, adimNo = 0, tahmin = false, benim = [], iz = [];
-const kkHTML = (c, n, cls = '') => `<div class="kk ${c} ${cls}" data-i="${n}">${n ? `<i>${n}</i>` : ''}${okSVG(c === 'basla' ? 'basla' : c, '#fff', c === 'sol' ? '#5b4500' : null)}<b>${K[c].ad}</b></div>`;
+const kkHTML = (c, n, cls = '') => `<div class="kk ${c} ${cls}" data-i="${n}">${n ? `<i>${n}</i>` : ''}${okSVG(c === 'basla' ? 'basla' : c, '#fff', c === 'sol' ? '#5b4500' : null)}<b>${K[c].ad}</b>${K[c].alt&&/^\(/.test(K[c].alt)?`<small>${K[c].alt}</small>`:''}</div>`;
 function kart(n) {
   g = G.find(x => x.k === n);
   const t = T[g.tema];
