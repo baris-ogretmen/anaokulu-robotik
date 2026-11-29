@@ -34,9 +34,9 @@ const AYAR = {
   23: { odak: 'dongu', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['balik', 'top', 'yildiz'], seviye: 5 },
   24: { odak: 'gorev', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['sandik', 'anahtar', 'kale'], seviye: 5 },
   25: { odak: 'hata', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['roket', 'pil', 'kupa'], seviye: 5 },
-  26: { odak: 'tasarim', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['hediye', 'bayrak', 'kalp'], seviye: 5 },
-  27: { odak: 'sunum', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['kupa', 'yildiz', 'roket'], seviye: 5 },
-  28: { odak: 'sunum', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['kupa', 'sapka', 'yildiz'], seviye: 5 }
+  26: { odak: 'sagsol', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['yildiz', 'kalp', 'top'], seviye: 5 },
+  27: { odak: 'hedef', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['ev', 'agac', 'elma'], seviye: 5 },
+  28: { odak: 'gorev', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['sandik', 'bayrak', 'kupa'], seviye: 5 }
 };
 /* Sürüm 11: yeni konular (29–38) — zorluk, plandaki denk konuya göre (esno) */
 const ESNO = { 29: [1, ['ev', 'kalp', 'yildiz']], 30: [4, ['elma', 'kitap', 'gunes']], 31: [11, ['bayrak', 'top', 'tas']], 32: [9, ['pil', 'roket', 'yildiz']], 33: [15, ['kale', 'ev', 'agac']], 34: [20, ['kus', 'gunes', 'bulut']], 35: [18, ['araba', 'pil', 'roket']], 36: [21, ['kedi', 'kopek', 'yildiz']], 37: [22, ['kus', 'bayrak', 'kalp']], 38: [16, ['cicek', 'balik', 'elma']] };

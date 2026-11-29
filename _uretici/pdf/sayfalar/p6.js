@@ -13,10 +13,10 @@ const SENLIK_IS = { sapka: 'şapka taksın', bayrak: 'bayrak sallasın', kupa: '
 
 module.exports = {
   baslik: 'Robot Atölyesi', emoji: '✂️',
-  alt: k => k.no >= 26 ? 'Şenlik atölyesi · aileyle kes, süsle, tasarla, göster' : 'Ekransız aile atölyesi · kes, yapıştır, tasarla, sonra birlikte oyna',
+  alt: k => 'Ekransız aile atölyesi · kes, yapıştır, tasarla, sonra birlikte oyna',
   olustur(k, { C, r, yasKomut }) {
     const W = 172, H = 44, T = k.tema, f = C.f, out = [];
-    const senlik = k.no >= 26;
+    const senlik = false; /* Sürüm 14: şenlik yok */
     const BASLAT = k.no >= 9;
 
     /* ---------- kendi yardımcılarım ---------- */

@@ -75,7 +75,8 @@ async function tasmaKontrol(p) {
     const okullar = (a1 ? a1.split(',') : Object.keys(OKUL_LISTE));
     const pdfD = path.join(KOK, 'pdf'), onD = path.join(pdfD, 'onizleme'); fs.mkdirSync(onD, { recursive: true });
     const rapor = [];
-    for (const okul of okullar) for (const k of KONULAR) {
+    const sadeceNo = a2 ? a2.split(',').map(Number) : null; /* node build.js hepsi [okullar] [26,27,28] */
+    for (const okul of okullar) for (const k of KONULAR.filter(x => !sadeceNo || sadeceNo.includes(x.no))) {
       const ad = `${okul}-hafta-${String(k.no).padStart(2, '0')}`;
       const { p, hatalar } = await htmlYukle(b, konuHTML(k.no, okul), ad);
       const t = await tasmaKontrol(p); if (hatalar.length || t.length) rapor.push({ ad, hatalar, tasma: t });

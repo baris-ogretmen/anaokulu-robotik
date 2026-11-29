@@ -37,3 +37,9 @@
 - Müdire paneli tek bağlantı: hoş geldiniz rehberi → 1. Velilere gönderin (incele, uygun görürseniz) → 2. Dersler → 3. Okul sistemi demosu (ücretli, yüz yüze). 
 - `tanitim.html`: diğer okullar için tanıtım (niçin, neler gelir, canlı örnek, yıllık program, okul adıyla demo, iletişim). Panel Ayarlar › 📣 Diğer okullara tanıtım.
 - PDF'ler 152 (4 × 38); yeni konuların etkinlik zorluğu plandaki denk konuya (`esno`) göre.
+
+## Sürüm 14 (29 Kasım 2026)
+- **Robot Şenliği kaldırıldı.** 5. dönem artık "Minik Robotçular: QR ve Robot Matı": 26 Minik Robotçular: Ben ekrandayım! (telefon QR ile tahtaya bağlanır, çocuğun fotoğrafı tahtada robot olur), 27 QR görev kartları ve robot matı (Tale-Bot için özel matlar, `gorev.html`, `matlar/`), 28 Büyük mat görevi: kendi yolumu kodlarım (sınıfta rozet, tören/veli daveti yok). Konu numaraları aynı kaldı, kayıtlı programlar bozulmaz.
+- OYUNLAR'a `gorev` (QR görev kartları) ve `mat` (robot matları) eklendi; 5, 10, 11, 12. konulara da QR görev kartı bağlantısı.
+- 26–28 PDF'leri (4 okul), paylaşım sayfaları `d/*-26..28.html` ve görselleri yeniden üretildi; PDF 6. sayfadaki "şenlik" teması kapatıldı. `node build.js hepsi [okullar] [26,27,28]` artık konu süzgeci alır.
+- ortak.js ?v=14, sw önbellek ar-v15.

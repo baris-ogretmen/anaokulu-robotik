@@ -47,7 +47,7 @@ textarea.f{min-height:170px;font-size:14px}
 </style></head><body>
 <div id="app"></div>
 <div class="mod" id="mod"><div class="ic" id="modIc"></div></div><div class="toast" id="toast"></div>
-<script src="ortak.js?v=12"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
+<script src="ortak.js?v=14"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
 <script>
 const SURUM=13;
 const $=s=>document.querySelector(s);
@@ -181,7 +181,7 @@ async function tarihDuzenle(n){const ok=S.okul,ts=S.yayin[ok][String(n)];const t
 function cListe(){const ok=S.okul,O=tumOkullar()[ok],D=(S.duyuru||{})[ok]||[],ys=dersSirasi(ok).slice().reverse(),NT=S.notlar[ok]||{};
  const dk=(d,i)=>`<div class="hs" style="--c:${aktifMi(d)?'#f59e0b':'#94a3b8'};${aktifMi(d)?'':'opacity:.65'}"><div class="orta"><b>📢 ${esc(d.t)}</b><small>${new Date(d.ts).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})} · ${bitisYaz(d.bitis)}${d.duz?' · düzenlendi':''}</small></div><div class="btnsira" style="margin:0;flex:none;flex-direction:column;gap:4px"><button class="kbtn g" onclick="duyuruDuzenle(${i})">✏️ Düzenle</button><button class="kbtn g" onclick="duyuruBildir('${jsq(ok)}',S.duyuru['${jsq(ok)}'][${i}])">🔔 Bildir</button><button class="kbtn g" onclick="duyuruSil(${i})">🗑️ Sil</button></div></div>`;
  $('#ic').innerHTML=`<div class="kart"><h2>📋 ${esc(O.kisa||O.ad)} · Gönderdiklerim</h2><p class="ip" style="margin-top:0">Gönderdiğin her şeyi buradan düzenle, süre koy ya da geri al. Değişiklik veli uygulamasına ve müdire paneline anında yansır.</p>
- <h3 style="margin:14px 0 6px">📢 Duyurular <span class="ip" style="font-weight:400">(ör. "Perşembe robotlarla şenlik var")</span></h3>
+ <h3 style="margin:14px 0 6px">📢 Duyurular <span class="ip" style="font-weight:400">(ör. "Perşembe dersimiz 11:00'de")</span></h3>
  <button class="btn y" onclick="duyuruYeni()">➕ Yeni duyuru</button>
  ${D.length?D.map(dk).join(''):'<p class="ip">Henüz duyuru yok.</p>'}
  <h3 style="margin:18px 0 6px">✅ Okula gönderilen dersler (${ys.length})</h3>
