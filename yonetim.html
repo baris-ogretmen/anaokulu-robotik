@@ -41,14 +41,15 @@ textarea.f{min-height:170px;font-size:14px}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}.toast.g{opacity:1}
 .giris{max-width:400px;margin:8vh auto;background:#fff;border-radius:24px;padding:22px;box-shadow:0 6px 30px #0f172a22}
 .gk-dur{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#dcfce7,#eff6ff);border:2px solid #86efac;border-radius:18px;padding:12px 14px;margin:10px 0}.gk-dur .gk-ik{font-size:34px}.gk-dur b{display:block;font-size:17px}.gk-dur span{font-size:14px;color:#334155}
+.vb6{margin:14px 0;padding:12px 14px;border-radius:16px;border:2px dashed #a78bfa;background:#faf5ff}
 .dah{margin-top:16px;border-top:2px dashed #e2e8f0;padding-top:10px}.dah>summary{cursor:pointer;font-weight:800;color:var(--m);padding:8px 0;font-size:15px}
 .uyari{background:#fff7ed;border:2px solid #fdba74;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px}
 </style></head><body>
 <div id="app"></div>
 <div class="mod" id="mod"><div class="ic" id="modIc"></div></div><div class="toast" id="toast"></div>
-<script src="ortak.js?v=3"></script>
+<script src="ortak.js?v=3"></script><script src="kasa.js?v=6"></script><script src="video-uretici.js?v=6"></script>
 <script>
-const SURUM=5;
+const SURUM=6;
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('g');clearTimeout(t._z);t._z=setTimeout(()=>t.classList.remove('g'),2800)}
 const ANAHTAR='anaokulu_yonetim_v1';
@@ -75,6 +76,7 @@ async function buluttanAl(){try{const d=await db.doc(FB_DOC).get();const v=(d.ex
  Object.keys(v.okullar||{}).forEach(k=>{S.ekOkullar[k]=Object.assign({},S.ekOkullar[k]||{},v.okullar[k])});hazirla();
  Object.keys(v.yayin||{}).forEach(k=>{if(S.yayin[k])S.yayin[k]=Object.assign({},v.yayin[k])});
  Object.keys(v.program||{}).forEach(k=>{if(v.program[k]&&v.program[k].sira)S.program[k]=v.program[k]});
+ if(v.video)S.video=Object.assign({},v.video);
  if(v.notlar)S.notlar=Object.assign({},S.notlar||{},v.notlar);
  if(v.oyun)S.oyun=Object.assign({},S.oyun||{},v.oyun);
  Object.keys(v.ekler||{}).forEach(k=>{if(S.ekler[k])S.ekler[k]=Object.assign({},S.ekler[k],v.ekler[k])});
@@ -126,7 +128,7 @@ function programSifirla(){if(!confirm('Bu okulun sırası önerilen sıraya dön
 function isledimSor(n){const h=HAFTALAR[n-1];const bugun=isoGun(new Date());
  modAc(`<h2 style="margin-top:0">✅ ${esc(h.ad)}</h2><p class="ip">Konu ${n} · ${esc(S.okulAyar[S.okul]?tumOkullar()[S.okul].ad:'')}</p><label class="f">Ne zaman işlendi?</label><input class="f" type="date" id="itarih" value="${bugun}" max="${bugun}"><div class="btnsira"><button class="btn y" onclick="isledim(${n})">✅ İşledim · yayınla</button><button class="btn g" onclick="modKapat()">Vazgeç</button></div>`)}
 async function isledim(n){const ok=S.okul,t=$('#itarih')&&$('#itarih').value;const ts=t?new Date(t+'T12:00:00').getTime():Date.now();const enSon=Math.max(0,...Object.values(S.yayin[ok]).map(Number));if(ts<enSon&&!confirm('Bu tarih son işlenen dersten önce. Ders numaraları tarihe göre sıralandığı için daha önce gönderdiğin numaralar kayabilir. Yine de kaydedilsin mi?'))return;modKapat();
- S.yayin[ok][String(n)]=ts;kaydet();const b=await bulutaYaz(['yayin',ok,String(n)],ts);toast(b?'✅ Gönderildi: veli uygulamasında ve müdire panelinde açıldı':'⚠️ Yalnız bu cihaza kaydedildi (giriş yapılmamış ya da internet yok)');GH=n;SEKME='gonder';ciz()}
+ S.yayin[ok][String(n)]=ts;kaydet();const b=await bulutaYaz(['yayin',ok,String(n)],ts);toast(b?'✅ Gönderildi: veli uygulamasında ve müdire panelinde açıldı':'⚠️ Yalnız bu cihaza kaydedildi (giriş yapılmamış ya da internet yok)');if(b){bildirimGonder(ok,n,'ders');hatOtomatik()}GH=n;SEKME='gonder';ciz()}
 async function geriAl(n){if(!confirm(HAFTALAR[n-1].ad+' yayından kaldırılsın mı?'))return;const ok=S.okul;delete S.yayin[ok][String(n)];kaydet();await bulutaYaz(['yayin',ok,String(n)]);toast('↩️ Yayından kaldırıldı');ciz()}
 function mesajMetni(tur,ok,n){const O=tumOkullar()[ok],A=S.okulAyar[ok],h=HAFTALAR[n-1],link=paylasLink(ok,n),pdf=DEPO+pdfLink(ok,n-1),no=dersNo(ok,n);
  const ek=(S.ekler[ok][n]||[]).filter(x=>x.u).map(x=>'🎬 '+x.t+': '+x.u).join('\n');
@@ -142,6 +144,7 @@ function cGonder(){const ok=S.okul,O=tumOkullar()[ok];const ys=dersSirasi(ok);if
  ${(y||S.program[ok].once.includes(n))?(!KULLANICI?`<div class="uyari">⚠️ <b>Giriş yapılmadı:</b> bu ders yalnız bu cihazda işaretli, okula gitmedi. <button class="kbtn m" onclick="cikis()">🔑 Giriş yap</button> sonra "İşledim"e yeniden bas.</div>`:`<div class="gk-dur"><div class="gk-ik">✅</div><div><b>Okula gitti</b><span>${esc(O.kisa||O.ad)} veli uygulamasında ve müdire panelinde açık${y&&S.yayin[ok][n]>1e11?' · '+new Date(S.yayin[ok][n]).toLocaleDateString('tr-TR',{day:'numeric',month:'long'}):''}. Ayrıca bir şey göndermene gerek yok.</span></div></div>`):''}
  <label class="f">💬 Velilere ve müdireye kısa not (isteğe bağlı)</label><textarea class="f" id="notT" style="min-height:80px" placeholder="Örn. Bugün çocuklar robotla kare çizdi, çok keyifliydi 🤖">${esc(((S.notlar[ok]||{})[n]||{}).t||'')}</textarea>
  <div class="btnsira"><button class="btn y" onclick="notGonder(${n})">📤 Notu okula gönder</button>${((S.notlar[ok]||{})[n]||{}).t?`<button class="btn g" onclick="notGonder(${n},1)">🗑️ Notu kaldır</button>`:''}<a class="btn g" href="${mudireLink(ok)}" target="_blank" rel="noopener">🏫 Müdire paneli</a><a class="btn g" href="${okulLink(ok,n-1)}" target="_blank" rel="noopener">📲 Veli uygulaması</a></div>
+ ${videoBolum(n)}
  <details class="dah"><summary>➕ Daha fazla: video ekle · QR oyunu · WhatsApp mesajları</summary>
  <h3>👁️ Ön izleme: gönderilecek kart</h3>${skartHTML(ok,n)}
  <h3>📄 Ön izleme: dersin PDF'i</h3><div class="onz"><a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,1)}" alt=""><span>Veli bülteni</span></a><a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,2)}" alt=""><span>Çizgi Ustası</span></a><a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,3)}" alt=""><span>Kod Kartları</span></a></div>${OKULLAR[ok]?'':'<p class="ip">Bu okul için genel PDF kullanılıyor (okul amblemsiz). Amblemli PDF için Claude\'a söyle.</p>'}
@@ -154,10 +157,46 @@ function cGonder(){const ok=S.okul,O=tumOkullar()[ok];const ys=dersSirasi(ok);if
  <div class="btnsira"><button class="btn y" onclick="gonder('wa')">🟢 WhatsApp${MESAJ==='mudur'&&S.okulAyar[ok].mudur?' (müdire)':''}</button><button class="btn" onclick="gonder('png')">🖼️ Kart görseli</button><button class="btn g" onclick="gonder('kopya')">📋 Kopyala</button></div>
  <div class="btnsira"><a class="btn t" href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener">📄 PDF</a><a class="btn g" href="${okulLink(ok,n-1)}" target="_blank" rel="noopener">👁️ Okul sayfası</a><button class="btn g" onclick="kopyala('${jsq(paylasLink(ok,n))}','🔗 Önizlemeli link kopyalandı')">🔗 Link</button></div>
  <p class="ip">Gönderince "gönderildi" diye işaretlenir. Kart görselini WhatsApp'ta metinle birlikte paylaşabilirsin.</p></details></div>`}
+/* ===== Sürüm 6: bildirimler (baris-kasa) · ders günü hatırlatması · Sözün Özü videosu ===== */
+const GUNLER=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+function kasaSifre(v){if(v!==undefined){try{localStorage.setItem('ar_kasa_sifre',v)}catch(e){}}try{return localStorage.getItem('ar_kasa_sifre')||''}catch(e){return ''}}
+async function bildirimGonder(ok,n,tur,metin){if(!window.KASA)return;const O=tumOkullar()[ok],h=HAFTALAR[n-1],ad=O.kisa||O.ad;
+ const v=tur==='not'?{baslik:'💬 '+ad+' · Barış Öğretmen\'den not',govde:String(metin||'').slice(0,200)}:tur==='video'?{baslik:'🎬 '+ad+' · Sözün Özü videosu hazır',govde:'“'+h.ad+'” dersini 1 dakikada dinleyin.'}:{baslik:'🤖 '+ad+' · Yeni ders: '+h.ad,govde:'Bugün derste: '+h.ne.slice(0,140)+' Kitapçık ve oyunlar uygulamada.'};
+ try{const j=await KASA.olay({sinif:ok},Object.assign(v,{url:okulLink(ok,n-1),etiket:tur+'-'+ok+'-'+n}));const g=j&&(j.gonderilen!=null?j.gonderilen:j.toplam);toast('🔔 Bildirim gönderildi'+(g!=null?' · '+g+' cihaz':''))}catch(e){toast('🔕 Bildirim gönderilemedi: '+(e.message||'kasa'))}}
+function hatListesi(){const L=[];Object.keys(tumOkullar()).forEach(ok=>{const O=tumOkullar()[ok],A=S.okulAyar[ok];if(!A||O.ornek||A.hat===false)return;const gun=+A.gun;if(!(gun>=1&&gun<=5))return;
+  const nx=sonraki(ok);if(!nx)return;const h=HAFTALAR[nx-1];
+  L.push({id:'ders_'+ok,saat:A.hatSaat||'19:00',gunler:[gun-1],baslik:'📅 Yarın Robotik ve Kodlama dersimiz var · '+(O.kisa||O.ad),govde:'Yarınki konumuz: '+h.ad+'. Çocuğunuza “Robotla neler yapacaksınız?” diye sorabilirsiniz 🤖',url:okulLink(ok),hedef:{sinif:ok},aktif:true})});return L}
+async function hatKaydet(sessiz){const s=kasaSifre();if(!s){if(!sessiz)toast('Önce kasa şifresini yaz');return false}
+ try{const L=hatListesi();await KASA.hatirlatmaKaydet(s,L);S.hatSon={t:Date.now(),n:L.length};kaydet();if(!sessiz)toast('✅ Hatırlatmalar kasada · '+L.length+' okul');return true}catch(e){if(!sessiz)toast('⛔ Kaydedilemedi: '+e.message);return false}}
+function hatOtomatik(){if(kasaSifre())hatKaydet(true).then(ok=>{if(ok)toast('📅 Ders günü hatırlatması güncellendi')})}
+function bildirimBolum(ok){const A=S.okulAyar[ok],O=tumOkullar()[ok],gun=+A.gun,ac=A.hat!==false,uygun=gun>=1&&gun<=5,nx=sonraki(ok);
+ return `<div class="uyari" style="background:#fffbeb;border-color:#fcd34d"><b>🔔 Bildirimler (barış-kasa)</b>
+ <p class="ip" style="margin:4px 0">"İşledim" dediğinde ${esc(O.kisa||O.ad)} velilerine ve müdireye <b>anında bildirim</b> gider (uygulamada "🔔 Aç" demiş olanlara). Ayrıca ders gününden önceki akşam <b>hatırlatma</b> gider.</p>
+ <label class="f"><input type="checkbox" ${ac?'checked':''} onchange="S.okulAyar['${jsq(ok)}'].hat=this.checked;kaydet();hatOtomatik()"> 📅 Ders günü hatırlatması ${uygun?`(${GUNLER[gun-1]} akşamı)`:'(ders günü hafta içi olmalı)'}</label>
+ <label class="f">Hatırlatma saati</label><input class="f" type="time" value="${esc(A.hatSaat||'19:00')}" onchange="S.okulAyar['${jsq(ok)}'].hatSaat=this.value;kaydet();hatOtomatik()">
+ ${nx&&uygun&&ac?`<p class="ip" style="margin:6px 0">Gidecek metin: <i>“📅 Yarın Robotik ve Kodlama dersimiz var · Yarınki konumuz: ${esc(HAFTALAR[nx-1].ad)}”</i></p>`:''}
+ <label class="f">🔒 Kasa şifresi (yalnız bu cihazda saklanır, bir kez yaz)</label><input class="f" type="password" id="kasaS" value="${esc(kasaSifre())}" autocomplete="off" placeholder="barış-kasa şifresi">
+ <div class="btnsira"><button class="btn y" onclick="kasaSifre($('#kasaS').value.trim());hatKaydet()">💾 Hatırlatmaları kasaya kaydet</button><button class="btn g" onclick="bildirimDene('${jsq(ok)}')">🧪 Deneme bildirimi</button><button class="btn g" onclick="aboneSay('${jsq(ok)}')">📊 Kaç cihaz açık?</button></div>
+ <div class="ip" id="aboneOut">${S.hatSon?'Son kayıt: '+new Date(S.hatSon.t).toLocaleString('tr-TR')+' · '+S.hatSon.n+' okul':''}</div></div>`}
+async function bildirimDene(ok){try{if(KASA.durum()!=='acik')await KASA.ac(ok,'yonetici');const j=await KASA.olay({ogrId:KASA.cihaz},{baslik:'🔔 Deneme · '+(tumOkullar()[ok].kisa||''),govde:'Kasa çalışıyor; veliler de böyle bildirim alacak.',url:okulLink(ok),etiket:'deneme'+Date.now()});toast('🧪 Gönderildi · birkaç saniye içinde gelmeli')}catch(e){toast('⛔ '+(e.message||'olmadı'))}}
+async function aboneSay(ok){const o=$('#aboneOut');o.textContent='Soruluyor…';try{const j=await KASA.aboneDurum();const sh=j.sinif||{};o.innerHTML='👥 '+esc(tumOkullar()[ok].kisa||ok)+': <b>'+(sh[ok]||0)+'</b> cihaz · uygulamada toplam '+(j.toplam||0)}catch(e){o.textContent='⛔ '+e.message}}
+function videoBolum(n){const v=(S.video||{})[n];
+ return `<div class="vb6"><b>🎬 Sözün Özü videosu (yalnız velilere)</b><p class="ip" style="margin:4px 0">Konunun 1 dakikalık anlatımı: Charon sesi + Robi'li sahneler. Hazırlanınca bu konuyu işleyen bütün okulların veli uygulamasına ve müdire paneline eklenir.</p>
+ ${v?`<div class="ip">✅ Hazır · ${v.sure||'?'} sn · ${Math.round((v.boyut||0)/1048576*10)/10} MB${v.sesli===false?' · sessiz (ses alınamamıştı)':''}</div><div class="btnsira"><button class="btn g" onclick="videoIzle(${n})">▶ İzle</button><button class="btn g" onclick="videoHazirla(${n})">🔄 Yeniden hazırla</button><button class="btn g" onclick="videoKaldir(${n})">🗑️ Kaldır</button></div>`:`<div class="btnsira"><button class="btn mor" onclick="videoHazirla(${n})">⚡ Videoyu hazırla</button></div>`}<div id="vIzle"></div></div>`}
+async function videoHazirla(n){if(!KULLANICI){toast('Önce giriş yap');return}const h=Object.assign({no:n},HAFTALAR[n-1]);
+ $('#modIc').innerHTML=`<h2 style="margin:0 0 6px">🎬 Sözün Özü · ${esc(h.ad)}</h2><p class="ip" id="vDur">Hazırlanıyor…</p><canvas id="vTuval" style="width:100%;max-width:300px;display:block;margin:0 auto;border-radius:18px;background:#0f172a"></canvas><p class="ip">Kayıt bitene kadar bu ekranı açık tut (yaklaşık 1 dakika).</p>`;$('#mod').classList.add('ac');
+ const dur=m=>{const e=$('#vDur');if(e)e.textContent=m};
+ try{const vid=await SOZUN_OZU.uret(h,{renk:DONEM[h.d][1],durum:dur,tuval:$('#vTuval')});
+  dur('☁️ Yükleniyor…');const meta=await SOZUN_OZU.yukle(db,vid,p=>dur('☁️ Yükleniyor… '+p+'%'));
+  S.video=S.video||{};S.video[n]=meta;kaydet();const b=await bulutaYaz(['video',String(n)],meta);
+  dur(b?'✅ Hazır! Veli uygulamasına ve müdire paneline eklendi.':'⚠️ Video yüklendi ama kayıt bulunamadı');if(!vid.sesli)toast('⚠️ Ses alınamadı (kasa?), video sessiz hazırlandı');
+  if(b)bildirimGonder(S.okul,n,'video');setTimeout(()=>{modKapat();cGonder()},1500)}catch(e){dur('⛔ '+(e.message||'Video hazırlanamadı'))}}
+async function videoIzle(n){const v=(S.video||{})[n],o=$('#vIzle');o.textContent='Yükleniyor…';try{const u=await KASA.videoURL(v,FB);o.innerHTML='<video controls playsinline autoplay src="'+u+'" style="width:100%;max-width:320px;display:block;margin:8px auto;border-radius:16px"></video>'}catch(e){o.textContent='⛔ '+e.message}}
+async function videoKaldir(n){if(!confirm('Video velilerden kaldırılsın mı?'))return;delete S.video[n];kaydet();await bulutaYaz(['video',String(n)]);toast('🗑️ Kaldırıldı');cGonder()}
 /* Sürüm 5: okula not (veli uygulaması + müdire panelinde görünür) */
 function mudireMesaj(ok){const O=tumOkullar()[ok],A=S.okulAyar[ok];return `Merhaba ${A.hitap||'Müdirem'} 🌸\n\n${O.kisa||O.ad} Robotik ve Kodlama derslerimiz için size özel bir yönetim paneli hazırladım. İşlediğimiz her ders, kazanımları, haftalık kitapçıklar ve dönem raporu burada kendiliğinden görünür:\n${mudireLink(ok)}\n\nAçtıktan sonra ana ekranınıza ekleyebilirsiniz (iPhone: Paylaş → Ana Ekrana Ekle). Velilerimize iletilecek uygulama kartı da panelin içinde.\n\nBarış Öğretmen`}
 function mudireLink(ok){return DEPO+'mudire.html?o='+encodeURIComponent(ok)}
-async function notGonder(n,sil){const ok=S.okul,t=sil?'':($('#notT').value||'').trim();if(!sil&&!t){toast('Önce notu yaz');return}S.notlar[ok]=S.notlar[ok]||{};if(sil)delete S.notlar[ok][n];else S.notlar[ok][n]={t,ts:Date.now()};kaydet();const b=sil?await bulutaYaz(['notlar',ok,String(n)]):await bulutaYaz(['notlar',ok,String(n)],S.notlar[ok][n]);toast(b?(sil?'🗑️ Not kaldırıldı':'✅ Not okula gitti (veli + müdire)'):'⚠️ Buluta yazılamadı, giriş yap');cGonder()}
+async function notGonder(n,sil){const ok=S.okul,t=sil?'':($('#notT').value||'').trim();if(!sil&&!t){toast('Önce notu yaz');return}S.notlar[ok]=S.notlar[ok]||{};if(sil)delete S.notlar[ok][n];else S.notlar[ok][n]={t,ts:Date.now()};kaydet();const b=sil?await bulutaYaz(['notlar',ok,String(n)]):await bulutaYaz(['notlar',ok,String(n)],S.notlar[ok][n]);toast(b?(sil?'🗑️ Not kaldırıldı':'✅ Not okula gitti (veli + müdire)'):'⚠️ Buluta yazılamadı, giriş yap');if(b&&!sil)bildirimGonder(ok,n,'not',t);cGonder()}
 function oyunSecenek(n){const h=HAFTALAR[n-1],sec=(S.oyun||{})[n];const L=h.o.map(k=>[OYUNLAR[k][0]+' '+OYUNLAR[k][1],oyunLink(k)]).concat([['🧭 Yön Ustası',DEPO+'yon-ustasi.html'],['🤖 Robotun Yolu',DEPO+'robot-yolu.html'],['📲 QR görevleri',DEPO+'gorev.html'],['♜ Dev Taşlar',DEPO+'dev-taslar.html']]);return L.map(([t,u])=>{const tam=/^https?:/.test(u)?u:DEPO+u;return `<option value="${esc(tam)}" ${sec===tam?'selected':''}>${esc(t)}</option>`}).join('')+(sec&&!L.some(([,u])=>u===sec)?`<option selected value="${esc(sec)}">🔗 ${esc(sec)}</option>`:'')}
 async function oyunKaydet(n){const u=($('#oyU').value.trim()||$('#oySec').value);if(!/^https?:\/\//.test(u)){toast('Link https ile başlamalı');return}S.oyun=S.oyun||{};S.oyun[n]=u;kaydet();const b=await bulutaYaz(['oyun',String(n)],u);toast(b?'✅ QR oyunu güncellendi (bulut ✓)':'⚠️ Buluta yazılamadı; QR varsayılan oyuna gider');cGonder()}
 function ekEkle(n){const t=$('#ekT').value.trim()||'Dersimizden video',u=$('#ekU').value.trim();if(!/^https?:\/\//i.test(u)){toast('Link http ile başlamalı');return}const ok=S.okul;S.ekler[ok][n]=(S.ekler[ok][n]||[]).concat([{t,u,e:'🎬'}]);kaydet();bulutaYaz(['ekler',ok,String(n)],S.ekler[ok][n]);toast('🎬 Eklendi');cGonder()}
@@ -176,6 +215,7 @@ function cOkul(){const ok=S.okul,O=tumOkullar()[ok],A=S.okulAyar[ok];
  <label class="f">Hitap (mesajlarda)</label><input class="f" value="${esc(A.hitap||'Müdirem')}" onchange="S.okulAyar['${jsq(ok)}'].hitap=this.value;kaydet()">
  <label class="f">Ders günü</label><select class="f" onchange="S.okulAyar['${jsq(ok)}'].gun=+this.value;kaydet()">${['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'].map((g,k)=>`<option value="${k}" ${k===A.gun?'selected':''}>${g}</option>`).join('')}</select>
  <label class="f">Saat</label><input class="f" value="${esc(A.saat)}" onchange="S.okulAyar['${jsq(ok)}'].saat=this.value;kaydet()">
+ ${bildirimBolum(ok)}
  ${OKULLAR[ok]?'':`<div class="btnsira"><button class="btn g" onclick="okulEkle('${jsq(ok)}')">✏️ Okul bilgilerini düzenle</button></div>`}
  <p class="ip">Yeni okul eklemek için üstteki <b>➕ Okul ekle</b>. Okulun adı, amblemi ve Instagram hesabı okul sayfasında görünür.</p></div>`}
 function slugYap(s){return String(s).toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/[ıi̇]/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/anaokulu|kres|kreş|cocuk|dunyasi/g,'').replace(/[^a-z0-9]+/g,'').slice(0,18)||'okul'}

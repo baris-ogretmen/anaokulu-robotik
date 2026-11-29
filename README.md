@@ -14,3 +14,8 @@
 - "✅ İşledim" = okula gider: veli uygulaması + **müdire paneli** (`mudire.html?o={okul}`, ana ekrana eklenir: `mudire-{okul}.webmanifest`). Müdire panelinde son ders, işlenen dersler zaman çizelgesi, sıradaki konular, veli uygulaması kartı/mesajı, yazdırılabilir dönem raporu.
 - Panel Gönder ekranı sadeleşti: "✅ Okula gitti" + isteğe bağlı not (Firestore `notlar.{okul}.{n}` → veli ve müdire görür); WhatsApp/video/QR seçenekleri "➕ Daha fazla" altında. Okul sekmesinde müdire paneli linki + "Müdireye gönder".
 - "Barış Öğretmen kimdir" kartı kapatıldı (`uygulama.js` HAKKIMDA=false).
+
+## Sürüm 6 (29 Kasım 2026)
+- **Bildirim (baris-kasa, uyg `anaokulu`):** `kasa.js`. Veli/müdire uygulamada "🔔 Aç" → `/abone` (sinif = okul kodu). "İşledim", not ve video hazır olunca `/olay` ile anında bildirim. Ders günü hatırlatması: ders gününden önceki akşam (varsayılan 19:00), sıradaki konuyla; panel Okul sekmesinde kasa şifresiyle `/hatirlatma/kaydet` (İşledim'den sonra kendiliğinden güncellenir). `sw.js` push + tıklama.
+- **Sözün Özü videosu:** `video-uretici.js` — Gemini TTS Charon (kasa) + Robi'li dikey sahneler → mp4 → Firestore `site_ayarlari/anaokulu_video_{id}_{i}`; meta `video.{konu}` (konuya bağlı, bütün okullarda). Veli uygulaması ve müdire panelinde "▶ İzle".
+- PDF kapağında ve uygulamada "🖨️ Evde yazıcınız varsa yazdırın, üzerine yazıp boyayın" notu.

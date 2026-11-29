@@ -53,6 +53,8 @@
     '.ar-bk{background:#fff;border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 2px 12px #0f172a12;display:flex;gap:14px;align-items:flex-start}',
     '.ar-bk .ar-av{width:62px;height:62px;border-radius:50%;flex:none;background:linear-gradient(135deg,#16a34a,#2563eb);display:flex;align-items:center;justify-content:center;font-size:32px}',
     '.ar-bk h2{margin:0 0 4px;font-size:19px}.ar-bk p{margin:4px 0;font-size:14.5px;color:#334155}.ar-bk .ar-et{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ar-bk .ar-et span{background:#f1f5f9;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700}',
+    '.ar-bil{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #fde68a;border-radius:20px;padding:12px 14px;margin:12px 0;box-shadow:0 2px 12px #0f172a12}.ar-bil b{display:block;font-size:15.5px}.ar-bil small{display:block;color:#64748b;font-size:13px;line-height:1.35;margin-top:2px}.ar-bil button{border:0;border-radius:12px;padding:9px 13px;font-weight:800;background:#f59e0b;color:#fff;white-space:nowrap}.ar-bil button.ar-p{background:#e2e8f0;color:#1e293b}',
+    '.ar-vid{margin:12px 0}.ar-vb{display:flex;gap:12px;align-items:center;border-radius:18px;padding:12px 14px;background:linear-gradient(120deg,#fdf2f8,#ede9fe);border:2px solid #c4b5fd}.ar-vb em{font-style:normal;font-size:32px}.ar-vb b{display:block;font-size:15px}.ar-vb small{display:block;color:#6b21a8;font-size:12.5px}.ar-vb button{border:0;border-radius:12px;padding:9px 13px;font-weight:800;background:linear-gradient(90deg,#be185d,#7c3aed);color:#fff;white-space:nowrap}',
     '@keyframes arF{from{opacity:0}}@keyframes arU{from{transform:translateY(40px);opacity:.4}}@keyframes arZ{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.06)}100%{transform:scale(1)}}',
     '@keyframes arD{to{transform:rotate(360deg)}}@keyframes arR{to{transform:scaleX(.55)}}'
   ].join('\n');
@@ -183,8 +185,45 @@
     il.parentNode.insertBefore(k, il);
   }
 
+  /* ---------- Sürüm 6: bildirim kartı (baris-kasa) ---------- */
+  function bildirimKart() {
+    var K = w.KASA; if (!K || !durum || !durum.ok || d.getElementById('ar-bil')) return;
+    var st = K.durum(), rol = w.AR_ROL || 'veli', kap = d.querySelector('#app .w'); if (!kap) return;
+    if (st === 'acik') { K.tazele(durum.ok, rol); if (ls('ar_bil_kucuk')) return; }
+    if (st === 'https' || st === 'yok') return;
+    var ic = st === 'acik' ? '<b>🔔 Bildirimler açık</b><small>Yeni ders açılınca ve ders gününden önceki akşam haber vereceğiz.</small>' :
+      st === 'ios-ekle' ? '<b>🔔 Yeni dersler telefonunuza gelsin</b><small>iPhone\'da bildirim için önce uygulamayı ana ekrana ekleyin, sonra ana ekrandaki simgeden açın.</small>' :
+        st === 'red' ? '<b>🔕 Bildirim izni kapalı</b><small>Telefon Ayarları → Bildirimler → ' + e(uygAdi()) + ' yolundan açabilirsiniz.</small>' :
+          '<b>🔔 Yeni dersler telefonunuza gelsin</b><small>Ders işlenince ve ders gününden önceki akşam kısa bir bildirim gelir. İstediğiniz an kapatabilirsiniz.</small>';
+    var bt = st === 'acik' ? '<button data-x="tamam" class="ar-p">Tamam</button>' : st === 'ios-ekle' ? '<button data-x="kur">📲 Ekle</button>' : st === 'red' ? '' : '<button data-x="ac">🔔 Aç</button>';
+    var k = el('<div class="ar-bil" id="ar-bil"><div style="flex:1;min-width:0">' + ic + '</div>' + bt + '</div>');
+    k.addEventListener('click', async function (ev) {
+      var x = ev.target.getAttribute && ev.target.getAttribute('data-x'); if (!x) return;
+      if (x === 'kur') return kurPencere();
+      if (x === 'tamam') { ls('ar_bil_kucuk', 1); k.remove(); return; }
+      if (x === 'ac') { ev.target.disabled = true; ev.target.textContent = '…'; try { await K.ac(durum.ok, rol); tost('🔔 Bildirimler açıldı'); k.remove(); bildirimKart(); } catch (er) { tost(er.message || 'Açılamadı'); ev.target.disabled = false; ev.target.textContent = '🔔 Aç'; } }
+    });
+    var hb = kap.querySelector('.hero,.mh'); if (hb && hb.nextSibling) kap.insertBefore(k, hb.nextSibling); else kap.insertBefore(k, kap.firstChild);
+  }
+  /* ---------- Sürüm 6: Sözün Özü videosu (yalnız veli/müdire ekranı) ---------- */
+  function videoKart() {
+    if (!durum || !durum.video || !durum.sec || d.getElementById('ar-vid')) return;
+    var m = durum.video[durum.sec]; var hk = d.getElementById('buhafta'); if (!m || !m.id || !hk) return;
+    var hi = hk.querySelector('.hi'); if (!hi) return;
+    var sn = Math.round(m.sure || 0), sure = sn ? (Math.floor(sn / 60) + ':' + String(sn % 60).padStart(2, '0')) : '';
+    var k = el('<div class="ar-vid" id="ar-vid"><div class="ar-vb"><em>🎬</em><div><b>Sözün Özü · dersi 1 dakikada dinleyin</b><small>Barış Öğretmen bu haftanın dersini velilerimize anlatıyor' + (sure ? ' · ' + sure : '') + '</small></div><button data-x="izle">▶ İzle</button></div></div>');
+    k.addEventListener('click', async function (ev) {
+      if (!(ev.target.getAttribute && ev.target.getAttribute('data-x') === 'izle')) return;
+      ev.target.disabled = true; ev.target.textContent = 'Yükleniyor…';
+      try { var u = await w.KASA.videoURL(m, (typeof FB !== 'undefined' ? FB : w.FB)); k.innerHTML = '<video controls playsinline autoplay src="' + u + '" style="width:100%;border-radius:16px;background:#000;max-height:70vh"></video>'; }
+      catch (er) { ev.target.disabled = false; ev.target.textContent = '▶ İzle'; tost('Video açılamadı, internet bağlantınızı kontrol edin'); }
+    });
+    var sats = hi.querySelectorAll('.sat'); var son = sats[sats.length - 1];
+    if (son && son.nextSibling) hi.insertBefore(k, son.nextSibling); else hi.insertBefore(k, hi.firstChild);
+  }
+
   w.addEventListener('ar-ciz', function (ev) {
-    durum = ev.detail; banner(); nav(); hakkimda(); kontrol(); aktif();
+    durum = ev.detail; banner(); nav(); hakkimda(); kontrol(); aktif(); bildirimKart(); videoKart();
     var o = durum && durum.ok; if (o && !w.AR_ANAHTAR) try { localStorage.setItem('ar_okul', o); } catch (x) { }
   });
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', acilis); else acilis();

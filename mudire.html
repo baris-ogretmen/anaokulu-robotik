@@ -28,7 +28,7 @@ document.write(h);window.MUDIRE_OKUL=o})();</script>
 @media print{body{background:#fff}.w>*:not(.rap){display:none!important}.ar-nav,.ar-yen,.ar-ban{display:none!important}.rap{display:block!important;font-size:12pt}.rap table{width:100%;border-collapse:collapse}.rap td,.rap th{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top}.rap th{background:#f1f5f9}}
 </style></head><body>
 <div id="app"></div>
-<script>window.AR_SEKMELER=[['buhafta','🏠','Son ders'],['dersler','📚','Dersler'],['veliler','📲','Veliler'],['rapor','📄','Rapor'],['iletisim','💬','İletişim']];window.AR_ANAHTAR='ar_mgor_';</script>
+<script>window.AR_SEKMELER=[['buhafta','🏠','Son ders'],['dersler','📚','Dersler'],['veliler','📲','Veliler'],['rapor','📄','Rapor'],['iletisim','💬','İletişim']];window.AR_ANAHTAR='ar_mgor_';window.AR_ROL='mudire';</script>
 <script src="ortak.js?v=5"></script>
 <script>
 /* Müdire Paneli · Sürüm 5 — Barış panelde "İşledim" dediğinde ders buraya kendiliğinden gelir (Firestore site_ayarlari/anaokulu_robotik) */
@@ -70,11 +70,11 @@ function ciz(b){
  app.innerHTML='<div class="w">'+s+'</div>';
  const kp=document.getElementById('kartPay');if(kp)kp.onclick=async()=>{try{const r=await fetch('img/app/'+ok+'-kurulum.png'),bl=await r.blob(),f=new File([bl],ok+'-uygulama.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:uygMetin(O)});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;a.click()}}catch(e){}};
  document.getElementById('linkKop').onclick=async()=>{try{await navigator.clipboard.writeText(okulLink(ok))}catch(e){}const t=document.getElementById('linkKop');t.textContent='✅ Kopyalandı';setTimeout(()=>t.textContent='🔗 Linki kopyala',1800)};
- window.AR_DURUM={ok,O,liste,yay,sec:son,hp:0,bulut:!!b};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
+ window.AR_DURUM={ok,O,liste,yay,sec:son,hp:0,bulut:!!b,video:(b&&b.video)||{}};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
 }
 window.AR_YENILE=async function(){const b2=await bulutOku();if(b2)ciz(b2);return !!b2};
 app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🏫</div><p class="ip">Yükleniyor…</p></div></div>';
 const b=await Promise.race([bulutOku(),new Promise(r=>setTimeout(()=>r(null),6000))]);ciz(b);
 })();
-</script><script src="uygulama.js?v=5"></script>
+</script><script src="kasa.js?v=6"></script><script src="uygulama.js?v=6"></script>
 </body></html>

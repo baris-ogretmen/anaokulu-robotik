@@ -49,6 +49,7 @@ module.exports = {
 .kapak .pas b{font-family:'Baloo 2';font-size:4.4mm;color:#b45309}
 .kapak .pas .yl{font-size:7.5mm;color:#fcd34d;letter-spacing:1mm;-webkit-text-stroke:.25mm #b45309;line-height:1.1}
 .kapak .pas p{margin:0;font-size:2.9mm;color:#78350f}
+.kapak .yaz{margin-top:3mm;font-size:3.3mm;line-height:1.4;color:#14532d;background:#f0fdf4;border-radius:3mm;padding:2.4mm 3.4mm;border:.5mm solid #86efac}
 .kapak .not{margin-top:3.5mm;font-size:3mm;line-height:1.4;color:#475569;background:#f8fafc;border-radius:3mm;padding:2.4mm 3.4mm;border:.4mm solid #e2e8f0}
 </style>
 <div class="kh"><div class="kl">${O.logoURI ? `<img src="${O.logoURI}" alt="">` : ''}</div><div class="kt"><div class="ko">${C.esc(O.ad)} · Robotik ve Kodlama</div><div class="kn">Konu ${k.no} · ${k.d}. dönem: ${C.esc(k.donem)}</div><h1>${C.esc(k.ad)}</h1><div class="kd">Haftalık veli bülteni ve 3–6 yaş etkinlik kitapçığı · ${toplam} sayfa</div></div></div>
@@ -66,6 +67,7 @@ module.exports = {
  <div class="qr">${qrSvg(oyun, 21)}<p><b>🎮 Bu haftanın oyunu</b>Okutun, oyun açılsın. Bir büyükle birlikte, 10–15 dakika.</p></div>
  <div class="pas"><b>🏅 Robotçu Pasaportum</b><div class="yl">★★★★★</div><p>Bitirdiğin her sayfa için bir yıldız boya. Kitapçığı derse getir, Barış Öğretmen damgasını vursun!</p></div>
 </div>
+<div class="yaz">🖨️ <b>Evde yazıcınız varsa</b> bu kitapçığı A4 kâğıda yazdırın; çocuğunuz üzerine kalemle yazıp çizsin, boyasın. Yazıcınız yoksa sayfaları ekrandan birlikte inceleyip cevapları parmakla gösterebilirsiniz.</div>
 <div class="not">💡 Kalem tutmak, çizgide kalmak ve sırayla düşünmek zamanla gelişir. Çocuğunuzu bitirmesi için zorlamayın; birlikte konuşarak, oyun gibi yapın. Cevaplar her bölümün altındaki “Veliye” notunda yazılıdır. Kâğıttaki oklar harita gibidir: SAĞ = bir kare sağa, SOL = bir kare sola. Gerçek Tale-Bot'ta SAĞ/SOL robotu yerinde döndürür; derste ikisini de öğreniyoruz.</div>
 <footer class="sf" style="margin-top:auto"><span>${C.esc(O.ad)} · Robotik ve Kodlama · <b>Barış Öğretmen</b> · WhatsApp 0507 631 92 87</span><span>baris-ogretmen.github.io/site-1</span></footer>
 </div>`;
