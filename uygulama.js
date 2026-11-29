@@ -75,7 +75,7 @@
 
   /* ---------- paylaş ---------- */
   function paylas() {
-    var O = durum && durum.O, url = sayfaURL();
+    var O = durum && durum.O, url = w.AR_PAYLAS_URL || sayfaURL();
     var metin = (O ? O.ad + ' ' : '') + 'Robotik ve Kodlama uygulaması 🤖 İşlediğimiz dersler, haftalık etkinlik kitapçığı ve oyunlar burada. Açın, "Ana ekrana ekle" deyin:';
     if (navigator.share) navigator.share({ title: uygAdi(), text: metin, url: url }).catch(function () { });
     else location.href = 'https://wa.me/?text=' + encodeURIComponent(metin + ' ' + url);
@@ -119,7 +119,7 @@
     d.body.appendChild(a);
     setTimeout(function () { a.style.opacity = '0'; setTimeout(function () { a.remove(); acilisBitti = true; kutlamaVarsa(); }, 450); }, 1300);
   }
-  var SEK = [['buhafta', '🏠', 'Bu hafta'], ['dersler', '📚', 'Dersler'], ['oyunlar', '🎮', 'Oyunlar'], ['iletisim', '💬', 'Öğretmen'], ['_pay', '↗️', 'Paylaş']];
+  var SEK = w.AR_SEKMELER || [['buhafta', '🏠', 'Bu hafta'], ['dersler', '📚', 'Dersler'], ['oyunlar', '🎮', 'Oyunlar'], ['iletisim', '💬', 'Öğretmen'], ['_pay', '↗️', 'Paylaş']];
   function nav() {
     if (!tek || d.querySelector('.ar-nav')) return;
     var n = el('<nav class="ar-nav">' + SEK.map(function (s) { return '<button data-s="' + s[0] + '"><em>' + s[1] + '</em>' + s[2] + '</button>'; }).join('') + '</nav>');
@@ -136,8 +136,8 @@
   }
   function aktif() {
     var ust = w.scrollY + 140, sec = 'buhafta';
-    ['dersler', 'oyunlar', 'iletisim'].forEach(function (id) { var h = d.getElementById(id); if (h && h.getBoundingClientRect().top + w.scrollY < ust) sec = id; });
-    if (w.innerHeight + w.scrollY >= d.body.scrollHeight - 4) sec = 'iletisim';
+    SEK.slice(1).map(function (s) { return s[0]; }).filter(function (id) { return id[0] !== '_'; }).forEach(function (id) { var h = d.getElementById(id); if (h && h.getBoundingClientRect().top + w.scrollY < ust) sec = id; });
+    if (w.innerHeight + w.scrollY >= d.body.scrollHeight - 4) { var sn = SEK.filter(function (s) { return s[0][0] !== '_'; }).pop(); if (sn) sec = sn[0]; }
     [].forEach.call(d.querySelectorAll('.ar-nav button'), function (b) { b.classList.toggle('akt', b.getAttribute('data-s') === sec); });
   }
   var sonYenileme = Date.now();
@@ -151,7 +151,7 @@
   var bekleyen = null;
   function kontrol() {
     if (!durum || !durum.ok || durum.hp || (!durum.bulut && !(durum.O && durum.O.ornek))) return; // bulut yoksa görülenler kaydedilmez (yanlış kutlama olmasın)
-    var k = 'ar_gor_' + durum.ok, gor = ls(k), liste = durum.liste || [];
+    var k = (w.AR_ANAHTAR || 'ar_gor_') + durum.ok, gor = ls(k), liste = durum.liste || [];
     if (!gor) { ls(k, liste); return; } // ilk açılış: hepsi görülmüş sayılır
     var yeni = liste.filter(function (n) { return gor.indexOf(n) < 0; });
     if (yeni.length) { bekleyen = yeni; ls(k, liste); kutlamaVarsa(); }
@@ -175,7 +175,9 @@
   }
 
   /* ---------- Barış Öğretmen tanıtım kartı (iletişim kartının üstüne) ---------- */
+  var HAKKIMDA = false; /* Sürüm 5: Barış istemedi (site + WhatsApp yeterli); kod arşivde */
   function hakkimda() {
+    if (!HAKKIMDA) return;
     if (d.getElementById('ar-bk')) return; var il = d.getElementById('iletisim'); if (!il) return;
     var k = el('<div class="ar-bk" id="ar-bk"><div class="ar-av">👨‍🏫</div><div><h2>Barış Öğretmen kimdir?</h2><p>Okul öncesi öğretmeni ve eğitim teknoloğu. Yaklaşık 10 yıldır özel eğitim ve rehabilitasyon alanında da çalışıyor.</p><p>Anaokulundan ortaokula kadar <b>robotik, kodlama, yapay zekâ, satranç ve akıl-zekâ oyunları</b> dersleri veriyor; derslerde kullandığı oyunları ve kitapçıkları kendisi hazırlıyor.</p><div class="ar-et"><span>🤖 Robotik-kodlama</span><span>🧠 Yapay zekâ</span><span>♟️ Satranç</span><span>🧩 Akıl-zekâ</span><span>🎓 İlkokul–ortaokul çalışmaları</span></div></div></div>');
     il.parentNode.insertBefore(k, il);
@@ -183,7 +185,7 @@
 
   w.addEventListener('ar-ciz', function (ev) {
     durum = ev.detail; banner(); nav(); hakkimda(); kontrol(); aktif();
-    var o = durum && durum.ok; if (o) try { localStorage.setItem('ar_okul', o); } catch (x) { }
+    var o = durum && durum.ok; if (o && !w.AR_ANAHTAR) try { localStorage.setItem('ar_okul', o); } catch (x) { }
   });
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', acilis); else acilis();
 })();

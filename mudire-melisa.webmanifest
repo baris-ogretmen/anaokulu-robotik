@@ -1,0 +1,33 @@
+{
+ "id": "anaokulu-robotik-mudire-melisa",
+ "name": "Melisa Çocuk Dünyası · Müdire Paneli",
+ "short_name": "Melisa Panel",
+ "description": "Robotik ve Kodlama · işlenen dersler, kazanımlar, kitapçıklar, dönem raporu · Barış Öğretmen",
+ "lang": "tr",
+ "start_url": "mudire.html?o=melisa",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#ffffff",
+ "theme_color": "#1e3a8a",
+ "icons": [
+  {
+   "src": "img/app/melisa-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/app/melisa-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/app/melisa-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
