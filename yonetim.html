@@ -47,16 +47,16 @@ textarea.f{min-height:170px;font-size:14px}
 </style></head><body>
 <div id="app"></div>
 <div class="mod" id="mod"><div class="ic" id="modIc"></div></div><div class="toast" id="toast"></div>
-<script src="ortak.js?v=9"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
+<script src="ortak.js?v=11"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
 <script>
-const SURUM=10;
+const SURUM=11;
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('g');clearTimeout(t._z);t._z=setTimeout(()=>t.classList.remove('g'),2800)}
 const ANAHTAR='anaokulu_yonetim_v1';
 let S;try{S=JSON.parse(localStorage.getItem(ANAHTAR)||'null')}catch(e){}
 S=Object.assign({yayin:{},gonderildi:{},okulAyar:{},okul:'tugcem',program:{},ekler:{},ekOkullar:{},notlar:{}},S||{});
 function tumOkullar(){const t=Object.assign({},OKULLAR);Object.keys(S.ekOkullar||{}).forEach(k=>{if(!OKULLAR[k])t[k]=S.ekOkullar[k]});return t}
-function hazirla(){Object.keys(tumOkullar()).forEach(k=>{S.yayin[k]=S.yayin[k]||{};S.ekler[k]=S.ekler[k]||{};S.program[k]=S.program[k]||programVarsayilan(k);S.okulAyar[k]=Object.assign({mudur:'',gun:4,saat:'12:00',hitap:'Müdirem'},S.okulAyar[k]||{});{const A=S.okulAyar[k],D=(OKULLAR[k]||{}).ders;if(D&&!A.ds9){A.gun=D.gun;A.saat=D.bas;A.bitis=D.bit;A.ds9=1}}if(tumOkullar()[k].ornek&&!Object.keys(S.yayin[k]).length)Object.assign(S.yayin[k],ORNEK_YAYIN)});if(!tumOkullar()[S.okul])S.okul='tugcem'}
+function hazirla(){Object.keys(tumOkullar()).forEach(k=>{S.yayin[k]=S.yayin[k]||{};S.ekler[k]=S.ekler[k]||{};S.program[k]=programGuncelle(k,S.program[k]||programVarsayilan(k));S.okulAyar[k]=Object.assign({mudur:'',gun:4,saat:'12:00',hitap:'Müdirem'},S.okulAyar[k]||{});{const A=S.okulAyar[k],D=(OKULLAR[k]||{}).ders;if(D&&!A.ds9){A.gun=D.gun;A.saat=D.bas;A.bitis=D.bit;A.ds9=1}}if(tumOkullar()[k].ornek&&!Object.keys(S.yayin[k]).length)Object.assign(S.yayin[k],ORNEK_YAYIN)});if(!tumOkullar()[S.okul])S.okul='tugcem'}
 hazirla();
 function telNo(n){let s=String(n||'').replace(/\D/g,'');if(s.length===10)s='90'+s;else if(s.length===11&&s[0]==='0')s='9'+s;return s}
 function kaydet(){try{localStorage.setItem(ANAHTAR,JSON.stringify(S))}catch(e){toast('⚠️ Bu cihaza kaydedilemedi (yer dolu?)')}}
@@ -75,7 +75,7 @@ async function fbBaslat(){try{await scriptYukle('https://www.gstatic.com/firebas
 async function buluttanAl(){try{const d=await db.doc(FB_DOC).get();const v=(d.exists&&d.data())||{};
  Object.keys(v.okullar||{}).forEach(k=>{S.ekOkullar[k]=Object.assign({},S.ekOkullar[k]||{},v.okullar[k])});hazirla();
  Object.keys(v.yayin||{}).forEach(k=>{if(S.yayin[k])S.yayin[k]=Object.assign({},v.yayin[k])});
- Object.keys(v.program||{}).forEach(k=>{if(v.program[k]&&v.program[k].sira)S.program[k]=v.program[k]});
+ Object.keys(v.program||{}).forEach(k=>{if(v.program[k]&&v.program[k].sira){const yp=programGuncelle(k,v.program[k]);S.program[k]=yp;if(JSON.stringify(yp)!==JSON.stringify(v.program[k]))setTimeout(()=>bulutaYaz(['program',k],yp),1500)}});
  if(v.duyuru)S.duyuru=Object.assign({},S.duyuru||{},v.duyuru);
  if(v.video)S.video=Object.assign({},v.video);
  if(v.notlar)S.notlar=Object.assign({},S.notlar||{},v.notlar);
@@ -105,7 +105,7 @@ function ciz(){const a=$('#app');
  <nav class="altm">${[['plan','📅','Program'],['gonder','📤','Gönder'],['liste','📋','Gönderdiklerim'],['okul','🏫','Okul'],['ayar','⚙️','Ayarlar']].map(([k,i,t])=>`<button class="${SEKME===k?'akt':''}" onclick="SEKME='${k}';ciz()"><b>${i}</b>${t}</button>`).join('')}</nav>`;
  ({plan:cPlan,gonder:cGonder,liste:cListe,okul:cOkul,ayar:cAyar})[SEKME]();}
 const yayinda=(ok,n)=>!!S.yayin[ok][String(n)];
-function yayinSirali(ok){return Object.keys(S.yayin[ok]).map(Number).filter(n=>n>=1&&n<=28).sort((a,b)=>S.yayin[ok][a]-S.yayin[ok][b])}
+function yayinSirali(ok){return Object.keys(S.yayin[ok]).map(Number).filter(n=>n>=1&&n<=HAFTALAR.length).sort((a,b)=>S.yayin[ok][a]-S.yayin[ok][b])}
 function siraTum(ok){const p=S.program[ok];return p.once.concat(p.sira.filter(n=>!p.once.includes(n)))}
 function tamam(ok,n){return yayinda(ok,n)||S.program[ok].once.includes(n)}
 function dersSirasi(ok){const o=S.program[ok].once;return o.concat(yayinSirali(ok).filter(n=>!o.includes(n)))}
@@ -228,7 +228,8 @@ async function videoHazirla(n){if(!KULLANICI){toast('Önce giriş yap');return}c
 async function videoIzle(n){const v=(S.video||{})[n],o=$('#vIzle');o.textContent='Yükleniyor…';try{const u=await KASA.videoURL(v,FB);o.innerHTML='<video controls playsinline autoplay src="'+u+'" style="width:100%;max-width:320px;display:block;margin:8px auto;border-radius:16px"></video>'}catch(e){o.textContent='⛔ '+e.message}}
 async function videoKaldir(n){if(!confirm('Video velilerden kaldırılsın mı?'))return;delete S.video[n];kaydet();await bulutaYaz(['video',String(n)]);toast('🗑️ Kaldırıldı');cGonder()}
 /* Sürüm 5: okula not (veli uygulaması + müdire panelinde görünür) */
-function mudireMesaj(ok){const O=tumOkullar()[ok],A=S.okulAyar[ok],demo='https://baris-ogretmen.github.io/site-1/okul/?okul='+encodeURIComponent(O.ad)+'&tur=anaokulu';return `Merhaba ${A.hitap||'Müdirem'} 🌸\n\nRobotik ve Kodlama derslerimiz için okulumuza özel, *ücretsiz* bir düzen hazırladım.\n\n🏫 *Size özel panel:* işlediğimiz dersler, kazanımlar ve dönem raporu burada.\n${mudireLink(ok)}\n\n📲 *Veli uygulaması:* işlediğimiz her ders velilerimize kendiliğinden gider. Kartı ve mesajı ardından gönderiyorum; inceleyip uygun görürseniz veli gruplarına iletebilirsiniz.\n\n🎁 Dilerseniz okulunuzun tamamı için *veli · öğretmen · yönetim panelli* bir okul sistemi de hazırladım. Demosu:\n${demo}\nBu sistem ücretlidir; isterseniz uygun bir fiyatı yüz yüze konuşabiliriz.\n\nSevgiyle,\nBarış Öğretmen · ${telYaz(WHATSAPP)}`}
+function mudireMesaj(ok){const A=S.okulAyar[ok];return `Merhaba ${A.hitap||'Müdirem'} 🌸\n\nRobotik ve Kodlama derslerimiz için okulumuza özel, *ücretsiz* bir düzen hazırladım. Her şey bu *tek bağlantıda:*\n${mudireLink(ok)}\n\n📲 *Velilere gönderin:* önce inceleyin; uygun görürseniz kartı ve hazır mesajı oradan veli gruplarına iletebilirsiniz. Velilerimiz derslerimizi artık buradan takip edecek.\n📚 *Dersler:* işlediğimiz dersler, kazanımlar, kitapçıklar ve dönem raporu.\n🎁 *Okul sistemi demosu:* okulunuzun tamamı için veli · öğretmen · yönetim panelli sistem. Bu sistem ücretlidir; isterseniz uygun bir fiyatı yüz yüze konuşabiliriz.\n\nAnlamadığınız bir kısım olursa okula geldiğimde yüz yüze seve seve yardımcı olurum.\n\nSevgiyle,\nBarış Öğretmen · ${telYaz(WHATSAPP)}`}
+function tanitimMesaj(){return `Merhaba 🌸\n\nAnaokulları için hazırladığım *Robotik ve Kodlama* sistemini tanıtan sayfa:\n${DEPO}tanitim.html\n\nOkulunuzun amblemiyle veli uygulaması, müdire paneli ve haftalık 3–6 yaş etkinlik kitapçıkları. Sayfadan canlı örneği inceleyebilir, okul sistemi demosunu kendi okulunuzun adıyla açabilirsiniz.\n\nBilgi ve tanışma için:\nBarış Öğretmen · ${telYaz(WHATSAPP)}`}
 function mudireLink(ok){return DEPO+'mudire.html?o='+encodeURIComponent(ok)}
 async function notGonder(n,sil){const ok=S.okul,t=sil?'':($('#notT').value||'').trim();if(!sil&&!t){toast('Önce notu yaz');return}S.notlar[ok]=S.notlar[ok]||{};if(sil)delete S.notlar[ok][n];else{const es=S.notlar[ok][n]||{};S.notlar[ok][n]={t,ts:Date.now(),bitis:es.bitis&&es.bitis>Date.now()?es.bitis:0}}kaydet();const b=sil?await bulutaYaz(['notlar',ok,String(n)]):await bulutaYaz(['notlar',ok,String(n)],S.notlar[ok][n]);toast(b?(sil?'🗑️ Not kaldırıldı':'✅ Not okula gitti (veli + müdire)'):'⚠️ Buluta yazılamadı, giriş yap');if(b&&!sil)bildirimGonder(ok,n,'not',t);cGonder()}
 function oyunSecenek(n){const h=HAFTALAR[n-1],sec=(S.oyun||{})[n];const L=h.o.map(k=>[OYUNLAR[k][0]+' '+OYUNLAR[k][1],oyunLink(k)]).concat([['🧭 Yön Ustası',DEPO+'yon-ustasi.html'],['🤖 Robotun Yolu',DEPO+'robot-yolu.html'],['📲 QR görevleri',DEPO+'gorev.html'],['♜ Dev Taşlar',DEPO+'dev-taslar.html']]);return L.map(([t,u])=>{const tam=/^https?:/.test(u)?u:DEPO+u;return `<option value="${esc(tam)}" ${sec===tam?'selected':''}>${esc(t)}</option>`}).join('')+(sec&&!L.some(([,u])=>u===sec)?`<option selected value="${esc(sec)}">🔗 ${esc(sec)}</option>`:'')}
@@ -273,6 +274,7 @@ function tanisma(){const ok=S.okul,O=tumOkullar()[ok];const m=`Merhaba ${S.okulA
 $('#mod').addEventListener('click',e=>{if(e.target.id==='mod')modKapat()});
 function cAyar(){const T=tumOkullar();$('#ic').innerHTML=`<div class="kart"><h2>⚙️ Ayarlar</h2><p>Hesap: <b>${KULLANICI?esc(KULLANICI.email):'Girişsiz (yalnız bu cihaz)'}</b> · Bulut: ${esc(BULUT)}</p>
  <div class="btnsira"><button class="btn g" onclick="yedekAl()">⬇️ Yedek al</button><label class="btn g">⬆️ Yedekten yükle<input type="file" accept=".json" hidden onchange="yedekYukle(this.files[0])"></label><button class="btn k" onclick="cikis()">Çıkış</button></div>
+ <h3>📣 Diğer okullara tanıtım</h3><div class="uyari" style="background:#eef2ff;border-color:#c7d2fe">Yeni okullar için tek bağlantı: sistem, canlı örnek (Örnek Anaokulu), yıllık program ve okul adıyla açılan demo. Okul sıfırdan başlar.<div class="btnsira"><a class="btn" href="tanitim.html" target="_blank" rel="noopener">👁️ Tanıtım sayfası</a><button class="btn g" onclick="kopyala(DEPO+'tanitim.html','🔗 Tanıtım linki kopyalandı')">🔗 Linki kopyala</button><button class="btn y" onclick="window.open('https://wa.me/?text='+encodeURIComponent(tanitimMesaj()),'_blank','noopener')">🟢 WhatsApp ile gönder</button></div></div>
  ${kasaBolum()}
  <h3>🔗 Bağlantılar</h3><div class="oyunlar">${Object.keys(T).map(k=>`<a href="${okulLink(k)}" target="_blank"><span>🏫</span>${esc(T[k].kisa||T[k].ad)} sayfası</a>`).join('')}<a href="index.html" target="_blank"><span>🏠</span>Tanıtım sayfası</a><a href="matlar/" target="_blank"><span>🧩</span>Matlar ve kartlar</a><a href="gorev.html" target="_blank"><span>📲</span>QR görevleri</a><a href="dev-taslar.html" target="_blank"><span>♜</span>Dev Taşlar</a><a href="yon-ustasi.html" target="_blank"><span>🧭</span>Yön Ustası</a><a href="robot-yolu.html" target="_blank"><span>🤖</span>Robotun Yolu</a><a href="${SITE}" target="_blank"><span>🌐</span>Sitem</a></div>
  <p class="ip" style="margin-top:14px">Yönetici Paneli · Sürüm ${SURUM} · Bulutta yalnız okul adı/amblemi/Instagram, ders numaraları ve eklediğin linkler tutulur (herkese açık okunur; kişisel veri yazma). Müdür numarası yalnız bu cihazda.</p></div>`}

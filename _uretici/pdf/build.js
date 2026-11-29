@@ -29,7 +29,8 @@ function konuHTML(no, okul, sadece) {
     const no2 = parseInt(m.dosya.slice(1));
     const ctx = { C, r: C.rng(k.no * 1009 + no2 * 97 + 7), yasKomut: y => yasKomut(k, y), okul: O, no: no2, toplam, KONULAR };
     if (m.html) return m.html(k, ctx);
-    const bantlar = m.olustur(k, ctx);
+    const km = k.esno ? Object.assign({}, k, { no: k.esno, gercekNo: k.no }) : k;
+    const bantlar = m.olustur(km, ctx);
     return C.sayfa({ okul: O, konu: k, no: no2, toplam, baslik: typeof m.baslik === 'function' ? m.baslik(k) : m.baslik, emoji: m.emoji, alt: typeof m.alt === 'function' ? m.alt(k) : m.alt, bantlar });
   });
   return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Konu ${k.no} · ${C.esc(k.ad)}</title><link rel="stylesheet" href="../stil.css"></head><body>${sayfalar.join('')}</body></html>`;

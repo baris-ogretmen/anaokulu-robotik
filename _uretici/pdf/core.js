@@ -210,7 +210,7 @@ function sayfa(o) {
   const K = o.konu, Ok = o.okul;
   const ust = `<header class="su">
     <div class="sl">${Ok.logoURI ? `<img src="${Ok.logoURI}" alt="">` : '<span class="ro">🤖</span>'}</div>
-    <div class="sb"><div class="sk">Konu ${K.no} · ${esc(K.ad)}</div><h1>${o.emoji} ${esc(o.baslik)}</h1><div class="sa">${esc(o.alt || '')}</div></div>
+    <div class="sb"><div class="sk">Konu ${K.gercekNo || K.no} · ${esc(K.ad)}</div><h1>${o.emoji} ${esc(o.baslik)}</h1><div class="sa">${esc(o.alt || '')}</div></div>
     <div class="sn"><div class="snn">${o.no}<small>/${o.toplam}</small></div><div class="robi">${svg(15, 15, robot(7.5, 8.5, 13, {}))}</div></div>
   </header>`;
   const bant = (o.bantlar || []).map(b => {

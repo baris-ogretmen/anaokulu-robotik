@@ -30,3 +30,10 @@
 - Ders günü/saati: ortak.js OKULLAR.ders (Melisa Perşembe 10:30–11:30, Tuğçem Perşembe 12:00–13:20 = 2 × 40 dk), panelden değişir → bulut `dersSaat.{okul}`; veli uygulaması ve müdire panelinde "🗓️ Ders günümüz", hatırlatmada saat.
 - Ayarlar › 🔐 Kasa ve yapay zekâ: kasa adresi, şifre, kasa sağlık testi, yapay zekâ testi, Charon ses testi, deneme bildirimi, cihaz sayısı, hatırlatma kaydet/listele.
 - Müdire mesajı: Robotik-Kodlama düzeni ücretsiz; okul sistemi demosu ayrı ve ücretli, fiyat yüz yüze; veli linki "inceleyin, uygun görürseniz iletin".
+
+## Sürüm 11 (29 Kasım 2026)
+- Müfredat 38 konu: 29 Niçin Robotik ve Kodlama?, 30 Algoritma, 31 Eğer–ise, 32 Olaylar, 33 Parçalara bölme, 34 Sensörler, 35 Hayatımızdaki robotlar, 36–37 ScratchJr, 38 Sınıflandırma. Her konuda `neden` (çocuk diliyle "Bu dersi neden yapıyoruz?") — veli kartı, müdire paneli, PDF kapağı.
+- Program: Tuğçem sıfırdan (29, 30, 1, 2…); Melisa'da 29 işlenmiş sayılır. Eski kayıtlı programlara `programGuncelle` yeni konuları yerleştirir. Yeni okullar Tuğçem sırasıyla başlar.
+- Müdire paneli tek bağlantı: hoş geldiniz rehberi → 1. Velilere gönderin (incele, uygun görürseniz) → 2. Dersler → 3. Okul sistemi demosu (ücretli, yüz yüze). 
+- `tanitim.html`: diğer okullar için tanıtım (niçin, neler gelir, canlı örnek, yıllık program, okul adıyla demo, iletişim). Panel Ayarlar › 📣 Diğer okullara tanıtım.
+- PDF'ler 152 (4 × 38); yeni konuların etkinlik zorluğu plandaki denk konuya (`esno`) göre.

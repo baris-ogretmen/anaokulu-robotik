@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Okulunuz için Robotik ve Kodlama · Barış Öğretmen</title>
+<meta name="description" content="Anaokulları için Robotik ve Kodlama dersi: amblemli veli uygulaması, müdire paneli, haftalık 3–6 yaş etkinlik kitapçığı.">
+<meta property="og:title" content="Okulunuz için Robotik ve Kodlama · Barış Öğretmen">
+<meta property="og:description" content="Amblemli veli uygulaması · müdire paneli · haftalık 3–6 yaş kitapçık · okul sistemi demosu">
+<meta property="og:image" content="https://baris-ogretmen.github.io/anaokulu-robotik/img/app/kapak-tanitim.png">
+<meta name="theme-color" content="#1e3a8a"><link rel="icon" href="img/app/genel-192.png">
+<link rel="stylesheet" href="stil.css?v=5">
+<style>
+.th{border-radius:28px;overflow:hidden;background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#7c3aed);color:#fff;padding:26px 20px 22px;position:relative;box-shadow:0 10px 30px #1e3a8a40}
+.th:after{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:#ffffff12}
+.th small{opacity:.85;font-size:14px}.th h1{margin:8px 0 10px;font-size:30px;line-height:1.15}.th p{margin:0;opacity:.92;font-size:16px}
+.th .renk{margin-top:16px}
+.ozel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ozel div{background:var(--bg);border:2px solid var(--c);border-radius:18px;padding:12px}.ozel em{font-style:normal;font-size:28px;display:block}.ozel b{display:block;margin:4px 0 2px}.ozel span{font-size:13.5px;color:#475569}
+.dn{border-left:6px solid var(--c);background:#f8fafc;border-radius:14px;padding:10px 12px;margin:8px 0}.dn b{color:var(--c)}.dn ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55}
+.demo{display:flex;gap:8px;flex-wrap:wrap}.demo input{flex:1;min-width:200px;border:2px solid #c7d2fe;border-radius:14px;padding:11px 12px;font:inherit}
+.onz2{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.onz2 img{width:100%;border-radius:10px;border:2px solid #e2e8f0}
+</style></head><body>
+<div class="w" id="app">
+<div class="th"><small>🤖 Barış Öğretmen · Okul Öncesi Eğitim Öğretmeni · Eğitim Teknoloğu</small><h1>Okulunuz için Robotik ve Kodlama</h1><p>3–6 yaş için oyunla, hareketle ve robotla düşünmeyi öğreten haftalık dersler. Her ders velilere okulunuzun amblemli uygulamasıyla ulaşır.</p>
+<div class="renk"><i style="background:var(--y)"></i><i style="background:var(--k)"></i><i style="background:var(--s)"></i><i style="background:var(--m)"></i><i style="background:var(--t)"></i></div>
+<div class="btnsira"><a class="btn y" href="#iletisim">💬 Bilgi alın</a><a class="btn" style="background:#ffffff26" href="#ornek">👀 Canlı örnek</a></div></div>
+
+<div class="kart"><h2>🤔 Niçin Robotik ve Kodlama?</h2>
+<p style="margin-top:0">Okul öncesinde kodlama, ekran başında oturmak değildir. Çocuklar <b>oyunla, hareketle ve gerçek bir robotla</b> (Tale-Bot Pro) düşünmeyi öğrenir. Derslerimizde çalıştığımız beceriler:</p>
+<div class="neden" id="nedenL"></div>
+<p class="ip" style="margin-bottom:0">Çocuğa da dersin başında kendi dilinde anlatıyoruz: “Robota adım adım ne yapacağını söylüyoruz. Böylece plan yapmayı, sırayla düşünmeyi ve hata yapınca vazgeçmeden düzeltmeyi öğreniyoruz.” Her çocuk kendi hızında ilerler; amaç yarışmak değil, merakla denemektir.</p></div>
+
+<div class="kart"><h2>🎁 Okulunuza neler geliyor?</h2><div class="ozel">
+<div style="--bg:#f0fdf4;--c:#86efac"><em>📲</em><b>Amblemli veli uygulaması</b><span>Velilerin telefonunda okulunuzun simgesiyle durur; işlenen her ders kendiliğinden açılır.</span></div>
+<div style="--bg:#eff6ff;--c:#93c5fd"><em>🏫</em><b>Müdire paneli</b><span>İşlenen dersler, kazanımlar, velilere giden duyurular ve yazdırılabilir dönem raporu.</span></div>
+<div style="--bg:#fff7ed;--c:#fdba74"><em>📄</em><b>Haftalık 6 sayfa kitapçık</b><span>Her sayfada 3, 4, 5 ve 6 yaş bölümü; evde yazdırıp üzerine yazılır, cevaplar velinin notunda.</span></div>
+<div style="--bg:#fdf4ff;--c:#f0abfc"><em>🎬</em><b>Sözün Özü videoları</b><span>Her dersin 1 dakikalık veli özeti (metin öğretmenden, ses yapay zekâdan).</span></div>
+<div style="--bg:#fefce8;--c:#fde047"><em>🔔</em><b>Bildirimler</b><span>Ders işlenince ve ders gününden önceki akşam velilere kısa hatırlatma.</span></div>
+<div style="--bg:#f1f5f9;--c:#cbd5e1"><em>🔒</em><b>Gizlilik</b><span>Hiçbir yerde çocuk adı ya da fotoğrafı yer almaz.</span></div>
+</div><p class="ip" style="margin-bottom:0">Uygulama, müdire paneli ve kitapçıklar Robotik ve Kodlama dersiyle birlikte <b>ücretsiz</b> gelir.</p></div>
+
+<div class="kart" id="ornek"><h2>👀 Canlı örnek: Örnek Anaokulu</h2><p style="margin-top:0">Sistemi gerçek haliyle inceleyin (örnek okul, örnek derslerle):</p>
+<div class="btnsira"><a class="btn" href="ornek.html" target="_blank" rel="noopener">📲 Veli uygulaması</a><a class="btn mor" href="mudire.html?o=ornek" target="_blank" rel="noopener">🏫 Müdire paneli</a><a class="btn t" href="pdf/ornek-hafta-30.pdf" target="_blank" rel="noopener">📄 Örnek kitapçık</a></div>
+<div class="onz2" style="margin-top:12px"><img loading="lazy" src="pdf/onizleme/ornek-hafta-30-1.jpg" alt="Kapak"><img loading="lazy" src="pdf/onizleme/konu-30-2.jpg" alt="Çizgi Ustası"><img loading="lazy" src="pdf/onizleme/konu-30-5.jpg" alt="Hata Avcısı"></div></div>
+
+<div class="kart"><h2>📅 Yıllık program (sıfırdan başlayan okul için)</h2><p style="margin-top:0">“Niçin Robotik ve Kodlama?” ve algoritma ile başlar; yön kavramı, robotla kodlama, karar verme (eğer–ise), olaylar, örüntü ve döngü, sensörler, ScratchJr ve proje ile devam eder. Sıra, sınıfın hızına göre ayarlanır.</p><div id="prog"></div></div>
+
+<div class="kart" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff"><h2>🏫 Okulunuzun tamamı için: okul sistemi demosu</h2><p style="margin-top:0;opacity:.92">Veli · öğretmen · yönetim panelli okul sistemi: duyuru, ödev, yemek listesi, gelişim raporları, bildirimler. Okulunuzun adını yazın, demo okulunuzun adıyla açılsın (örnek verilerle çalışır, gerçek veri kaydedilmez).</p>
+<div class="demo"><input id="okulAd" placeholder="Okulunuzun adı (örn. Papatya Anaokulu)"><button class="btn y" onclick="demoAc()">🚀 Demoyu aç</button></div>
+<p style="margin:10px 0 0;opacity:.85;font-size:14px">Bu kapsamlı sistem ayrı ve ücretli bir hizmettir; uygun görürseniz fiyatı yüz yüze görüşebiliriz.</p></div>
+
+<div class="kart" id="iletisim"><h2>💬 Barış Öğretmen</h2><p style="margin-top:0">Okul öncesi öğretmeni ve eğitim teknoloğu; anaokulundan ortaokula robotik-kodlama, yapay zekâ ve satranç dersleri veriyor. Okulunuza gelip sistemi yüz yüze tanıtabilirim.</p>
+<a class="wa" target="_blank" rel="noopener" id="waL">WhatsApp · 0507 631 92 87</a><div class="btnsira" style="justify-content:center"><a class="btn g" href="https://baris-ogretmen.github.io/site-1/" target="_blank" rel="noopener">🌐 baris-ogretmen.github.io/site-1</a></div></div>
+<div class="alt-not">Barış Öğretmen · Robotik ve Kodlama · Bu sayfada çocuk adı veya fotoğrafı yer almaz.</div>
+</div>
+<script src="ortak.js?v=11"></script>
+<script>
+(function(){
+ const N=[['🧠','Algoritma','Bir işi adım adım yapmak: önce, sonra, en son.','#f0fdf4','#86efac'],['🧩','Plan yapmak','Harekete geçmeden önce düşünmek.','#eff6ff','#93c5fd'],['🤔','Karar vermek','"Eğer… ise" kurallarıyla seçim yapmak.','#fefce8','#fde047'],['🔍','Hatayı düzeltmek','Yanlış adımı bulup vazgeçmeden düzeltmek.','#fff7ed','#fdba74'],['🔁','Örüntü ve tekrar','Tekrar edeni fark edip kısaltmak.','#faf5ff','#d8b4fe'],['🤝','Birlikte çalışmak','Sırayla komut vermek, arkadaşını dinlemek.','#fdf2f8','#f9a8d4'],['🧭','Yön ve uzam','İLERİ (yukarı), GERİ (aşağı), sağ, sol.','#ecfeff','#67e8f9'],['📱','Teknolojiyi tanımak','Robotlar, sensörler, kısa ve bilinçli ekran.','#f1f5f9','#cbd5e1']];
+ document.getElementById('nedenL').innerHTML=N.map(x=>`<div style="--bg:${x[3]};--c:${x[4]}"><em>${x[0]}</em><b>${x[1]}</b>${x[2]}</div>`).join('');
+ const P=PROGRAM_VARSAYILAN.tugcem.sira,G={};P.forEach(n=>{const d=HAFTALAR[n-1].d;(G[d]=G[d]||[]).push(n)});
+ document.getElementById('prog').innerHTML=Object.keys(G).sort().map(d=>`<div class="dn" style="--c:${DONEM[d][1]}"><b>${d}. dönem · ${esc(DONEM[d][0])}</b><ol>${G[d].map(n=>`<li>${esc(HAFTALAR[n-1].ad)}</li>`).join('')}</ol></div>`).join('');
+ document.getElementById('waL').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Merhaba Barış Öğretmen, okulumuz için Robotik ve Kodlama dersi ve sistemi hakkında bilgi almak istiyorum.');
+ window.demoAc=function(){const a=(document.getElementById('okulAd').value||'').trim();if(a.length<3){document.getElementById('okulAd').focus();return}window.open('https://baris-ogretmen.github.io/site-1/okul/?okul='+encodeURIComponent(a)+'&tur=anaokulu','_blank','noopener')};
+})();
+</script>
+</body></html>

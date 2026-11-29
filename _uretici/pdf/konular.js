@@ -38,9 +38,13 @@ const AYAR = {
   27: { odak: 'sunum', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['kupa', 'yildiz', 'roket'], seviye: 5 },
   28: { odak: 'sunum', komut: ['I', 'G', 'S', 'L', 'B'], tema: ['kupa', 'sapka', 'yildiz'], seviye: 5 }
 };
-const KONULAR = ctx.HAFTALAR.map((h, i) => Object.assign({ no: i + 1, ad: h.ad, d: h.d, ne: h.ne, kaz: h.kaz, ev: h.ev, donem: ctx.DONEM[h.d][0], donemRenk: ctx.DONEM[h.d][1] }, AYAR[i + 1]));
+/* Sürüm 11: yeni konular (29–38) — zorluk, plandaki denk konuya göre (esno) */
+const ESNO = { 29: [1, ['ev', 'kalp', 'yildiz']], 30: [4, ['elma', 'kitap', 'gunes']], 31: [11, ['bayrak', 'top', 'tas']], 32: [9, ['pil', 'roket', 'yildiz']], 33: [15, ['kale', 'ev', 'agac']], 34: [20, ['kus', 'gunes', 'bulut']], 35: [18, ['araba', 'pil', 'roket']], 36: [21, ['kedi', 'kopek', 'yildiz']], 37: [22, ['kus', 'bayrak', 'kalp']], 38: [16, ['cicek', 'balik', 'elma']] };
+Object.keys(ESNO).forEach(n => { const [e, tema] = ESNO[n]; AYAR[n] = Object.assign({}, AYAR[e], { tema, esno: e }); });
+const KONULAR = ctx.HAFTALAR.map((h, i) => Object.assign({ no: i + 1, ad: h.ad, d: h.d, ne: h.ne, kaz: h.kaz, ev: h.ev, neden: h.neden || '', donem: ctx.DONEM[h.d][0], donemRenk: ctx.DONEM[h.d][1] }, AYAR[i + 1]));
 /* Yaşa göre izin verilen komutlar: 3 yaş en fazla 2 yön; dönem ilerledikçe genişler */
-function yasKomut(k, yas) {
+function yasKomut(k0, yas) {
+  const k = k0.esno ? Object.assign({}, k0, { no: k0.esno }) : k0;
   const tum = k.komut.filter(c => c !== 'B');
   if (yas === 3) return k.no === 1 || k.no === 6 ? ['I', 'G'] : k.no === 2 ? ['S', 'L'] : (k.no < 9 ? ['I', 'G'] : ['I', 'S']);
   if (yas === 4) return k.no === 1 ? ['I', 'G'] : k.no === 2 ? ['S', 'L'] : (k.no < 9 ? tum.slice(0, 3) : tum);
