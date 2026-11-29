@@ -41,7 +41,7 @@
 <div class="btnsira"><a class="btn" href="ornek.html" target="_blank" rel="noopener">📲 Veli uygulaması</a><a class="btn mor" href="mudire.html?o=ornek" target="_blank" rel="noopener">🏫 Müdire paneli</a><a class="btn t" href="pdf/ornek-hafta-30.pdf" target="_blank" rel="noopener">📄 Örnek kitapçık</a></div>
 <div class="onz2" style="margin-top:12px"><img loading="lazy" src="pdf/onizleme/ornek-hafta-30-1.jpg" alt="Kapak"><img loading="lazy" src="pdf/onizleme/konu-30-2.jpg" alt="Çizgi Ustası"><img loading="lazy" src="pdf/onizleme/konu-30-5.jpg" alt="Hata Avcısı"></div></div>
 
-<div class="kart"><h2>📅 Yıllık program (sıfırdan başlayan okul için)</h2><p style="margin-top:0">“Niçin Robotik ve Kodlama?” ve algoritma ile başlar; yön kavramı, robotla kodlama, karar verme (eğer–ise), olaylar, örüntü ve döngü, sensörler, ScratchJr ve proje ile devam eder. Sıra, sınıfın hızına göre ayarlanır.</p><div id="prog"></div></div>
+<div class="kart"><h2>📅 Yıllık program (sıfırdan başlayan okul için)</h2><p style="margin-top:0">“Niçin Robotik ve Kodlama?” ve algoritma ile başlar; yön kavramı, robotla kodlama, karar verme (eğer–ise), olaylar, örüntü ve döngü, sensörler, ScratchJr ve proje ile devam eder. Sıra, sınıfın hızına göre ayarlanır.</p><div id="prog"></div><div id="esnek"></div></div>
 
 <div class="kart" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff"><h2>🏫 Okulunuzun tamamı için: okul sistemi demosu</h2><p style="margin-top:0;opacity:.92">Veli · öğretmen · yönetim panelli okul sistemi: duyuru, ödev, yemek listesi, gelişim raporları, bildirimler. Okulunuzun adını yazın, demo okulunuzun adıyla açılsın (örnek verilerle çalışır, gerçek veri kaydedilmez).</p>
 <div class="demo"><input id="okulAd" placeholder="Okulunuzun adı (örn. Papatya Anaokulu)"><button class="btn y" onclick="demoAc()">🚀 Demoyu aç</button></div>
@@ -53,12 +53,13 @@
 <a class="wa" target="_blank" rel="noopener" id="waL">WhatsApp · 0507 631 92 87</a><div class="btnsira" style="justify-content:center"><a class="btn g" href="https://baris-ogretmen.github.io/site-1/" target="_blank" rel="noopener">🌐 baris-ogretmen.github.io/site-1</a></div></div>
 <div class="alt-not">Barış Öğretmen · Robotik ve Kodlama · Bu sayfada çocuk adı veya fotoğrafı yer almaz.</div>
 </div>
-<script src="ortak.js?v=14"></script>
+<script src="ortak.js?v=15"></script>
 <script>
 (function(){
  const N=[['🧠','Algoritma','Bir işi adım adım yapmak: önce, sonra, en son.','#f0fdf4','#86efac'],['🧩','Plan yapmak','Harekete geçmeden önce düşünmek.','#eff6ff','#93c5fd'],['🤔','Karar vermek','"Eğer… ise" kurallarıyla seçim yapmak.','#fefce8','#fde047'],['🔍','Hatayı düzeltmek','Yanlış adımı bulup vazgeçmeden düzeltmek.','#fff7ed','#fdba74'],['🔁','Örüntü ve tekrar','Tekrar edeni fark edip kısaltmak.','#faf5ff','#d8b4fe'],['🤝','Birlikte çalışmak','Sırayla komut vermek, arkadaşını dinlemek.','#fdf2f8','#f9a8d4'],['🧭','Yön ve uzam','İLERİ (yukarı), GERİ (aşağı), sağ, sol.','#ecfeff','#67e8f9'],['📱','Teknolojiyi tanımak','Robotlar, sensörler, kısa ve bilinçli ekran.','#f1f5f9','#cbd5e1']];
  document.getElementById('nedenL').innerHTML=N.map(x=>`<div style="--bg:${x[3]};--c:${x[4]}"><em>${x[0]}</em><b>${x[1]}</b>${x[2]}</div>`).join('');
  const P=PROGRAM_VARSAYILAN.tugcem.sira,G={};P.forEach(n=>{const d=HAFTALAR[n-1].d;(G[d]=G[d]||[]).push(n)});
+ try{document.getElementById('esnek').innerHTML=esneklikHTML()}catch(e){}
  document.getElementById('prog').innerHTML=Object.keys(G).sort().map(d=>`<div class="dn" style="--c:${DONEM[d][1]}"><b>${d}. dönem · ${esc(DONEM[d][0])}</b><ol>${G[d].map(n=>`<li>${esc(HAFTALAR[n-1].ad)}</li>`).join('')}</ol></div>`).join('');
  document.getElementById('waL').href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Merhaba Barış Öğretmen, okulumuz için Robotik ve Kodlama dersi ve sistemi hakkında bilgi almak istiyorum.');
  window.demoAc=function(){const a=(document.getElementById('okulAd').value||'').trim();if(a.length<3){document.getElementById('okulAd').focus();return}window.open('https://baris-ogretmen.github.io/site-1/okul/?okul='+encodeURIComponent(a)+'&tur=anaokulu','_blank','noopener')};

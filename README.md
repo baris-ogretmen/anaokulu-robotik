@@ -43,3 +43,6 @@
 - OYUNLAR'a `gorev` (QR görev kartları) ve `mat` (robot matları) eklendi; 5, 10, 11, 12. konulara da QR görev kartı bağlantısı.
 - 26–28 PDF'leri (4 okul), paylaşım sayfaları `d/*-26..28.html` ve görselleri yeniden üretildi; PDF 6. sayfadaki "şenlik" teması kapatıldı. `node build.js hepsi [okullar] [26,27,28]` artık konu süzgeci alır.
 - ortak.js ?v=14, sw önbellek ar-v15.
+
+## Sürüm 15 (29 Kasım 2026)
+- "🔄 Esnek programımız" notu (ortak.js ESNEKLIK / esneklikHTML): tanıtım sayfası yıllık program altında, müdire paneli sıradaki konular altında, ana sayfa dönem listesi altında. ortak.js ?v=15, sw ar-v16.
