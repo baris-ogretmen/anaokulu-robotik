@@ -7,7 +7,7 @@
   function sade(t) { return String(t || '').replace(/İLERİ \(yukarı\)/g, 'ileri, yani yukarı').replace(/GERİ \(aşağı\)/g, 'geri, yani aşağı').replace(/\(([^)]*)\)/g, ', $1,').replace(/["“”]/g, '').replace(/…/g, '.').replace(/\s+,/g, ',').replace(/\s+/g, ' ').trim(); }
   function sahneler(h) {
     return [
-      { ik: '👋', bas: 'Merhaba değerli velilerimiz', yazi: h.ad, ses: 'Merhaba değerli velilerimiz, ben Barış Öğretmen. Robotik ve Kodlama dersimizde bu hafta, ' + sade(h.ad) + ' konusunu işledik.' },
+      { ik: '👋', bas: 'Merhaba değerli velilerimiz', yazi: h.ad, ses: 'Merhaba değerli velilerimiz. Barış Öğretmen\'in Robotik ve Kodlama dersinden kısa bir özet: bu hafta, ' + sade(h.ad) + ' konusunu işledik.' },
       { ik: '🧩', bas: 'Derste ne yaptık?', yazi: h.ne, ses: 'Derste ' + sade(h.ne).replace(/^./, function (c) { return c.toLocaleLowerCase('tr'); }) },
       { ik: '🎯', bas: 'Kazanım', yazi: h.kaz, ses: 'Bu dersin kazanımı şu: ' + sade(h.kaz) },
       { ik: '🏠', bas: 'Evde 5 dakika', yazi: h.ev, ses: 'Evde beş dakika ayırabilirseniz: ' + sade(h.ev) },
@@ -46,7 +46,7 @@
     kart.forEach(function (q, k) { var kx = W / 2 - (5 * kw + 4 * 12) / 2 + k * (kw + 12), sal = Math.sin(t * 2 + k) * 4; c.beginPath(); c.roundRect(kx, ky + sal, kw, kw, 18); c.fillStyle = q[2]; c.fill(); c.fillStyle = k === 2 ? '#1e293b' : '#fff'; c.font = '900 52px system-ui,sans-serif'; c.textAlign = 'center'; c.fillText(q[3], kx + kw / 2, ky + 64 + sal); c.fillStyle = '#0f172a'; c.font = '900 22px system-ui,sans-serif'; c.fillText(q[0], kx + kw / 2, ky + kw + 30); if (q[1]) { c.font = '700 18px system-ui,sans-serif'; c.fillStyle = '#475569'; c.fillText('(' + q[1] + ')', kx + kw / 2, ky + kw + 52); } });
     c.globalAlpha = 1;
     for (var k2 = 0; k2 < n; k2++) { c.fillStyle = k2 <= i ? '#facc15' : '#ffffff55'; c.beginPath(); c.arc(W / 2 - (n - 1) * 18 + k2 * 36, H - 96, 9, 0, 7); c.fill(); }
-    c.fillStyle = '#fff'; c.font = '700 24px system-ui,sans-serif'; c.fillText('Konu ' + h.no + ' · ' + h.ad, W / 2, H - 50);
+    c.fillStyle = '#fff'; c.font = '700 24px system-ui,sans-serif'; c.fillText('Konu ' + h.no + ' · ' + h.ad, W / 2, H - 50); c.font = '600 18px system-ui,sans-serif'; c.fillStyle = '#ffffffb3'; c.fillText('🎙️ Metin: Barış Öğretmen · Ses: yapay zekâ', W / 2, H - 22);
   }
   function pcmBuffer(ac, b64, hz) {
     var bin = atob(b64), n = bin.length >> 1, buf = ac.createBuffer(1, n, hz), ch = buf.getChannelData(0);

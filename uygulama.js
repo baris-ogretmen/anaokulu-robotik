@@ -211,7 +211,7 @@
     var m = el('<div class="ar-mod"><div class="ar-ic"><h3>🔔 Bildirimleri açma</h3><p class="ar-al">Bir kez açmanız yeter; yeni ders, duyuru ve ders günü hatırlatması telefonunuza gelir.</p>' +
       '<div class="ar-ad"><i>1</i><div><span class="ar-t"><b>iPhone:</b> önce uygulamayı ana ekrana ekleyin</span><span>Safari\'de Paylaş ⬆️ → “Ana Ekrana Ekle” → Ekle. Bildirimler iPhone\'da yalnız ana ekrandaki uygulamada çalışır.</span></div></div>' +
       '<div class="ar-ad"><i>2</i><div><span class="ar-t">Ana ekrandaki simgeden açın, <b>“🔔 Aç”</b>a dokunun</span><span>Çıkan pencerede <b>İzin Ver</b> deyin.</span></div></div>' +
-      '<div class="ar-ad"><i>3</i><div><span class="ar-t">Yanlışlıkla “İzin Verme” dediyseniz</span><span>iPhone: Ayarlar → Bildirimler → ' + e(uygAdi()) + ' → Bildirimlere İzin Ver. Android: Ayarlar → Uygulamalar → Chrome → Bildirimler.</span></div></div>' +
+      '<div class="ar-ad"><i>3</i><div><span class="ar-t">Yanlışlıkla “İzin Verme” dediyseniz</span><span>iPhone: Ayarlar → Bildirimler → ' + e(uygAdi()) + ' → Bildirimlere İzin Ver. Android: Chrome\'da adres çubuğundaki kilit simgesi → İzinler → Bildirimler → İzin ver.</span></div></div>' +
       '<p class="ar-al" style="margin-top:10px">Sorun yaşarsanız bana yazmanız yeterli, birlikte hallederiz 🙏</p>' +
       '<a class="ar-buyuk" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent('Merhaba Barış Öğretmen, uygulamada bildirimleri açarken yardıma ihtiyacım var.') + '">💬 Barış Öğretmen\'e yaz</a><button class="ar-buyuk ar-g" data-x="kapat">Tamam</button></div></div>');
     m.addEventListener('click', function (ev) { if (ev.target === m || (ev.target.getAttribute && ev.target.getAttribute('data-x') === 'kapat')) m.remove(); });
@@ -223,7 +223,7 @@
     var m = durum.video[durum.sec]; var hk = d.getElementById('buhafta'); if (!m || !m.id || !hk) return;
     var hi = hk.querySelector('.hi'); if (!hi) return;
     var sn = Math.round(m.sure || 0), sure = sn ? (Math.floor(sn / 60) + ':' + String(sn % 60).padStart(2, '0')) : '';
-    var k = el('<div class="ar-vid" id="ar-vid"><div class="ar-vb"><em>🎬</em><div><b>Sözün Özü · dersi 1 dakikada dinleyin</b><small>Barış Öğretmen bu haftanın dersini velilerimize anlatıyor' + (sure ? ' · ' + sure : '') + '</small></div><button data-x="izle">▶ İzle</button></div></div>');
+    var k = el('<div class="ar-vid" id="ar-vid"><div class="ar-vb"><em>🎬</em><div><b>Sözün Özü · dersi 1 dakikada dinleyin</b><small>Bu haftanın dersi kısaca · metin Barış Öğretmen\'in, ses yapay zekâ' + (sure ? ' · ' + sure : '') + '</small></div><button data-x="izle">▶ İzle</button></div></div>');
     k.addEventListener('click', async function (ev) {
       if (!(ev.target.getAttribute && ev.target.getAttribute('data-x') === 'izle')) return;
       ev.target.disabled = true; ev.target.textContent = 'Yükleniyor…';

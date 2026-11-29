@@ -43,7 +43,7 @@
   K.olay = async function (hedef, veri) {
     var g = { hedef: Object.assign({ uyg: K.UYG }, hedef), veri: veri };
     var r = await fetch(K.url() + '/olay', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(g) });
-    var j = {}; try { j = await r.json(); } catch (e) { } if (!r.ok) throw new Error(j.hata || ('Kasa yanıtı ' + r.status)); return j;
+    var j = {}; try { j = await r.json(); } catch (e) { } if (!r.ok || j.ok === false || j.hata || j.error) throw new Error(j.hata || j.error || ('Kasa yanıtı ' + r.status)); return j;
   };
   K.aboneDurum = async function () { return K.post('/abone/durum', { endpoint: '', uyg: K.UYG }); };
   /* ---- haftalık hatırlatmalar (yalnız Barış · kasa şifresi) ---- */
@@ -55,7 +55,8 @@
     var hata;
     for (var m of ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts']) {
       try {
-        var r = await fetch(K.url() + '/g/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: govde });
+        var ctl = new AbortController(), zt = setTimeout(function () { ctl.abort(); }, 32000);
+        var r = await fetch(K.url() + '/g/v1beta/models/' + m + ':generateContent', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: govde, signal: ctl.signal }); clearTimeout(zt);
         var j = await r.json().catch(function () { return {}; }), c = j && j.candidates && j.candidates[0], p = c && c.content && (c.content.parts || []).find(function (x) { return x.inlineData && x.inlineData.data; });
         if (!p) { hata = new Error((j.error && j.error.message) || j.hata || ('yanıt ' + r.status)); continue; }
         var hz = +(((p.inlineData.mimeType || '').match(/rate=(\d+)/) || [])[1] || 24000);

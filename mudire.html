@@ -35,7 +35,7 @@ document.write(h);window.MUDIRE_OKUL=o})();</script>
 (async function(){
 const ok=window.MUDIRE_OKUL,app=document.getElementById('app');
 const gun=(ts,u)=>ts>1e11?new Date(ts).toLocaleDateString('tr-TR',u?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'}):'';
-function uygMetin(O){const link=okulLink(ok);return `🤖 *${O.ad}*\n*Robotik ve Kodlama uygulamamız hazır!* 📲\n\nDeğerli velilerimiz, Robotik ve Kodlama derslerimizde işlediğimiz her konu artık okulumuzun amblemli uygulamasında. Bir ders işlendiğinde uygulamada kendiliğinden açılır: konu, kazanım, evde 5 dakikalık oyun, 6 sayfalık etkinlik kitapçığı (3, 4, 5 ve 6 yaş bölümleriyle) ve oyunlar.\n\n👇 Bir kez açıp ana ekranınıza ekleyin:\n${link}\n\n📱 iPhone: Paylaş ⬆️ → “Ana Ekrana Ekle” → Ekle\n🤖 Android: ⋮ menü → “Ana ekrana ekle”\n\nÜcretsizdir; mağazadan indirmeniz gerekmez.`}
+function uygMetin(O){const link=okulLink(ok);return `🤖 *${O.ad}*\n*Robotik ve Kodlama uygulamamız hazır!* 📲\n\nDeğerli velilerimiz, Robotik ve Kodlama derslerimizde işlediğimiz her konu artık okulumuzun amblemli uygulamasında. Bir ders işlendiğinde uygulamada kendiliğinden açılır: konu, kazanım, evde 5 dakikalık oyun, 6 sayfalık etkinlik kitapçığı (3, 4, 5 ve 6 yaş bölümleriyle, evde yazdırıp üzerine yazabilirsiniz), “Sözün Özü” ders videosu ve oyunlar.\n\n👇 Bir kez açıp ana ekranınıza ekleyin:\n${link}\n\n📱 iPhone: Paylaş ⬆️ → “Ana Ekrana Ekle” → Ekle\n🤖 Android: ⋮ menü → “Ana ekrana ekle”\n\n🔔 *Bildirimler için:* Uygulamayı ana ekrandaki simgeden açın, “🔔 Aç”a dokunup *İzin Ver* deyin. (iPhone'da bildirimler yalnız ana ekrana eklenen uygulamada çalışır.)\n\nÜcretsizdir; mağazadan indirmeniz gerekmez. Kurarken sorun yaşarsanız Barış Öğretmen'e yazabilirsiniz: ${telYaz(WHATSAPP)}`}
 function ciz(b){
  const O=okulBilgi(ok,b);
  if(!O){app.innerHTML=`<div class="w"><div class="kart" style="text-align:center"><div style="font-size:46px">🏫</div><h2>${b?'Okul bulunamadı':'Bağlantı kurulamadı'}</h2><p class="ip">Barış Öğretmen'in gönderdiği bağlantıyı açın.</p><a class="btn y" href="https://wa.me/${WHATSAPP}">💬 Barış Öğretmen</a></div></div>`;return}
@@ -73,12 +73,12 @@ function ciz(b){
  app.innerHTML='<div class="w">'+s+'</div>';
  const kp=document.getElementById('kartPay');if(kp)kp.onclick=async()=>{try{const r=await fetch('img/app/'+ok+'-kurulum.png'),bl=await r.blob(),f=new File([bl],ok+'-uygulama.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:uygMetin(O)});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;a.click()}}catch(e){}};
  document.getElementById('linkKop').onclick=async()=>{try{await navigator.clipboard.writeText(okulLink(ok))}catch(e){}const t=document.getElementById('linkKop');t.textContent='✅ Kopyalandı';setTimeout(()=>t.textContent='🔗 Linki kopyala',1800)};
- (async()=>{const e=document.getElementById('ilgiSay');try{const j=await KASA.aboneDurum();const n=(j.sinif||{})[ok]||0;e.innerHTML='<b>'+n+'</b> cihazda bildirim açık (veli ve yönetici). Bildirim açan veliler işlenen her dersi anında görür.'}catch(x){e.textContent='Velilerimiz uygulamayı ekledikçe burada görünecek.'}})();
+ (async()=>{const e=document.getElementById('ilgiSay');try{const j=await KASA.aboneDurum();const v=(j.sinif||{})[ok];const n=Array.isArray(v)?(+v[0]||0):(v&&typeof v==='object')?(+(v.toplam||v.n||0)):(+v||0);e.innerHTML='<b>'+n+'</b> cihazda bildirim açık (veliler, siz ve Barış Öğretmen). Bildirim açan veliler işlenen her dersi anında görür.'}catch(x){e.textContent='Velilerimiz uygulamayı ekledikçe burada görünecek.'}})();
  window.AR_DURUM={ok,O,liste,yay,sec:son,hp:0,bulut:!!b,video:(b&&b.video)||{}};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
 }
 window.AR_YENILE=async function(){const b2=await bulutOku();if(b2)ciz(b2);return !!b2};
 app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🏫</div><p class="ip">Yükleniyor…</p></div></div>';
 const b=await Promise.race([bulutOku(),new Promise(r=>setTimeout(()=>r(null),6000))]);ciz(b);
 })();
-</script><script src="kasa.js?v=6"></script><script src="uygulama.js?v=7"></script>
+</script><script src="kasa.js?v=8"></script><script src="uygulama.js?v=8"></script>
 </body></html>

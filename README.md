@@ -19,3 +19,9 @@
 - **Bildirim (baris-kasa, uyg `anaokulu`):** `kasa.js`. Veli/müdire uygulamada "🔔 Aç" → `/abone` (sinif = okul kodu). "İşledim", not ve video hazır olunca `/olay` ile anında bildirim. Ders günü hatırlatması: ders gününden önceki akşam (varsayılan 19:00), sıradaki konuyla; panel Okul sekmesinde kasa şifresiyle `/hatirlatma/kaydet` (İşledim'den sonra kendiliğinden güncellenir). `sw.js` push + tıklama.
 - **Sözün Özü videosu:** `video-uretici.js` — Gemini TTS Charon (kasa) + Robi'li dikey sahneler → mp4 → Firestore `site_ayarlari/anaokulu_video_{id}_{i}`; meta `video.{konu}` (konuya bağlı, bütün okullarda). Veli uygulaması ve müdire panelinde "▶ İzle".
 - PDF kapağında ve uygulamada "🖨️ Evde yazıcınız varsa yazdırın, üzerine yazıp boyayın" notu.
+
+## Sürüm 7–8 (29 Kasım 2026)
+- **📋 Gönderdiklerim** (panel): süreli duyuru (ekle/düzenle/sil/bildir), not düzenle/sil/süre, ders tarihi düzelt, tekrar bildir, geri al. Firestore `duyuru.{okul}` (liste), `notlar.{okul}.{n}.bitis`. Süresi dolan duyuru/not veli ve müdire ekranında gizlenir.
+- Veli uygulaması: duyuru kartı, "💬 Bu dersle ilgili soru sor", "🧩 Özel ders ve atölyeler" (site-1/ozel-ders.html), bildirim yardım penceresi.
+- Müdire paneli: velilerin ilgisi (bildirim açık cihaz), duyurular, okul sistemi demosu (site-1/okul/?okul=…&tur=anaokulu). Kartlar: `img/app/{okul}-mudire-kart.png`, kurulum kartlarında bildirim adımı. Mesajlar: claude-ortak `anaokulu-robotik/MESAJLAR.md`.
+- Sürüm 8: bağımsız kontrol (17 bulgu, 0 kritik) düzeltmeleri; hatırlatma kaydı kasada başka uygulamanın kaydını görürse DURUR (Maneviyat listesini ezmemek için); Sözün Özü'nde "ses: yapay zekâ" ibaresi; sessiz video onaysız yayınlanmaz.
