@@ -42,11 +42,15 @@ const SITE='https://baris-ogretmen.github.io/site-1/';
 const DEPO='https://baris-ogretmen.github.io/anaokulu-robotik/';
 const WHATSAPP='905076319287';
 const OKULLAR={
- tugcem:{ad:'Tuğçem Anaokulu',kisa:'Tuğçem',ig:'tugcemanaokulu',web:'https://www.tugcemanaokulu.com/',yer:'Beylikdüzü',logo:'img/tugcem.png',renk:'#16a34a'},
- melisa:{ad:'Melisa Çocuk Dünyası Anaokulu',kisa:'Melisa',ig:'melisacocukdunyasi',web:'melisa-okulumuz.html',webAd:'🏫 Okulumuzu tanıyın',yer:'Barış Mah., Eğitim Vadisi No:17, Beylikdüzü',logo:'img/melisa.png',renk:'#e11d48'},
+ tugcem:{ad:'Tuğçem Anaokulu',kisa:'Tuğçem',ig:'tugcemanaokulu',web:'https://www.tugcemanaokulu.com/',yer:'Beylikdüzü',logo:'img/tugcem.png',renk:'#16a34a',ders:{gun:4,bas:'12:00',bit:'13:20',not:'2 grup × 40 dk'}},
+ melisa:{ad:'Melisa Çocuk Dünyası Anaokulu',kisa:'Melisa',ig:'melisacocukdunyasi',web:'melisa-okulumuz.html',webAd:'🏫 Okulumuzu tanıyın',yer:'Barış Mah., Eğitim Vadisi No:17, Beylikdüzü',logo:'img/melisa.png',renk:'#e11d48',ders:{gun:4,bas:'10:30',bit:'11:30'}},
  ornek:{ad:'Örnek Anaokulu',kisa:'Örnek',ig:'',web:'',yer:'Beylikdüzü · tanıtım amaçlı örnek okul',logo:'img/ornek.png',renk:'#9333ea',ornek:true}
 };
 const FB={apiKey:"AIzaSyAqeO-yQyQPnLsOqKmSNvVH23WPvneIjaU",authDomain:"shaped-totem-481514-c5.firebaseapp.com",projectId:"shaped-totem-481514-c5",appId:"1:519295049418:web:7d04e18c4ea36bc088de33"};
+/* Sürüm 9: ders günü ve saati (panelden değişir, bulut: dersSaat.{okul}) */
+const GUN_AD=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+function dersSaati(ok,bulut){const b=bulut&&bulut.dersSaat&&bulut.dersSaat[ok];const O=OKULLAR[ok]||(bulut&&bulut.okullar&&bulut.okullar[ok])||{};return b||O.ders||null}
+function dersSaatYazi(d){if(!d||d.gun==null)return '';return GUN_AD[d.gun]+(d.bas?' · '+d.bas+(d.bit?'–'+d.bit:''):'')}
 const FB_DOC='site_ayarlari/anaokulu_robotik';
 function oyunLink(k){const f=OYUNLAR[k][2];return /^dev-taslar/.test(f)?f:SITE+f.split('/').map(encodeURIComponent).join('/')}
 const telYaz=n=>{const s=String(n).replace(/\D/g,'').replace(/^90/,'0');return s.replace(/^(\d{4})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4')};

@@ -25,3 +25,8 @@
 - Veli uygulaması: duyuru kartı, "💬 Bu dersle ilgili soru sor", "🧩 Özel ders ve atölyeler" (site-1/ozel-ders.html), bildirim yardım penceresi.
 - Müdire paneli: velilerin ilgisi (bildirim açık cihaz), duyurular, okul sistemi demosu (site-1/okul/?okul=…&tur=anaokulu). Kartlar: `img/app/{okul}-mudire-kart.png`, kurulum kartlarında bildirim adımı. Mesajlar: claude-ortak `anaokulu-robotik/MESAJLAR.md`.
 - Sürüm 8: bağımsız kontrol (17 bulgu, 0 kritik) düzeltmeleri; hatırlatma kaydı kasada başka uygulamanın kaydını görürse DURUR (Maneviyat listesini ezmemek için); Sözün Özü'nde "ses: yapay zekâ" ibaresi; sessiz video onaysız yayınlanmaz.
+
+## Sürüm 9 (29 Kasım 2026)
+- Ders günü/saati: ortak.js OKULLAR.ders (Melisa Perşembe 10:30–11:30, Tuğçem Perşembe 12:00–13:20 = 2 × 40 dk), panelden değişir → bulut `dersSaat.{okul}`; veli uygulaması ve müdire panelinde "🗓️ Ders günümüz", hatırlatmada saat.
+- Ayarlar › 🔐 Kasa ve yapay zekâ: kasa adresi, şifre, kasa sağlık testi, yapay zekâ testi, Charon ses testi, deneme bildirimi, cihaz sayısı, hatırlatma kaydet/listele.
+- Müdire mesajı: Robotik-Kodlama düzeni ücretsiz; okul sistemi demosu ayrı ve ücretli, fiyat yüz yüze; veli linki "inceleyin, uygun görürseniz iletin".
