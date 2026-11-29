@@ -196,14 +196,26 @@
         st === 'red' ? '<b>🔕 Bildirim izni kapalı</b><small>Telefon Ayarları → Bildirimler → ' + e(uygAdi()) + ' yolundan açabilirsiniz.</small>' :
           '<b>🔔 Yeni dersler telefonunuza gelsin</b><small>Ders işlenince ve ders gününden önceki akşam kısa bir bildirim gelir. İstediğiniz an kapatabilirsiniz.</small>';
     var bt = st === 'acik' ? '<button data-x="tamam" class="ar-p">Tamam</button>' : st === 'ios-ekle' ? '<button data-x="kur">📲 Ekle</button>' : st === 'red' ? '' : '<button data-x="ac">🔔 Aç</button>';
-    var k = el('<div class="ar-bil" id="ar-bil"><div style="flex:1;min-width:0">' + ic + '</div>' + bt + '</div>');
+    var k = el('<div class="ar-bil" id="ar-bil"><div style="flex:1;min-width:0">' + ic + '<a href="#" data-x="yardim" style="font-size:12.5px;font-weight:700">❓ Bildirim gelmiyor mu?</a></div>' + bt + '</div>');
     k.addEventListener('click', async function (ev) {
       var x = ev.target.getAttribute && ev.target.getAttribute('data-x'); if (!x) return;
+      if (x === 'yardim') { ev.preventDefault(); return bilYardim(); }
       if (x === 'kur') return kurPencere();
       if (x === 'tamam') { ls('ar_bil_kucuk', 1); k.remove(); return; }
       if (x === 'ac') { ev.target.disabled = true; ev.target.textContent = '…'; try { await K.ac(durum.ok, rol); tost('🔔 Bildirimler açıldı'); k.remove(); bildirimKart(); } catch (er) { tost(er.message || 'Açılamadı'); ev.target.disabled = false; ev.target.textContent = '🔔 Aç'; } }
     });
     var hb = kap.querySelector('.hero,.mh'); if (hb && hb.nextSibling) kap.insertBefore(k, hb.nextSibling); else kap.insertBefore(k, kap.firstChild);
+  }
+  function bilYardim() {
+    var tel = (typeof WHATSAPP !== 'undefined' ? WHATSAPP : '905076319287');
+    var m = el('<div class="ar-mod"><div class="ar-ic"><h3>🔔 Bildirimleri açma</h3><p class="ar-al">Bir kez açmanız yeter; yeni ders, duyuru ve ders günü hatırlatması telefonunuza gelir.</p>' +
+      '<div class="ar-ad"><i>1</i><div><span class="ar-t"><b>iPhone:</b> önce uygulamayı ana ekrana ekleyin</span><span>Safari\'de Paylaş ⬆️ → “Ana Ekrana Ekle” → Ekle. Bildirimler iPhone\'da yalnız ana ekrandaki uygulamada çalışır.</span></div></div>' +
+      '<div class="ar-ad"><i>2</i><div><span class="ar-t">Ana ekrandaki simgeden açın, <b>“🔔 Aç”</b>a dokunun</span><span>Çıkan pencerede <b>İzin Ver</b> deyin.</span></div></div>' +
+      '<div class="ar-ad"><i>3</i><div><span class="ar-t">Yanlışlıkla “İzin Verme” dediyseniz</span><span>iPhone: Ayarlar → Bildirimler → ' + e(uygAdi()) + ' → Bildirimlere İzin Ver. Android: Ayarlar → Uygulamalar → Chrome → Bildirimler.</span></div></div>' +
+      '<p class="ar-al" style="margin-top:10px">Sorun yaşarsanız bana yazmanız yeterli, birlikte hallederiz 🙏</p>' +
+      '<a class="ar-buyuk" style="text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/' + tel + '?text=' + encodeURIComponent('Merhaba Barış Öğretmen, uygulamada bildirimleri açarken yardıma ihtiyacım var.') + '">💬 Barış Öğretmen\'e yaz</a><button class="ar-buyuk ar-g" data-x="kapat">Tamam</button></div></div>');
+    m.addEventListener('click', function (ev) { if (ev.target === m || (ev.target.getAttribute && ev.target.getAttribute('data-x') === 'kapat')) m.remove(); });
+    d.body.appendChild(m);
   }
   /* ---------- Sürüm 6: Sözün Özü videosu (yalnız veli/müdire ekranı) ---------- */
   function videoKart() {

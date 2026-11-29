@@ -45,9 +45,11 @@ function ciz(b){
  let yay={};if(b&&b.yayin&&b.yayin[ok])Object.keys(b.yayin[ok]).forEach(n=>{if(+n>=1&&+n<=28)yay[+n]=b.yayin[ok][n]});
  if(O.ornek&&!Object.keys(yay).length)Object.assign(yay,ORNEK_YAYIN);once.forEach((n,i)=>{if(!yay[n])yay[n]=i+1});
  const liste=Object.keys(yay).map(Number).sort((a,c)=>yay[a]-yay[c]),son=liste[liste.length-1],tum=once.concat(sira.filter(n=>!once.includes(n))),siradaki=tum.filter(n=>!yay[n]);
- const notlar=(b&&b.notlar&&b.notlar[ok])||{},yuzde=Math.round(liste.length/28*100);
+ const notlar0=(b&&b.notlar&&b.notlar[ok])||{},notlar={};Object.keys(notlar0).forEach(k=>{const x=notlar0[k];if(x&&x.t&&(!x.bitis||x.bitis>Date.now()))notlar[k]=x});const DY=((b&&b.duyuru&&b.duyuru[ok])||[]).filter(d=>d&&d.t&&(!d.bitis||d.bitis>Date.now()));const yuzde=Math.round(liste.length/28*100);
  let s=`<div class="mh"><div class="u">${O.logo?`<img src="${esc(O.logo)}" alt="">`:'<div style="font-size:56px">🏫</div>'}<div><small>🏫 Müdire Paneli</small><h1>${esc(O.ad)}</h1><small>🤖 Robotik ve Kodlama · Barış Öğretmen</small></div></div>
  <div class="ist"><div><b>${liste.length}</b><span>işlenen ders</span></div><div><b>${son&&gun(yay[son])||'—'}</b><span>son ders</span></div><div><b>${28-liste.length}</b><span>kalan konu</span></div></div><div class="ilr"><i style="width:${yuzde}%"></i></div></div>`;
+ s+=`<div class="kart" id="ilgi" style="display:flex;gap:12px;align-items:center"><div style="font-size:34px">👪</div><div style="flex:1"><b style="font-size:16px">Velilerin ilgisi</b><div class="ip" id="ilgiSay">Bildirim açan veli sayısı yükleniyor…</div></div></div>`;
+ if(DY.length)s+=`<div class="kart" style="border:3px solid #fcd34d;background:#fffbeb"><h2>📢 Velilere giden duyuru${DY.length>1?'lar':''}</h2>${DY.map(d=>`<div style="padding:8px 0;border-top:1px dashed #fde68a">${esc(d.t)}<br><small class="ip">${gun(d.ts)}${d.bitis?' · '+gun(d.bitis)+' tarihine kadar':''}</small></div>`).join('')}</div>`;
  if(son){const h=HAFTALAR[son-1],nt=notlar[son];
   s+=`<div class="hk" id="buhafta"><div class="hb" style="background:linear-gradient(135deg,${DONEM[h.d][1]},#1d4ed8)"><span class="et">⭐ Son dersimiz · ${liste.length}. ders${gun(yay[son])?' · '+gun(yay[son]):''}</span><h2>${esc(h.ad)}</h2><div style="opacity:.9;font-size:14px;margin-top:4px">${h.d}. dönem: ${esc(DONEM[h.d][0])} · Konu ${son}</div></div><div class="hi">
   <div class="sat" style="--bg:#eff6ff;--c:#1d4ed8"><em>🧩</em><div><b>Derste</b>${esc(h.ne)}</div></div>
@@ -64,17 +66,19 @@ function ciz(b){
  ${OKULLAR[ok]?`<img class="kk-img" src="img/app/${esc(ok)}-kurulum.png" alt="Kurulum kartı">`:''}
  <div class="btnsira" style="justify-content:center">${OKULLAR[ok]?`<button class="btn" id="kartPay">🖼️ Kartı paylaş</button>`:''}<a class="btn y" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(uygMetin(O))}">🟢 Veli grubuna gönder</a><button class="btn g" id="linkKop">🔗 Linki kopyala</button></div></div>`;
  s+=`<div class="kart" id="rapor"><h2>📄 Dönem raporu</h2><p style="margin-top:0">İşlenen derslerin tarihleri ve kazanımlarıyla yazdırılabilir rapor. Toplantılarda ya da veli bilgilendirmesinde kullanabilirsiniz.</p><button class="btn t" onclick="window.print()">🖨️ Yazdır / PDF olarak kaydet</button></div>`;
+ s+=`<div class="kart" style="background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff"><h2>🎁 Okulunuza özel dijital sistem (deneyin)</h2><p style="margin-top:0;opacity:.92">Veli · öğretmen · yönetim panelli okul sistemi: duyuru, ödev, yemek listesi, gelişim raporları, bildirimler. Okulunuzun adı ve amblemiyle hazır bir demoyu şimdi deneyebilirsiniz (örnek verilerle; gerçek veri kaydedilmez).</p><a class="btn y" target="_blank" rel="noopener" href="https://baris-ogretmen.github.io/site-1/okul/?okul=${encodeURIComponent(O.demoAd||O.ad)}&tur=anaokulu">🚀 Demoyu aç</a></div>`;
  s+=`<div class="kart" id="iletisim"><h2>💬 Barış Öğretmen</h2><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Merhaba Barış Öğretmen, '+O.ad+' Robotik ve Kodlama dersi hakkında yazıyorum.')}">WhatsApp · ${telYaz(WHATSAPP)}</a><div class="btnsira" style="justify-content:center"><a class="btn g" href="${SITE}" target="_blank" rel="noopener">🌐 baris-ogretmen.github.io/site-1</a></div></div>`;
  s+=`<div class="rap"><h1>${esc(O.ad)} · Robotik ve Kodlama · Dönem Raporu</h1><p>Hazırlayan: Barış Öğretmen · ${gun(Date.now(),1)} · İşlenen ders: ${liste.length} / 28</p><table><tr><th>#</th><th>Tarih</th><th>Konu</th><th>Kazanım</th></tr>${liste.map((n,i)=>`<tr><td>${i+1}</td><td>${gun(yay[n],1)||'—'}</td><td>${esc(HAFTALAR[n-1].ad)}</td><td>${esc(HAFTALAR[n-1].kaz)}</td></tr>`).join('')}</table><p style="margin-top:14px">Derslerde Tale-Bot Pro eğitim robotu, ok kartları ve ekransız etkinlikler kullanılmaktadır. İletişim: ${telYaz(WHATSAPP)}</p></div>`;
  s+=`<div class="alt-not">${esc(O.ad)} · Müdire Paneli · Barış Öğretmen<br>Bu sayfada çocuk adı veya fotoğrafı yer almaz.</div>`;
  app.innerHTML='<div class="w">'+s+'</div>';
  const kp=document.getElementById('kartPay');if(kp)kp.onclick=async()=>{try{const r=await fetch('img/app/'+ok+'-kurulum.png'),bl=await r.blob(),f=new File([bl],ok+'-uygulama.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],text:uygMetin(O)});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=f.name;a.click()}}catch(e){}};
  document.getElementById('linkKop').onclick=async()=>{try{await navigator.clipboard.writeText(okulLink(ok))}catch(e){}const t=document.getElementById('linkKop');t.textContent='✅ Kopyalandı';setTimeout(()=>t.textContent='🔗 Linki kopyala',1800)};
+ (async()=>{const e=document.getElementById('ilgiSay');try{const j=await KASA.aboneDurum();const n=(j.sinif||{})[ok]||0;e.innerHTML='<b>'+n+'</b> cihazda bildirim açık (veli ve yönetici). Bildirim açan veliler işlenen her dersi anında görür.'}catch(x){e.textContent='Velilerimiz uygulamayı ekledikçe burada görünecek.'}})();
  window.AR_DURUM={ok,O,liste,yay,sec:son,hp:0,bulut:!!b,video:(b&&b.video)||{}};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
 }
 window.AR_YENILE=async function(){const b2=await bulutOku();if(b2)ciz(b2);return !!b2};
 app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🏫</div><p class="ip">Yükleniyor…</p></div></div>';
 const b=await Promise.race([bulutOku(),new Promise(r=>setTimeout(()=>r(null),6000))]);ciz(b);
 })();
-</script><script src="kasa.js?v=6"></script><script src="uygulama.js?v=6"></script>
+</script><script src="kasa.js?v=6"></script><script src="uygulama.js?v=7"></script>
 </body></html>
