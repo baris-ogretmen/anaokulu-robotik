@@ -16,6 +16,8 @@ module.exports = {
     const yaslar = [3, 4, 5, 6].map(y => { const Y = C.YAS[y]; return `<div class="ky" style="--y:${Y.renk};--ya:${Y.acik}"><b>${y}</b><span>yaş</span><i>${'★'.repeat(Y.yildiz)}</i></div>`; }).join('');
     const sayfalar = [['✏️', 'Çizgi Ustası', 'üzerinden geç, yol izle'], ['🧩', 'Kod Kartları', 'sırala, kodla'], ['🔁', 'Örüntü Avcısı', 'tekrarı bul'], ['🔍', 'Hata Avcısı', 'bul ve düzelt'], ['✂️', 'Robot Atölyesi', 'aileyle yap, oyna']].slice(0, toplam - 1);
     if (k.no >= 29) sayfalar[0] = ['🎯', 'Haftanın konusu', 'konuya özel'];
+    const SL = arguments[1].sayfaListe; if (SL) SL.forEach((x, i) => { sayfalar[i] = x; }); /* Sürüm 16: konuya özel sayfa adları */
+    const kopru = arguments[1].kopru;
     // dekor: köşelerde küçük robotlar ve yol
     const sahne = C.svg(70, 56, `<path d="M6,54 C20,40 26,58 40,44 S58,30 64,14" fill="none" stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="2.6 2.2" stroke-linecap="round"/>` + C.basla(6, 54, 2.4) + C.ikon(k.tema[0], 63, 11, 13, {}) + C.robot(34, 32, 34, {}) + C.ikon(k.tema[1], 12, 14, 9, {}) + C.ikon(k.tema[2], 56, 52, 9, {}));
     return `<div class="page kapak" style="--d:${k.donemRenk}">
@@ -69,7 +71,7 @@ module.exports = {
  <div class="qr">${qrSvg(oyun, 19)}<p><b>🎮 Bu haftanın oyunu</b>Okutun, oyun açılsın. Bir büyükle birlikte, 10–15 dakika.</p></div>
  <div class="pas"><b>🏅 Robotçu Pasaportum</b><div class="yl">★★★★★</div><p>Bitirdiğin her sayfa için bir yıldız boya. Kitapçığı derse getir, Barış Öğretmen damgasını vursun!</p></div>
 </div>
-<div class="yaz">🖨️ <b>Evde yazıcınız varsa</b> bu kitapçığı A4 kâğıda yazdırın; çocuğunuz üzerine kalemle yazıp çizsin, boyasın. Yazıcınız yoksa sayfaları ekrandan birlikte inceleyip cevapları parmakla gösterebilirsiniz.</div>
+${kopru ? `<div class="kopru" style="margin:0 0 2.2mm;padding:2.2mm 3.4mm;border-radius:4mm;background:#f5f3ff;border:.4mm solid #c4b5fd;font-size:3mm;line-height:1.35;color:#3b0764">🔗 <b>Öğrenme zinciri:</b> ${C.esc(kopru)}</div>` : ''}<div class="yaz">🖨️ <b>Evde yazıcınız varsa</b> bu kitapçığı A4 kâğıda yazdırın; çocuğunuz üzerine kalemle yazıp çizsin, boyasın. Yazıcınız yoksa sayfaları ekrandan birlikte inceleyip cevapları parmakla gösterebilirsiniz.</div>
 <div class="not">💡 Kalem tutmak, çizgide kalmak ve sırayla düşünmek zamanla gelişir. Çocuğunuzu bitirmesi için zorlamayın; birlikte konuşarak, oyun gibi yapın. Cevaplar her bölümün altındaki “Veliye” notunda yazılıdır. Kâğıttaki oklar harita gibidir: SAĞ = bir kare sağa, SOL = bir kare sola. Gerçek Tale-Bot'ta SAĞ/SOL robotu yerinde döndürür; derste ikisini de öğreniyoruz.</div>
 <footer class="sf" style="margin-top:auto"><span>${C.esc(O.ad)} · Robotik ve Kodlama · <b>Barış Öğretmen</b> · WhatsApp 0507 631 92 87</span><span>baris-ogretmen.github.io/site-1</span></footer>
 </div>`;

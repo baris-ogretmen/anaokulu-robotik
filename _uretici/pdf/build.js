@@ -14,6 +14,12 @@ function sayfaModulleri() {
   return fs.readdirSync(d).filter(x => /^p\d+\.js$/.test(x)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)))
     .map(x => { delete require.cache[require.resolve(path.join(d, x))]; return Object.assign({ dosya: x }, require(path.join(d, x))); });
 }
+/* Sürüm 16: konu modülü (konular/k07.js gibi) */
+function konuModulu(no) {
+  const d = path.join(__dirname, 'konular', 'k' + String(no).padStart(2, '0') + '.js');
+  if (!fs.existsSync(d)) return null;
+  delete require.cache[require.resolve(d)]; return require(d);
+}
 function logoURI(okul) {
   const k = path.join(__dirname, 'logo', okul + '.jpg'); // küçük JPEG → PDF boyutu düşük
   if (fs.existsSync(k)) return 'data:image/jpeg;base64,' + fs.readFileSync(k).toString('base64');
@@ -23,13 +29,18 @@ function logoURI(okul) {
 function konuHTML(no, okul, sadece) {
   const k = KONULAR[no - 1];
   const O = Object.assign({ kod: okul, logoURI: logoURI(okul) }, OKUL_LISTE[okul]);
-  let mods = sayfaModulleri(); if (sadece) mods = mods.filter(m => m.dosya === sadece + '.js');
-  const toplam = sayfaModulleri().length;
+  let mods = sayfaModulleri();
+  /* Sürüm 16: konuya özel kitapçık (konular/kNN.js) varsa 2–6. sayfalar ondan gelir; yoksa eski p2–p6 */
+  const km16 = konuModulu(k.no);
+  if (km16) mods = [mods[0]].concat(km16.sayfalar.map((m, i) => Object.assign({ dosya: 'p' + (i + 2) + '.js' }, m)));
+  if (sadece) mods = mods.filter(m => m.dosya === sadece + '.js');
+  const toplam = km16 ? km16.sayfalar.length + 1 : sayfaModulleri().length;
+  const sayfaListe = km16 ? km16.sayfalar.map(m => [m.emoji, typeof m.baslik === 'function' ? m.baslik(k) : m.baslik, m.kisa || '']) : null;
   const sayfalar = mods.map(m => {
     const no2 = parseInt(m.dosya.slice(1));
-    const ctx = { C, r: C.rng(k.no * 1009 + no2 * 97 + 7), yasKomut: y => yasKomut(k, y), okul: O, no: no2, toplam, KONULAR };
+    const ctx = { C, r: C.rng(k.no * 1009 + no2 * 97 + 7), yasKomut: y => yasKomut(k, y), okul: O, no: no2, toplam, KONULAR, sayfaListe, kopru: km16 ? km16.kopru : null };
     if (m.html) return m.html(k, ctx);
-    const km = k.esno ? Object.assign({}, k, { no: k.esno, gercekNo: k.no }) : k;
+    const km = (k.esno && !km16) ? Object.assign({}, k, { no: k.esno, gercekNo: k.no }) : k;
     const bantlar = m.olustur(km, ctx);
     return C.sayfa({ okul: O, konu: k, no: no2, toplam, baslik: typeof m.baslik === 'function' ? m.baslik(k) : m.baslik, emoji: m.emoji, alt: typeof m.alt === 'function' ? m.alt(k) : m.alt, bantlar });
   });
@@ -63,6 +74,15 @@ async function tasmaKontrol(p) {
   const [, , mod, a1, a2] = process.argv;
   fs.mkdirSync(path.join(__dirname, 'cikti'), { recursive: true });
   const b = await tarayici();
+  if (mod === 'konu') { /* Sürüm 16: node build.js konu 7 → cikti/konu-7-s1..6.png + denetim */
+    const no = parseInt(a1), okul = a2 || 'tugcem', ad = 'konu-' + no;
+    const den = require('./denetle').denetle(no);
+    const { p, hatalar } = await htmlYukle(b, konuHTML(no, okul), ad);
+    const t = await tasmaKontrol(p); const els = await p.$$('.page');
+    for (let i = 0; i < els.length; i++) await els[i].screenshot({ path: path.join(__dirname, 'cikti', `${ad}-s${i + 1}.png`) });
+    console.log(JSON.stringify({ sayfa: els.length, tarayiciHata: hatalar, tasma: t, denetim: den.hatalar }));
+    await b.close(); return;
+  }
   if (mod === 'test' || mod === 'sayfa') {
     const no = parseInt(mod === 'test' ? a1 : a2) || 1, okul = (mod === 'test' ? a2 : 'tugcem') || 'tugcem', sadece = mod === 'sayfa' ? a1 : null;
     const ad = (sadece || 'test') + '-' + no;
