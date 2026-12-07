@@ -122,7 +122,9 @@ function okulBilgi(ok,bulut){return OKULLAR[ok]||(bulut&&bulut.okullar&&bulut.ok
 function pdfLink(ok,i){return 'pdf/'+(OKULLAR[ok]?ok:'genel')+'-hafta-'+String(i+1).padStart(2,'0')+'.pdf'}
 /* Sürüm 4: PDF 6 sayfa. 1. sayfa okula özel önizleme, 2-6 ortak (konu-NN-S.jpg). Eski 3 sayfalık PDF'ler pdf/eski/ içinde. */
 const PDF_SAYFA=[['📰','Kapak ve veli bülteni'],['✏️','Çizgi Ustası'],['🧩','Kod Kartları'],['🔁','Örüntü Avcısı'],['🔍','Hata Avcısı'],['✂️','Robot Atölyesi']];
-function pdfSayfa(n){return n>=29?[PDF_SAYFA[0],['🎯','Bu haftanın konusu']].concat(PDF_SAYFA.slice(2)):PDF_SAYFA}
+function pdfSayfa(n){if(typeof PDF_KONU!=='undefined'&&PDF_KONU[n])return [PDF_SAYFA[0]].concat(PDF_KONU[n]);return n>=29?[PDF_SAYFA[0],['🎯','Bu haftanın konusu']].concat(PDF_SAYFA.slice(2)):PDF_SAYFA}
+/* Sürüm 16: konuya özel kitapçık sayfa adları (üretici: _uretici/pdf/basliklar.js) */
+/*PDF_KONU_BASLA*/const PDF_KONU={};/*PDF_KONU_BIT*/
 function onizLink(ok,i,s){s=s||1;const nn=String(i+1).padStart(2,'0');return s===1?'pdf/onizleme/'+(OKULLAR[ok]?ok:'genel')+'-hafta-'+nn+'-1.jpg':'pdf/onizleme/konu-'+nn+'-'+s+'.jpg'}
 function okulLink(ok,i){const st=!!OKULLAR[ok];return DEPO+(st?ok+'.html':'okul.html?o='+encodeURIComponent(ok))+(i!=null?(st?'?':'&')+'h='+(i+1):'')}
 const TUS_HTML='<div class="tus"><span style="background:#16a34a">⬆️ İLERİ<small>(yukarı)</small></span><span style="background:#dc2626">⬇️ GERİ<small>(aşağı)</small></span><span style="background:#facc15;color:#1e293b">⬅️ SOL<small>&nbsp;</small></span><span style="background:#2563eb">➡️ SAĞ<small>&nbsp;</small></span><span style="background:#f97316">▶️ BAŞLAT<small>&nbsp;</small></span></div><p class="ip" style="margin:6px 0 0;text-align:center">Tale-Bot’ta SOL ve SAĞ düğmesi robotu olduğu yerde döndürür.</p>';
