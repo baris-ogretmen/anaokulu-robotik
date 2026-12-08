@@ -34,21 +34,18 @@ module.exports = {
       olustur() {
         // 3 yaş: İLERİ/GERİ ↔ şerit resmi (kesik yol hazır)
         const serit = (x, y, hu, yon) => { const by = yon === 'I' ? 1 : 0; return C.izgara({ x, y, sut: 1, sat: 2, hucre: hu, robot: { x: 0, y: by } }) + C.ikon('yildiz', x + hu / 2, y + (1 - by) * hu + hu / 2, hu * .6, {}); };
-        let g3 = C.okKart('I', 20, 1, 15, {}) + C.okKart('G', 20, 23.5, 15, {});
-        g3 += Z.kesEgri(38, 10, 120, 32, 1.4) + C.basla(38, 10, 1.6) + Z.kesEgri(38, 33, 120, 10, 1.4) + C.basla(38, 33, 1.6);
-        g3 += serit(126, 1, 10, 'G').replace(/<g/, '<g') ;
-        g3 = C.okKart('I', 20, 1, 15, {}) + C.okKart('G', 20, 23.5, 15, {}) + Z.kesEgri(38, 10.6, 118, 33, 1.4) + C.basla(38, 10.6, 1.6) + Z.kesEgri(38, 33, 118, 10.6, 1.4) + C.basla(38, 33, 1.6);
-        g3 += `<g transform="translate(0,0)">${serit(124, .6, 10.6, 'G')}</g>` + `<g transform="translate(26,0)">${serit(124, .6, 10.6, 'I')}</g>`;
+        let g3 = C.okKart('I', 20, 1, 15, {}) + C.okKart('G', 20, 23.5, 15, {}) + Z.kesEgri(38, 10.6, 116, 33, 1.4) + C.basla(38, 10.6, 1.6) + Z.kesEgri(38, 33, 116, 11, 1.4) + C.basla(38, 33, 1.6);
+        g3 += serit(122, .6, 10.6, 'G') + serit(122, 22.4, 10.6, 'I').replace(/<rect[^>]*fill="none"[^>]*stroke="#0f172a"[^>]*\/>/, m => m);
         // 4 yaş: 3 kart ↔ 3 resim (karışık)
         const k4 = ['I', 'G', 'S'], r4 = ['S', 'I', 'G'];
         let g4 = '';
-        k4.forEach((c, i) => { const y = 1 + i * 14.4; g4 += C.okKart(c, 22, y, 10.4, {}) + Z.nokta(38, y + 6.6); });
-        r4.forEach((c, j) => { const y = 1 + j * 14.4; g4 += Z.nokta(122, y + 6.6) + hareket(128, y, 4.4, c); });
+        k4.forEach((c, i) => { const x = 30 + i * 56; g4 += C.okKart(c, x - 4.5, .5, 9, {}) + Z.nokta(x, 14); });
+        r4.forEach((c, j) => { const x = 30 + j * 56; g4 += Z.nokta(x, 18.6) + hareket(x - 11.1, 21, 7.4, c); });
         // 5 yaş: 4 kart üstte ↔ 4 resim altta
         const k5 = ['L', 'I', 'S', 'G'], r5 = ['G', 'L', 'I', 'S'];
         let g5 = '';
-        k5.forEach((c, i) => { const x = 22 + i * 43; g5 += C.okKart(c, x - 6, .5, 12, {}) + Z.nokta(x, 18.6); });
-        r5.forEach((c, j) => { const x = 22 + j * 43; g5 += Z.nokta(x, 22.4) + hareket(x - 10.5, 24, 7, c); });
+        k5.forEach((c, i) => { const x = 22 + i * 43; g5 += C.okKart(c, x - 4.5, .5, 9, {}) + Z.nokta(x, 14); });
+        r5.forEach((c, j) => { const x = 22 + j * 43; g5 += Z.nokta(x, 18.6) + hareket(x - 11.1, 21, 7.4, c); });
         // 6 yaş: iki kartlık sözlük: hedefi işaretle
         const ciftler = [['I', 'S'], ['G', 'L'], ['L', 'I'], ['S', 'G']];
         let g6 = '';

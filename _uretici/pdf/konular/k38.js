@@ -45,7 +45,7 @@ module.exports = {
       olustur() {
         /* 3 yaş: Yenir mi? */
         const it3 = [['🍌', 'muz', 'e'], ['🧸', 'ayıcık', 'h'], ['🥕', 'havuç', 'e'], ['👟', 'ayakkabı', 'h']];
-        let g3 = etiket(14, 6, 'Yenir mi?', '#0d9488', '#ccfbf1');
+        let g3 = etiket(12.5, 6, 'Yenir mi?', '#0d9488', '#ccfbf1');
         it3.forEach(([e, t], i) => { const x = 40 + i * 35; g3 += cerceve(x - 15, 1.5, 30, 41) + em(x, 12, e, 12) + yz(x, 23.5, t, { boy: 2.6, renk: '#475569' }) + onayDaire(x - 6.5, 33.5, 4.5, 'e') + onayDaire(x + 6.5, 33.5, 4.5, 'h'); });
         g3 += yz(12, 30, 'evet ✓', { boy: 2.6, renk: '#16a34a' }) + yz(12, 36, 'hayır ✗', { boy: 2.6, renk: '#dc2626' });
         /* 4 yaş: Tekerleği var mı? — EVET / HAYIR kutusu */
@@ -70,9 +70,9 @@ module.exports = {
         dogrula(uyar(kirmizi) && !uyar(meyve) && !uyar(yenir), '6 yaş gizli soru tek değil');
         return [
           B(3, 'Soru: Yenir mi? Yenirse ✓ yuvarlağını, yenmezse ✗ yuvarlağını boya.', 'evet–hayır · karar', g3, 'Cevap: muz ✓, ayıcık ✗, havuç ✓, ayakkabı ✗. Sofrada da sorun: "Bu yenir mi?" Kısa evet–hayır cevaplar yeter.'),
-          B(4, 'Soru: Tekerleği var mı? Her resmin noktasından EVET ya da HAYIR kutusuna çizgi çek.', 'sınıflandırma · eşleme', g4, 'EVET: bisiklet, araba, scooter · HAYIR: elma, kaplumbağa, balon. Evde oyuncakları aynı soruyla iki kutuya ayırın.'),
-          B(5, 'Soru: Suda yaşar mı? Suda yaşayanları maviye boya. Say, kutulara yaz: hangisi çok?', 'sınıflandırma · karşılaştırma', g5, 'EVET: balık, ahtapot, yunus, balina (4) · HAYIR: inek, kedi, tavuk, koyun (4). Cevap: eşit! Toplama yapmadan, sayıp karşılaştırın.'),
-          B(6, 'Robi resimleri bir soruyla ayırdı. Soru hangisiydi? Yuvarlak içine al; her kutuya bir resim ekle.', 'tersine düşünme · kural bulma', g6, 'Cevap: "Kırmızı mı?" Meyve mi? olamaz (itfaiye aracı); Yenir mi? olamaz (brokoli). Eklediği resim kurala uymalı.')
+          B(4, 'Soru: Tekerleği var mı? Her resimden EVET ya da HAYIR kutusuna çizgi çek.', 'sınıflandırma · eşleme', g4, 'EVET: bisiklet, araba, scooter · HAYIR: elma, kaplumbağa, balon. Evde oyuncakları aynı soruyla iki kutuya ayırın.'),
+          B(5, 'Suda yaşar mı? Suda yaşayanları maviye boya, say, yaz. Hangisi çok?', 'sınıflandırma · karşılaştırma', g5, 'EVET: balık, ahtapot, yunus, balina (4) · HAYIR: inek, kedi, tavuk, koyun (4). Cevap: eşit! Toplama yapmadan, sayıp karşılaştırın.'),
+          B(6, 'Gizli soru hangisi? Yuvarlak içine al; her kutuya kurala uyan bir resim çiz.', 'tersine düşünme · kural bulma', g6, 'Cevap: "Kırmızı mı?" Meyve mi? olamaz (itfaiye aracı); Yenir mi? olamaz (brokoli). Eklediği resim kurala uymalı.')
         ];
       }
     },
@@ -97,22 +97,22 @@ module.exports = {
         const tek = Object.keys(say).filter(k => say[k] % 2), cift = Object.values(say).reduce((a, n) => a + Math.floor(n / 2), 0);
         dogrula(tek.length === 1 && tek[0] === 'benekli0.7' && cift === 4, '5 yaş tek/çift: ' + JSON.stringify(say));
         let g5 = '';
-        d5.forEach(([d, b], i) => { const x = 4 + i * 14.6, s = 22 * b; g5 += corap(x + (1 - b) * 4, 4 + (22 - s), s, d, { ters: i % 2 === 1 }); });
-        g5 += yz(56, 37.5, 'Kaç çift var?', { boy: 3, renk: '#475569' }) + sayiKutu(82, 36.3, 8) + yz(122, 37.5, 'Tek kalanı X yap', { boy: 3, renk: '#475569' }) + `<path d="M144,34 l4,4 m0,-4 l-4,4" stroke="#7c3aed" stroke-width=".8"/>`;
+        d5.forEach(([d, b], i) => { const x = 3 + i * 18.6, s = 20 * b; g5 += corap(x + (1 - b) * 3, 3 + (20 - s), s, d, { ters: i % 2 === 1 }); });
+        g5 += yz(56, 35.5, 'Kaç çift var?', { boy: 3, renk: '#475569' }) + sayiKutu(82, 34.3, 8) + yz(122, 35.5, 'Tek kalanı X yap', { boy: 3, renk: '#475569' }) + `<path d="M144,32 l4,4 m0,-4 l-4,4" stroke="#7c3aed" stroke-width=".8"/>`;
         /* 6 yaş: Robi'nin eşlediği çiftler — yanlışları bul */
         const cift6 = [[['cizgili', 1], ['cizgili', 1]], [['benekli', 1], ['benekli', .7]], [['yildizli', .7], ['yildizli', .7]], [['zikzak', 1], ['cizgili', 1]], [['benekli', .7], ['benekli', .7]]];
         const yanlis = cift6.map((c, i) => (c[0][0] !== c[1][0] || c[0][1] !== c[1][1]) ? i + 1 : 0).filter(Boolean);
         dogrula(yanlis.join() === '2,4', '6 yaş yanlış çiftler');
         let g6 = `<path d="M2,5 Q86,11 170,5" fill="none" stroke="#64748b" stroke-width=".6"/>` + C.robot(9, 30, 13, {});
         cift6.forEach((c, i) => {
-          const x0 = 20 + i * 30.5;
-          c.forEach(([d, b], j) => { const s = 21 * b; g6 += corap(x0 + j * 12.5 + (1 - b) * 3, 7.5, s, d, { ters: j === 1 }) + `<rect x="${f(x0 + j * 12.5 + 2.5)}" y="5.2" width="2.4" height="4.4" rx=".6" fill="#f97316" stroke="#0f172a" stroke-width=".3"/>`; });
-          g6 += yz(x0 + 12.5, 38, (i + 1) + '. çift', { boy: 2.6, renk: '#64748b' });
+          const x0 = 19 + i * 31;
+          c.forEach(([d, b], j) => { const s = 18 * b; g6 += corap(x0 + j * 14.5 + (1 - b) * 3, 7.5, s, d, { ters: j === 1 }) + `<rect x="${f(x0 + j * 14.5 + (j ? 9 : 2.5))}" y="5.2" width="2.4" height="4.4" rx=".6" fill="#f97316" stroke="#0f172a" stroke-width=".3"/>`; });
+          g6 += yz(x0 + 14, 36, (i + 1) + '. çift', { boy: 2.6, renk: '#64748b' });
         });
         return [
           B(3, 'Her çorabın eşini bul! Soldaki çorabın noktasından eşinin noktasına çizgi çek.', 'eşleme · desen', g3, 'Cevap: çizgili–çizgili, yıldızlı–yıldızlı, benekli–benekli. Çamaşır katlarken çorap eşlemeyi ona verin.'),
           B(4, 'Sepette 4 çift çorap karıştı. Eş çorapları aynı renge boya: her çift başka renk olsun.', 'eşleme · dikkat', g4, 'Çiftler: 2 benekli, 2 zikzak, 2 çizgili, 2 yıldızlı. Desene dikkat etsin; bulduğu çifti boyayınca sıradakine geçsin.'),
-          B(5, 'Eş çoraplar hem desen hem boy olarak aynıdır. Teki kalan çorabı X yap; kaç çift var, yaz.', 'iki özellik · sayma', g5, 'Cevap: 4 çift; tek kalan küçük benekli çorap (büyük benekliler bir çift). İki özelliğe birden bakmayı konuşun.'),
+          B(5, 'Eşler hem desen hem boy olarak aynıdır. Teki kalanı X yap; kaç çift var, yaz.', 'iki özellik · sayma', g5, 'Cevap: 4 çift; tek kalan küçük benekli çorap (büyük benekliler bir çift). İki özelliğe birden bakmayı konuşun.'),
           B(6, 'Robi çorapları eşledi ama iki çift yanlış! Desen ya da boy farklı olan çiftleri X yap.', 'hata ayıklama · iki özellik', g6, 'Cevap: 2. çift (boylar farklı) ve 4. çift (desenler farklı). "Robi neden yanıldı?" diye sorun: tek özelliğe bakmış.')
         ];
       }
@@ -122,11 +122,11 @@ module.exports = {
       baslik: 'İki Soru Ağacı', emoji: '🌳', kisa: 'iki soruyla dört grup',
       alt: 'Bir soru iki grup yapar, iki soru dört grup · karar ağacı',
       olustur() {
-        const dal = (x1, y1, x2, y2, t) => `<path d="M${f(x1)},${f(y1)} L${f(x2)},${f(y2)}" stroke="#92400e" stroke-width="1"/>` + (t ? yz((x1 + x2) / 2 + (x2 < x1 ? -3.4 : 3.4), (y1 + y2) / 2 + 1, t, { boy: 2.5, renk: t === 'evet' ? '#16a34a' : '#dc2626' }) : '');
+        const dal = (x1, y1, x2, y2, t) => `<path d="M${f(x1)},${f(y1)} L${f(x2)},${f(y2)}" stroke="#92400e" stroke-width="1"/>` + (t ? yz((x1 + x2) / 2 + (x2 < x1 ? -5 : 5), (y1 + y2) / 2 + 2.2, t, { boy: 2.5, renk: t === 'evet' ? '#16a34a' : '#dc2626' }).replace('<text ', '<text stroke="#fff" stroke-width="1.1" paint-order="stroke" ') : '');
         const soru = (x, y, t, renk) => etiket(x, y, t, renk || '#0f172a', '#fff');
         /* 3 yaş: Büyük mü? */
         let g3 = soru(86, 5, 'Büyük mü?', '#0d9488') + dal(76, 8, 26, 26, 'evet') + dal(96, 8, 146, 26, 'hayır');
-        g3 += em(26, 34, '🧺', 15) + yz(26, 43, 'büyükler', { boy: 2.5, renk: '#475569' }) + em(146, 36, '🧺', 9) + yz(146, 43, 'küçükler', { boy: 2.5, renk: '#475569' });
+        g3 += em(26, 31, '🧺', 13) + yz(26, 42.5, 'büyükler', { boy: 2.5, renk: '#475569' }) + em(146, 33, '🧺', 8) + yz(146, 42.5, 'küçükler', { boy: 2.5, renk: '#475569' });
         [['top', 16], ['yildiz', 8], ['top', 8], ['yildiz', 16]].forEach(([ik, b], i) => { const x = 58 + i * 19; g3 += C.ikon(ik, x, 26, b) + nokta(x, 35.5); });
         /* 4 yaş: Köşesi var mı? */
         const s4 = ['kare', 'daire', 'ucgen', 'yildiz', 'oval'];
@@ -162,7 +162,7 @@ module.exports = {
     },
     /* ---------------- 4 · Meyve Sepeti Grafiği ---------------- */
     {
-      baslik: 'Meyve Sepeti Grafiği', emoji: '📊', kisa: 'say, sütun boya, karşılaştır',
+      baslik: 'Meyve Sepeti Grafiği', emoji: '📊', kisa: 'say, boya, karşılaştır',
       alt: 'Saydıklarımızı sütunlarla gösteririz · uzun sütun = çok',
       olustur(k, { r }) {
         const grafik = (x, y, cesit, yuk, s, dolu) => {
@@ -170,7 +170,7 @@ module.exports = {
           cesit.forEach(([e], i) => {
             const cx = x + i * (s + 3);
             for (let j = 0; j < yuk; j++) { const boya = dolu && j < dolu[i]; g += `<rect x="${f(cx)}" y="${f(y + (yuk - 1 - j) * s)}" width="${f(s)}" height="${f(s)}" fill="${boya ? dolu.renk[i] : '#fff'}" stroke="#94a3b8" stroke-width=".45"/>`; }
-            g += em(cx + s / 2, y + yuk * s + 3.6, e, s * .72);
+            g += em(cx + s / 2, y + yuk * s + 3.9, e, 6.2);
           });
           g += `<line x1="${f(x - 1.5)}" y1="${f(y + yuk * s)}" x2="${f(x + cesit.length * (s + 3) - 1.5)}" y2="${f(y + yuk * s)}" stroke="#0f172a" stroke-width=".7"/>`;
           return g;
@@ -179,7 +179,7 @@ module.exports = {
         /* 3 yaş: elma 3, muz 1 */
         const c3 = [['🍎', 3], ['🍌', 1]];
         let g3 = `<path d="M8,18 L62,18 L56,40 L14,40Z" fill="#fde68a" stroke="#92400e" stroke-width=".7"/><path d="M14,18 Q35,0 56,18" fill="none" stroke="#92400e" stroke-width="1"/>`;
-        g3 += em(20, 27, '🍎', 9) + em(32, 30, '🍌', 9) + em(44, 26, '🍎', 9) + em(30, 36.5, '🍎', 7.5);
+        g3 += em(20, 27, '🍎', 9) + em(47, 34.5, '🍌', 8) + em(44, 25, '🍎', 9) + em(28, 35.5, '🍎', 8);
         g3 += grafik(84, 3.5, c3, 4, 8, null) + yz(140, 12, 'Hangisi çok?', { boy: 2.9, renk: '#475569' }) + em(132, 25, '🍎', 9) + yuvarlak(132, 25, 7) + em(152, 25, '🍌', 9) + yuvarlak(152, 25, 7);
         /* 4 yaş: elma 4, armut 2, muz 3 */
         const c4 = [['🍎', 4], ['🍐', 2], ['🍌', 3]];
@@ -190,14 +190,14 @@ module.exports = {
         const c5 = [['🍓', 3], ['🍊', 5], ['🍇', 3], ['🍒', 2]];
         const l5 = [].concat(...c5.map(([e, n]) => Array(n).fill(e)));
         let g5 = cerceve(3, 1.5, 62, 41, { dolgu: '#fffbeb', cizgi: '#fde68a' }) + dagit(5, 3, 58, 37, l5, 7.2);
-        g5 += grafik(72, 2.5, c5, 6, 5.6, null);
+        g5 += grafik(71, 1.5, c5, 5, 6.6, null);
         g5 += cerceve(118, 2, 50, 40) + [['★', 'en çok'], ['●', 'en az'], ['=', 'eşit olan ikisi']].map(([s, t], i) => yz(124, 12 + i * 11, s, { boy: 5, renk: '#7c3aed' }) + yz(131, 11.6 + i * 11, t, { boy: 2.8, hiza: 'start', renk: '#475569' })).join('');
         const mx5 = Math.max(...c5.map(x => x[1])), mn5 = Math.min(...c5.map(x => x[1]));
         dogrula(c5.filter(x => x[1] === mx5).length === 1 && c5.filter(x => x[1] === mn5).length === 1 && c5[0][1] === c5[2][1], '5 yaş karşılaştırma');
         /* 6 yaş: grafiği oku */
         const c6 = [['🍎', 4], ['🍌', 2], ['🍐', 4], ['🍓', 5]];
         const renk6 = ['#fca5a5', '#fde68a', '#bbf7d0', '#f9a8d4']; const dolu6 = c6.map(x => x[1]); dolu6.renk = renk6;
-        let g6 = grafik(8, 2.5, c6, 6, 5.6, dolu6) + yz(4, 3.5, '', {});
+        let g6 = grafik(6, 1.5, c6, 5, 6.6, dolu6) + yz(4, 3.5, '', {});
         g6 += c6.map((_, i) => C.kutu(8 + i * 8.6 + 0.3, 41 - 1.5, 5, 0, {})).join('').slice(0, 0);
         g6 += yz(54, 8, '1) Muzdan çok olanların altına ✓ koy:', { boy: 2.8, hiza: 'start', renk: '#475569' });
         c6.forEach(([e], i) => { const x = 58 + i * 15; g6 += em(x + 3.5, 16, e, 7) + C.kutu(x, 21, 7, 6, { kesik: .9, rx: 1 }); });
@@ -206,7 +206,7 @@ module.exports = {
         const muz = c6[1][1], cokMuz = c6.filter((x, i) => i !== 1 && x[1] > muz).map(x => x[0]), esElma = c6.filter((x, i) => i !== 0 && x[1] === c6[0][1]).map(x => x[0]);
         dogrula(cokMuz.join('') === '🍎🍐🍓' && esElma.join('') === '🍐', '6 yaş grafik cevapları');
         return [
-          B(3, 'Sepette kaç elma, kaç muz var? Her meyve için kendi sütununa bir kare boya. Hangisi çok?', 'sayma · grafik', g3, 'Cevap: 3 elma, 1 muz; elma sütunu uzun, elma çok. Her meyveye dokunup "bir" deyin, sonra bir kare boyayın.'),
+          B(3, 'Kaç elma, kaç muz var? Her meyve için sütununa bir kare boya. Hangisi çok?', 'sayma · grafik', g3, 'Cevap: 3 elma, 1 muz; elma sütunu uzun, elma çok. Her meyveye dokunup "bir" deyin, sonra bir kare boyayın.'),
           B(4, 'Meyveleri say, her meyve için sütununa bir kare boya. En uzun sütun hangisi?', 'grafik · çok-az', g4, 'Cevap: elma 4, armut 2, muz 3 kare. En çok elma. Saydığı meyveyi işaretlesin ki iki kez saymasın.'),
           B(5, 'Meyveleri say, sütunları boya. En çoğa ★, en aza ●, eşit olan ikisine = koy.', 'grafik · karşılaştırma', g5, 'Cevap: çilek 3, portakal 5, üzüm 3, kiraz 2. ★ portakal, ● kiraz, = çilek ve üzüm. Toplama yok; sütun boylarını karşılaştırın.'),
           B(6, 'Robi meyve topladı ve grafiğini çizdi. Grafiği oku, iki soruyu cevapla.', 'grafik okuma · çok-az-eşit', g6, 'Cevap: 1) elma, armut, çilek muzdan çok (✓). 2) Armut elmayla eşit. Sütunları kare kare yan yana karşılaştırın.')
@@ -229,14 +229,14 @@ module.exports = {
         let g5 = cit(3, 8, 80, 34, '#f0fdf4') + etiket(43, 5.6, 'İLERİ (yukarı) kartları', '#16a34a') + kI.map((c, i) => C.okKart(c, 9 + i * 18.5, 14, 14)).join('');
         g5 += cit(89, 8, 80, 34, '#eff6ff') + etiket(129, 5.6, 'SAĞ kartları', '#2563eb') + kS.map((c, i) => C.okKart(c, 95 + i * 18.5, 14, 14)).join('');
         /* 6 yaş: kuralı yazılmamış 3 grup */
-        const gr6 = [[['🚗', '🚌', '🚲', '🚜'], 2, '4 tekerlekli'], [['🐦', '🦋', '🐌', '🐝'], 2, 'uçar'], [['⚽', '🍊', '📐', '🌕'], 2, 'yuvarlak']];
+        const gr6 = [[['🚗', '🚌', '🚲', '🚜'], 2, 'motorlu'], [['🐦', '🦋', '🐌', '🐝'], 2, 'uçar'], [['⚽', '🍊', '📐', '🌕'], 2, 'yuvarlak']];
         let g6 = '';
         gr6.forEach(([l], i) => { const x = 3 + i * 56.5; g6 += cit(x, 2, 53, 30, ['#f8fafc', '#fdf4ff', '#fffbeb'][i]) + l.map((e, j) => em(x + 8.5 + (j % 2) * 18 + (j > 1 ? 9 : 0), 10 + Math.floor(j / 2) * 13, e, 9)).join('') + yz(x + 4, 39.5, 'Kural:', { boy: 2.7, hiza: 'start', renk: '#475569' }) + Z.cizgiSatir(x + 16, 40, 34); });
         return [
           B(3, 'Bu grupta hep meyveler var… Ama biri meyve değil! Onu bul, üzerine X koy.', 'gruplama · farkı bulma', g3, 'Cevap: ayakkabı. "Neden bu gruba girmez?" diye sorun: "Çünkü yenmez, meyve değil."'),
           B(4, 'Her grubun bir kuralı var. Kurala uymayanı bul, X ile işaretle.', 'gruplama · kural', g4, 'Cevap: denizde inek, mutfakta top. "İnek nerede yaşar? Top hangi gruba gider?" diye konuşun.'),
-          B(5, 'Kart kutuları karışmış! Her kutuda yanlış olan kartı bul, X yap ve hangi kart olduğunu söyle.', 'Tale-Bot kartları · ayırt etme', g5, 'Cevap: İLERİ (yukarı) kutusunda GERİ (aşağı) kartı; SAĞ kutusunda SOL kartı. Okun yönüne ve rengine birlikte bakın.'),
-          B(6, 'Grupların kuralı yazılmamış. Uymayanı X yap, kuralı bul ve çizgiye yaz ya da söyle.', 'kural bulma · gerekçe', g6, 'Cevap: 4 tekerlekliler (bisiklet değil) · uçanlar (salyangoz değil) · yuvarlaklar (gönye değil). Kuralı siz yazın.')
+          B(5, 'Kart kutuları karışmış! Her kutudaki yanlış kartı bul, X yap ve adını söyle.', 'Tale-Bot kartları · ayırt etme', g5, 'Cevap: İLERİ (yukarı) kutusunda GERİ (aşağı) kartı; SAĞ kutusunda SOL kartı. Okun yönüne ve rengine birlikte bakın.'),
+          B(6, 'Grupların kuralı yazılmamış. Uymayanı X yap, kuralı bul ve çizgiye yaz ya da söyle.', 'kural bulma · gerekçe', g6, 'Cevap: motorlu taşıtlar (bisiklet değil) · uçanlar (salyangoz değil) · yuvarlaklar (gönye değil). Kuralı siz yazın.')
         ];
       }
     }

@@ -116,7 +116,7 @@ module.exports = {
         return [
           B(3, 'Blok Pofi\'yi okun gösterdiği yöne götürür. İki kesik yolun üzerinden geç.', 'yön · ince motor', g3, 'Sağa bloğu Pofi\'yi sağdaki elmaya, yukarı bloğu bulutlara götürür. Bloğun okunu parmakla gösterip "sağa!" deyin.'),
           B(4, 'Hangi blok Pofi\'yi nereye götürdü? Bloğu doğru resme çizgiyle bağla.', 'blok · sonuç eşleme', g4, 'Silik Pofi başladığı yer. Cevap: yukarı–ortadaki, sola–sağdaki, aşağı–soldaki resim.'),
-          B(5, 'Bayrağa basınca Pofi bu blokları yapar. Yıldızdan başlar: nereye varır? Doğru resmi seç.', 'kod okuma · tahmin', g5, 'Cevap: soldaki resim. Pofi yıldızdan 2 kare sağa, 1 kare yukarı gider. Kareleri parmakla sayın.'),
+          B(5, 'Yeşil başla bloğundan sonra Pofi bu blokları yapar. Yıldızdan başlar: nereye varır? Doğru resmi seç.', 'kod okuma · tahmin', g5, 'Cevap: soldaki resim. Pofi yıldızdan 2 kare sağa, 1 kare yukarı gider. Kareleri parmakla sayın.'),
           B(6, 'Blok altındaki sayı kaç kare gideceğini söyler. A\'da Pofi nereye varır? B\'de sayıları yaz.', 'sayılı blok · planlama', g6, 'A: 3 sağa, 2 yukarı, 1 sola → soldan 3., alttan 3. kare. B: sağa 5, yukarı 3. Sayıları değiştirip yeni görevler verin.')
         ];
       }
@@ -179,7 +179,7 @@ module.exports = {
         const tab = (x, y, w, h) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="1.4" fill="#334155" stroke="${K}" stroke-width=".5"/><rect x="${f(x + w * .1)}" y="${f(y + h * .12)}" width="${f(w * .8)}" height="${f(h * .76)}" rx=".8" fill="#bae6fd"/>`;
         let g3 = C.kutu(10, 2, 70, 34, { dolgu: '#eef2ff', cizgi: '#c7d2fe' }) + em(30, 18, '🧒', 15) + tab(42, 15, 14, 10) + em(68, 9, '🌙', 7) + yz(45, 33, 'tek başına, gece', { boy: 2.6, renk: '#475569' });
         g3 += C.kutu(92, 2, 70, 34, { dolgu: '#fff7ed', cizgi: '#fed7aa' }) + em(108, 18, '👩', 14) + em(146, 18, '🧒', 14) + tab(120, 15, 14, 10) + yz(127, 33, 'büyükle birlikte', { boy: 2.6, renk: '#475569' });
-        g3 += yuvarlak(45, 18, 17) + yuvarlak(127, 18, 17) + em(45, 40, '💛', 5) + em(127, 40, '💛', 5);
+        g3 += C.ikon('kalp', 45, 40.5, 6.5, { boya: true }) + C.ikon('kalp', 127, 40.5, 6.5, { boya: true });
         let g4 = ''; [['masada oturarak', '🪑', 1], ['yatarak, çok yakından', '🛏️', 0], ['yürürken bakarak', '🚶', 0]].forEach((d, i) => { const x = 3 + i * 56.3; g4 += C.kutu(x, 2, 54, 40, { dolgu: '#fff', cizgi: '#e2e8f0' }) + em(x + 17, 15, d[1], 13) + tab(x + 30, 10, 14, 10) + yz(x + 27, 29, d[0], { boy: 2.6, renk: '#475569' }) + em(x + 18, 36.5, '👍', 6.5) + yuvarlak(x + 18, 36.5, 4.6) + em(x + 36, 36.5, '👎', 6.5) + yuvarlak(x + 36, 36.5, 4.6); });
         let g5 = em(8, 6, '✂️', 6) + `<path d="M40,3 H132 a4,4 0 0 1 4,4 V39 a4,4 0 0 1 -4,4 H40 a4,4 0 0 1 -4,-4 V7 a4,4 0 0 1 4,-4z" fill="#fff" stroke="#94a3b8" stroke-width=".7" stroke-dasharray="2 1.4"/>`;
         g5 += `<circle cx="50" cy="13" r="5" fill="#fff" stroke="#94a3b8" stroke-width=".6"/>` + em(50, 29, '⌛', 11) + yz(98, 12, 'Ekran bitti,', { boy: 4.4, renk: '#7c3aed' }) + yz(98, 19, 'şimdi oyun!', { boy: 4.4, renk: '#7c3aed' }) + C.kutu(66, 23, 64, 17, { kesik: 1 }) + yz(98, 38, 'en sevdiğim oyun', { boy: 2.4, renk: '#94a3b8' });
@@ -188,7 +188,7 @@ module.exports = {
         [['Büyüğümle birlikte miydim?', '👩'], ['Kum saati bitince kapattık mı?', '⌛'], ['Sonra kâğıtta oynadık mı?', '📝']].forEach((q, i) => { const y = 5 + i * 11; g6 += em(68, y + 3, q[1], 6) + yz(74, y + 4.2, q[0], { boy: 2.7, hiza: 'start' }) + C.kutu(150, y, 7, 7, { kesik: .9 }) + yz(161, y + 5, '✓', { boy: 3, renk: '#16a34a', font: 'Nunito' }); });
         g6 += yz(68, 40, 'Bugünkü yıldızım:', { boy: 2.7, hiza: 'start' }) + [0, 1, 2].map(i => C.ikon('yildiz', 122 + i * 10, 38.5, 7.5, { boya: true })).join('');
         return [
-          B(3, 'Tablete nasıl bakarız? Büyüğümüzle birlikte bakılan resmin yuvarlağının üzerinden geç.', 'güvenli kullanım · seçme', g3, 'Doğrusu: büyükle birlikte. Tablette kodlamayı kısa tutun ve yanında olun; ekransız kâğıt oyunlarıyla sürdürün.'),
+          B(3, 'Tablete nasıl bakarız? Büyüğümüzle birlikte bakılan resmin altındaki kalbi boya.', 'güvenli kullanım · seçme', g3, 'Doğrusu: büyükle birlikte. Tablette kodlamayı kısa tutun ve yanında olun; ekransız kâğıt oyunlarıyla sürdürün.'),
           B(4, 'Tablete nasıl otururuz? Doğru oturuşta 👍, yanlış olanlarda 👎 işaretini yuvarlak içine al.', 'duruş · karar', g4, 'Doğru: masada oturarak, ekran gözden uzakta. Yatarak çok yakından bakmak ve yürürken bakmak uygun değildir.'),
           B(5, '"Ekran bitti" kartını kes; boş kutuya en sevdiğin oyunu çiz. Ekran bitince bu kartı göster.', 'öz düzenleme · kesme', g5, 'Makası bir büyük kullansın. Kart, ekrandan oyuna geçişi kolaylaştırır. Ekranı kapatınca karttaki oyunu birlikte oynayın.'),
           B(6, 'Bugün tablette ne yaptınız? Çiz; soruları büyüğünle cevapla, ✓ koy ve yıldızını boya.', 'değerlendirme · aile', g6, 'Tablet yoksa bu sayfayı kâğıt tablet oyunu için doldurun. Uygulamayı denediyseniz kısa ve birlikte kullanmayı sürdürün.')

@@ -36,11 +36,11 @@ function minikYol(x, y, hu, kom) {
 }
 
 module.exports = {
-  kopru: 'Engel, hata ve olay konularını öğrendik → bu hafta hepsini oyunlarla tekrar ediyoruz → sırada robotla çizgi çizmek var.',
+  kopru: 'Engel, hata ve olayları öğrendik → şimdi oyunlarla tekrar ediyoruz → sırada robotla çizgi çizmek var.',
   sayfalar: [
     /* ---------------- 1 · En Sevdiğim Görev ---------------- */
     {
-      baslik: 'En Sevdiğim Görev', emoji: '💖', kisa: 'sevdiğin görevi seç, çiz', alt: 'Bu dönem yaptığımız görevleri hatırlıyor, en sevdiğimizi seçip anlatıyoruz.',
+      baslik: 'En Sevdiğim Görev', emoji: '💖', kisa: 'sevdiğini seç, çiz', alt: 'Bu dönem yaptığımız görevleri hatırlıyor, en sevdiğimizi seçip anlatıyoruz.',
       olustur() {
         /* 3 yaş */
         const g3l = [[x => C.robot(x, 15, 16, {}), 'Robi ile yürümek'], [x => C.okKart('I', x - 7, 5, 14, { yazisiz: true }), 'ok kartları'], [x => C.ikon('tas', x, 14, 16), 'engelden kaçış'], [x => C.okKart('B', x - 7, 5, 14, { yazisiz: true }), 'BAŞLAT düğmesi']];
@@ -48,7 +48,7 @@ module.exports = {
         g3l.forEach((g, i) => { const x = 22 + i * 43; g3 += g[0](x) + etiket(x, 27, g[1]) + kalpBos(x, 36.5, 11); });
         /* 4 yaş */
         let g4 = C.kutu(4, 3, 82, 38, { kesik: 1.2 }) + etiket(45, 9, 'En sevdiğim görev', '#94a3b8')
-          + yz(128, 9, 'Kiminle oynadın?', { boy: 3 }) + [['🧒', 'arkadaşım'], ['👩‍🏫', 'öğretmenim'], ['👨‍👩‍👧', 'ailem']].map((e, i) => { const x = 104 + i * 24; return em(x, 22, e[0], 10) + `<circle cx="${x}" cy="22" r="8" fill="none" stroke="#94a3b8" stroke-width=".5" stroke-dasharray="1.2 .9"/>` + etiket(x, 36, e[1]); }).join('');
+          + yz(128, 9, 'Kiminle oynadın?', { boy: 3 }) + [['🧒', 'arkadaşım'], ['👩‍🏫', 'öğretmenim'], ['👪', 'ailem']].map((e, i) => { const x = 104 + i * 24; return em(x, 22, e[0], 10) + `<circle cx="${x}" cy="22" r="8" fill="none" stroke="#94a3b8" stroke-width=".5" stroke-dasharray="1.2 .9"/>` + etiket(x, 36, e[1]); }).join('');
         /* 5 yaş */
         const hu = 9.6;
         let g5 = C.izgara({ x: 4, y: 2.8, sut: 5, sat: 4, hucre: hu, robot: { x: 0, y: 3 } })
@@ -89,9 +89,9 @@ module.exports = {
         let g5 = '';
         for (let n = 1; n <= 18; n++) { const [cx, cy] = mrk(n); g5 += `<rect x="${C.f(cx - hu / 2)}" y="${C.f(cy - hu / 2)}" width="${hu}" height="${hu}" fill="${(n % 2) ? '#fff' : '#f8fafc'}" stroke="#94a3b8" stroke-width=".35"/>` + yz(cx - hu / 2 + 1, cy - hu / 2 + 3.2, String(n), { boy: 2.5, hiza: 'start', renk: '#64748b' }); }
         g5 += `<rect x="${X}" y="${Y}" width="${6 * hu}" height="${3 * hu}" fill="none" stroke="#0f172a" stroke-width=".6" rx="1"/>`;
-        const kablo = [[4, 9], [8, 15]], yag = [[14, 5], [17, 11]];
-        kablo.forEach(([a, b]) => { const p = mrk(a), q = mrk(b); g5 += em(p[0] + 2, p[1] + 1.5, '🔌', 6.5) + egriOk(p[0], p[1] - 2, q[0], q[1] + 2, '#7c3aed', 6); });
-        yag.forEach(([a, b]) => { const p = mrk(a), q = mrk(b); g5 += em(p[0] + 2, p[1] + 1.5, '🛢️', 6.5) + egriOk(p[0], p[1] + 2, q[0], q[1] - 2, '#92400e', -6); });
+        const kablo = [[3, 10], [8, 17]], yag = [[11, 2], [16, 4]];
+        kablo.forEach(([a, b]) => { const p = mrk(a), q = mrk(b); g5 += em(p[0] + 3.4, p[1] + 2.6, '🔌', 5.4) + egriOk(p[0] - 1.5, p[1] - 1, q[0] - 1.5, q[1] + 3, '#7c3aed', 0); });
+        yag.forEach(([a, b]) => { const p = mrk(a), q = mrk(b); g5 += em(p[0] + 3.4, p[1] + 2.6, '🛢️', 5.4) + egriOk(p[0] - 1.5, p[1] + 1, q[0] - 1.5, q[1] - 2, '#92400e', 0); });
         { const p = mrk(1); g5 += C.robot(p[0] + 2, p[1] + 1.5, 7, {}); const q = mrk(18); g5 += C.ikon('kupa', q[0] + 1.5, q[1] + 1.4, 7.5); }
         g5 += `<rect x="85" y="3" width="84" height="38" rx="3" fill="#f8fafc" stroke="#e2e8f0" stroke-width=".5"/>` + yz(127, 9, 'Kurallar', { boy: 3 })
           + em(91, 16, '🔌', 6) + yz(96, 17, 'Kablo: okla yukarı çık.', { boy: 2.6, hiza: 'start' }) + em(91, 24, '🛢️', 6) + yz(96, 25, 'Yağ: okla aşağı kay.', { boy: 2.6, hiza: 'start' })
@@ -108,14 +108,14 @@ module.exports = {
         return [
           B(3, 'Pil Yolu: pulları kes. Sırayla 1 ya da 2 kare git; pile ilk varan kazanır!', 'sayma · sıra bekleme', g3, 'Makası bir büyük kullansın. Zar yerine parmakla 1 ya da 2 gösterin; kareleri yüksek sesle sayarak ilerleyin.'),
           B(4, 'Kupa Yolu: zar at, kareleri say. Pile gelirsen 2 kare ilerle, suya gelirsen 1 kare geri git.', 'sayma · kural', g4, 'Piyon olarak düğme ya da bozuk para kullanın. Saymayı parmağıyla kare kare yapsın; kuralları her turda hatırlatın.'),
-          B(5, 'Kablo ve Yağ: zar at. Kabloya gelirsen okla yukarı çık, yağa gelirsen okla aşağı kay.', 'sayma · kural takibi', g5, 'Piyon olarak düğme kullanın. 4 ve 8 kabloyla 9 ve 15\'e çıkar; 14 ve 17 yağla 5 ve 11\'e kayar. Sayıları birlikte okuyun.'),
-          B(6, 'Kart Çek, Yürü: kartları kes ve ters koy. Çektiğin kartın yönünde yürü; sandığa ilk sen var!', 'kodlama · strateji', g6, 'Makası bir büyük kullansın. Kartlar harita gibi: İLERİ (yukarı), GERİ (aşağı). Taşa çarpacaksa o tur beklenir.')
+          B(5, 'Kablo ve Yağ: zar at. Kabloya gelirsen okla yukarı çık, yağa gelirsen okla aşağı kay.', 'sayma · kural takibi', g5, 'Piyon olarak düğme kullanın. 3 ve 8 kabloyla 10 ve 17\'ye çıkar; 11 ve 16 yağla 2 ve 4\'e kayar. Sayıları birlikte okuyun.'),
+          B(6, 'Kart Çek, Yürü: kartları kes, ters koy. Çektiğin kartın yönünde yürü; sandığa ilk var!', 'kodlama · strateji', g6, 'Makası bir büyük kullansın. Kartlar harita gibi: İLERİ (yukarı), GERİ (aşağı). Taşa çarpacaksa o tur beklenir.')
         ];
       }
     },
     /* ---------------- 3 · Hafıza Kartları ---------------- */
     {
-      baslik: 'Hafıza Kartları', emoji: '🧠', kisa: 'kes, kapat, eşini bul', alt: 'Kartları kesin, ters çevirip karıştırın; sırayla iki kart açıp eşini bulun.',
+      baslik: 'Hafıza Kartları', emoji: '🧠', kisa: 'kes, eşini bul', alt: 'Kartları kesin, ters çevirip karıştırın; sırayla iki kart açıp eşini bulun.',
       olustur() {
         /* 3 yaş: 2 çift */
         const r3 = ['robi', 'pil', 'pil', 'robi'];
@@ -145,7 +145,7 @@ module.exports = {
     },
     /* ---------------- 4 · Görev Çarkı ---------------- */
     {
-      baslik: 'Görev Çarkı', emoji: '🎡', kisa: 'çarkı çevir, görevi yap', alt: 'Kalem ve ataçla çark yapılır: ataç döner, durduğu dilimdeki görevi yaparız.',
+      baslik: 'Görev Çarkı', emoji: '🎡', kisa: 'çevir, görevi yap', alt: 'Kalem ve ataçla çark yapılır: ataç döner, durduğu dilimdeki görevi yaparız.',
       olustur() {
         const atac = (x, y) => em(x, y, '📎', 8) + em(x + 10, y, '✏️', 8);
         /* 3 yaş */
@@ -155,7 +155,7 @@ module.exports = {
           + yz(140, 10, 'Yaptıkça boya:', { boy: 2.8, renk: '#475569' }) + [0, 1, 2, 3].map(i => yildizBos(122 + i * 12, 22, 10)).join('');
         /* 4 yaş: ok çarkı */
         const d4 = ['I', 'S', 'G', 'L'];
-        let g4 = cark(32, 22, 20, 4, (i, x, y) => C.okKart(d4[i], x - 5.5, y - 7, 11, { boya: true }), { ic: .52 })
+        let g4 = cark(32, 22, 20, 4, (i, x, y) => C.okKart(d4[i], x - 6.5, y - 6.5, 13, { boya: true, yazisiz: true }), { ic: .52 })
           + atac(64, 10) + yz(60, 22, 'Çarkta çıkan okun yönünde', { boy: 2.8, hiza: 'start' }) + yz(60, 27, 'bir adım at.', { boy: 2.8, hiza: 'start' })
           + yz(60, 36, 'Dilimleri kartın rengine boya.', { boy: 2.6, hiza: 'start', renk: '#64748b' }) + em(140, 20, '🧒', 16) + em(158, 10, '👣', 8);
         /* 5 yaş: yön çarkı + sayı çarkı + ızgara */
@@ -166,10 +166,10 @@ module.exports = {
           + yz(134, 10, 'Topladığım', { boy: 2.8, hiza: 'start' }) + yz(134, 15, 'yıldızlar:', { boy: 2.8, hiza: 'start' }) + [0, 1, 2].map(i => yildizBos(139 + i * 10, 26, 8.5)).join('');
         /* 6 yaş: görev meydan okuma çarkı */
         const d6 = [['✏️', 'kod yaz'], ['🔎', 'hata bul'], ['🪨', 'engel koy'], ['🔔', 'olay seç'], ['🔢', 'yolu say'], ['▶️', 'BAŞLAT de']];
-        let g6 = cark(24, 22, 20.5, 6, (i, x, y) => em(x, y - 2, d6[i][0], 6.4) + etiket(x, y + 4.2, d6[i][1], '#0f172a', 2.4), { ic: .62 })
+        let g6 = cark(24, 22, 20.5, 6, (i, x, y) => em(x, y, d6[i][0], 8), { ic: .6 })
           + atac(54, 10) + yz(50, 22, 'Çevir, görevi', { boy: 2.8, hiza: 'start' }) + yz(50, 27, 'arkadaşınla yap.', { boy: 2.8, hiza: 'start' })
           + `<rect x="96" y="3" width="73" height="38" rx="3" fill="#f8fafc" stroke="#e2e8f0" stroke-width=".5"/>` + yz(132.5, 9, 'Bitirdiğim görevler', { boy: 2.9 })
-          + d6.map((d, i) => { const x = 100 + (i % 2) * 35, y = 13 + Math.floor(i / 2) * 9.5; return `<rect x="${x}" y="${y}" width="6.5" height="6.5" rx="1.2" fill="#fff" stroke="#94a3b8" stroke-width=".5"/>` + yz(x + 8.5, y + 4.9, d[1], { boy: 2.6, hiza: 'start' }); }).join('');
+          + d6.map((d, i) => { const x = 100 + (i % 2) * 35, y = 13 + Math.floor(i / 2) * 9.5; return `<rect x="${x}" y="${y}" width="6.5" height="6.5" rx="1.2" fill="#fff" stroke="#94a3b8" stroke-width=".5"/>` + em(x + 11, y + 3.3, d[0], 5.6) + yz(x + 15, y + 4.9, d[1], { boy: 2.6, hiza: 'start' }); }).join('');
         return [
           B(3, 'Çarkı çevir! Ataç hangi resimde durursa o hareketi yap. Yaptıkça bir yıldız boya.', 'oyun · beden', g3, 'Kalemin ucunu çarkın ortasına, ataçı kaleme takın; ataçı fiskeyle çevirin. Sırayla oynayın, sıra beklemeyi konuşun.'),
           B(4, 'Ok çarkını kartların rengine boya. Çevir; çıkan okun yönünde bir adım at.', 'yön · beden', g4, 'Yeşil İLERİ (yukarı) = öne, kırmızı GERİ (aşağı) = arkaya, mavi SAĞ, sarı SOL. Adımı atarken yönü yüksek sesle söylesin.'),
@@ -180,7 +180,7 @@ module.exports = {
     },
     /* ---------------- 5 · Oyun Albümüm ---------------- */
     {
-      baslik: 'Oyun Albümüm', emoji: '📒', kisa: 'oynadıklarını kaydet', alt: 'Hafta boyunca oynadığımız oyunları albüme kaydediyor, nasıl hissettiğimizi konuşuyoruz.',
+      baslik: 'Oyun Albümüm', emoji: '📒', kisa: 'oyunlarını kaydet', alt: 'Hafta boyunca oynadığımız oyunları albüme kaydediyor, nasıl hissettiğimizi konuşuyoruz.',
       olustur() {
         const polaroid = (x, y, w, h, yazi, aci) => `<g transform="rotate(${aci || 0} ${C.f(x + w / 2)} ${C.f(y + h / 2)})"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1" fill="#fff" stroke="#94a3b8" stroke-width=".5"/><rect x="${x + 3}" y="${y + 3}" width="${w - 6}" height="${h - 11}" fill="#f8fafc" stroke="#cbd5e1" stroke-width=".4" stroke-dasharray="1.2 .8"/>` + yz(x + w / 2, y + h - 2.8, yazi, { boy: 2.8, renk: '#475569' }) + `<rect x="${C.f(x + w / 2 - 6)}" y="${C.f(y - 2)}" width="12" height="4" fill="#fde68a" opacity=".85"/></g>`;
         /* 3 yaş */
@@ -194,8 +194,8 @@ module.exports = {
         [['🎲', 'masa oyunu'], ['🧠', 'hafıza kartları'], ['🎡', 'görev çarkı']].forEach((o, i) => { const y = 9 + i * 11.4; g5 += `<line x1="4" y1="${y}" x2="168" y2="${y}" stroke="#e2e8f0" stroke-width=".4"/>` + em(10, y + 5.7, o[0], 6.6) + yz(16, y + 6.8, o[1], { boy: 2.7, hiza: 'start' }) + bosKutu(56, y + 1.6, 68, 8.2) + bosKutu(134, y + 1.6, 32, 8.2); });
         /* 6 yaş: kendi oyunum */
         let g6 = yz(4, 6, 'Oyunumun adı:', { boy: 2.8, hiza: 'start' }) + cizgi(30, 6.5, 50) + C.kutu(4, 10, 58, 31, { kesik: 1.2 }) + etiket(33, 38.5, 'oyun tahtam', '#94a3b8', 2.5)
-          + [1, 2, 3].map(n => { const x = 68 + (n - 1) * 26; return bosKutu(x, 10, 23, 23) + etiket(x + 11.5, 38, n + '. kural', '#64748b', 2.6); }).join('')
-          + yz(150, 13, 'Kaç kişi?', { boy: 2.8 }) + [2, 3, 4].map((n, i) => `<circle cx="${140 + i * 10}" cy="22" r="4" fill="#fff" stroke="#94a3b8" stroke-width=".5"/>` + yz(140 + i * 10, 23.4, String(n), { boy: 3.2 })).join('') + C.robot(150, 35, 10, {});
+          + [1, 2, 3].map(n => { const x = 67 + (n - 1) * 24.5; return bosKutu(x, 10, 21, 23) + etiket(x + 10.5, 38, n + '. kural', '#64748b', 2.6); }).join('')
+          + yz(156, 13, 'Kaç kişi?', { boy: 2.8 }) + [2, 3, 4].map((n, i) => `<circle cx="${147 + i * 9}" cy="21" r="3.7" fill="#fff" stroke="#94a3b8" stroke-width=".5"/>` + yz(147 + i * 9, 22.4, String(n), { boy: 3.2 })).join('') + C.robot(156, 34, 10, {});
         return [
           B(3, 'Oyun albümün! Çerçevelere okulda ve evde oyun oynarken kendini çiz.', 'anlatma · çizim', g3, 'Çizdiğini anlatsın, siz kısa bir not yazın. Çizimin "güzel" olması değil, anlatması önemlidir.'),
           B(4, 'Bu hafta hangi oyunları oynadın? Her oyunda nasıl hissettiysen o yüzü boya.', 'duygu · değerlendirme', g4, 'Oynamadığı oyunu boş bırakabilir. "Neden üzüldün, ne olsa daha iyi olurdu?" diye konuşun; kaybetmek de oyunun parçası.'),

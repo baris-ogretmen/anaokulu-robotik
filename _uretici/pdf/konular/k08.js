@@ -47,12 +47,12 @@ function yuz(x, y, r, tip) {
 const yuzler = (x, y, r, ara) => yuz(x, y, r, 'gul') + yuz(x + ara, y, r, 'orta') + yuz(x + 2 * ara, y, r, 'dus');
 const cizgi = (x, y, w) => `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x + w)}" y2="${f(y)}" stroke="#cbd5e1" stroke-width=".4" stroke-dasharray="1.4 1"/>`;
 function balon(x, y, w, h, kx, ky) {
-  return `<path d="M${f(x + 4)},${f(y)} H${f(x + w - 4)} Q${f(x + w)},${f(y)} ${f(x + w)},${f(y + 4)} V${f(y + h - 4)} Q${f(x + w)},${f(y + h)} ${f(x + w - 4)},${f(y + h)} H${f(x + 14)} L${f(kx)},${f(ky)} L${f(x + 7)},${f(y + h)} H${f(x + 4)} Q${f(x)},${f(y + h)} ${f(x)},${f(y + h - 4)} V${f(y + 4)} Q${f(x)},${f(y)} ${f(x + 4)},${f(y)}Z" fill="#fff" stroke="${kz}" stroke-width=".6" stroke-linejoin="round"/>`;
+  return `<path d="M${f(x + 4)},${f(y)} H${f(x + w - 4)} Q${f(x + w)},${f(y)} ${f(x + w)},${f(y + 4)} V${f(y + h - 4)} Q${f(x + w)},${f(y + h)} ${f(x + w - 4)},${f(y + h)} H${f(x + 4)} Q${f(x)},${f(y + h)} ${f(x)},${f(y + h - 4)} V${f(ky + 3)} L${f(kx)},${f(ky)} L${f(x)},${f(ky - 3)} V${f(y + 4)} Q${f(x)},${f(y)} ${f(x + 4)},${f(y)}Z" fill="#fff" stroke="${kz}" stroke-width=".6" stroke-linejoin="round"/>`;
 }
 function dugmeK(x, y, r, yon) { return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="#fff" stroke="${kz}" stroke-width=".6"/>` + okK(x, y, r * 1.3, yon); }
 
 module.exports = {
-  kopru: 'İleri, geri ve dönüşleri öğrendik → bugün dört yönü oyunlarla tekrar edip rozetimizi alıyoruz → sırada robotun düğmeleri var.',
+  kopru: 'İleri, geri ve dönüşleri öğrendik → bugün dört yönü oyunla tekrar edip rozet alıyoruz → sırada düğmeler var.',
   sayfalar: [
     /* ---------- S2 · Rozetimi Tasarlıyorum ---------- */
     { baslik: 'Rozetimi Tasarlıyorum', emoji: '🏅', kisa: 'boya, tasarla', alt: 'Dört yönü öğrendin, artık bir Yön Ustasısın! Rozetini kendin hazırla',
@@ -68,7 +68,7 @@ module.exports = {
         g4 += C.kutu(141, 3, 28, 38, { dolgu: '#f8fafc', cizgi: '#e2e8f0' }) + T(155, 7.6, 'renkler', 2.5, '#64748b') + ['I', 'G', 'S'].map((c, i) => C.okKart(c, 149.5 + 0, 9.5 + i * 10.4, 7.6, { yazisiz: true }) + T(160, 14.2 + i * 10.4, '', 2)).join('');
         /* 5 yaş */
         let g5 = rozet(30, 22, 19, {});
-        g5 += okK(30, 8.5, 8, 'I') + okK(43.5, 22, 8, 'S') + okK(30, 35.5, 8, 'G') + okK(16.5, 22, 8, 'L') + `<circle cx="30" cy="22" r="8" fill="#fff" stroke="#94a3b8" stroke-width=".4" stroke-dasharray="1.2 .8"/>`;
+        g5 += okK(30, 12, 6.6, 'I') + okK(40, 22, 6.6, 'S') + okK(30, 32, 6.6, 'G') + okK(20, 22, 6.6, 'L') + `<circle cx="30" cy="22" r="5.2" fill="#fff" stroke="#94a3b8" stroke-width=".4" stroke-dasharray="1.2 .8"/>`;
         g5 += kartlar(['I', 'G', 'S', 'L'], 64, 4, 11, 4) + T(93, 27, 'Okları kartlardaki renge boya.', 2.9, '#475569') + T(93, 32.5, 'Ortadaki yuvarlağa kendi resmini çiz.', 2.9, '#475569');
         g5 += T(126, 41, 'Adım:', 3, kz, { hiza: 'start' }) + cizgi(137, 41.4, 32);
         /* 6 yaş: rozet şifresi */
@@ -80,7 +80,7 @@ module.exports = {
         g6 += T(58, 38, 'Arkadaşın şifreni çözdü mü?', 2.9, '#475569', { hiza: 'start' }) + em(140, 37, '👍', 6.5) + yuvarlak(140, 37, 4.5) + em(152, 37, '👎', 6.5) + yuvarlak(152, 37, 4.5);
         return [
           B(3, 'Yön Ustası rozetini boya! Ortadaki Robi\'ye ve yıldızlara en sevdiğin renkleri ver.', 'boyama · ince motor', g3, 'Boyadıktan sonra rozeti keserek kazağına iliştirebilirsiniz (makası bir büyük kullansın). Bu dönem öğrendiklerini konuşun.'),
-          B(4, 'Kurdelelerdeki okları doğru renge boya: İLERİ yeşil, GERİ kırmızı, SAĞ mavi.', 'renk-yön · eşleme', g4, 'Cevap: yukarı ok yeşil (İLERİ, yukarı), aşağı ok kırmızı (GERİ, aşağı), sağa ok mavi (SAĞ). Kenardaki kartlar ipucudur.'),
+          B(4, 'Kurdelelerdeki okları doğru renge boya: yukarı ok yeşil, aşağı ok kırmızı, sağa ok mavi.', 'renk-yön · eşleme', g4, 'Cevap: yukarı ok yeşil (İLERİ, yukarı), aşağı ok kırmızı (GERİ, aşağı), sağa ok mavi (SAĞ). Kenardaki kartlar ipucudur.'),
           B(5, 'Rozetin dört okunu Tale-Bot renklerine boya, ortaya kendi resmini çiz, adını yazdır.', 'dört yön · tasarım', g5, 'Yukarı ok yeşil (İLERİ, yukarı), aşağı ok kırmızı (GERİ, aşağı), sağa ok mavi, sola ok sarı. Adını birlikte yazın.'),
           B(6, 'Rozetine bir şifre koy: Robi\'yi yıldıza götüren 6 kartı çiz. Arkadaşın çözsün!', 'kodlama · üretme', g6, 'Örnek: İLERİ (yukarı) 3 kez, SAĞ 3 kez. Sıra değişebilir (ör. SAĞ, İLERİ, SAĞ…); yıldıza 6 kartta varıyorsa doğrudur.')
         ];
@@ -92,7 +92,7 @@ module.exports = {
         let g3 = durak(2, 82, 1) + C.okKart('I', 14, 14, 13) + C.robot(56, 33, 13, {}) + C.kesik('M56,25 L56,14', { kalin: 1.4 }) + C.basla(56, 25, 1.5) + em(56, 9.5, '🍎', 8);
         g3 += durak(88, 82, 2) + C.okKart('G', 100, 14, 13) + C.robot(142, 11, 13, {}) + C.kesik('M142,19 L142,30', { kalin: 1.4 }) + C.basla(142, 19, 1.5) + em(142, 35, '⚽', 8);
         /* 4 yaş */
-        let g4 = durak(2, 54, 1) + C.robot(10, 16, 9, {}) + T(17, 17.2, '→', 3.6, '#94a3b8') + em(25, 16, '🍓', 6.5) + kartlar(['I', 'G', 'S'], 32, 9.5, 6.5, 1) + ['I', 'G', 'S'].map((c, i) => yuvarlak(35.25 + i * 7.5, 13.7, 4.6)).join('') + T(29, 34, 'Sağa götüren kartı', 2.5, '#64748b') + T(29, 37.6, 'yuvarlak içine al', 2.5, '#64748b');
+        let g4 = durak(2, 54, 1) + C.robot(18, 14, 9, {}) + T(26, 15.2, '→', 3.6, '#94a3b8') + em(34, 14, '🍓', 6.5) + kartlar(['I', 'G', 'S'], 9, 21, 7.4, 6) + ['I', 'G', 'S'].map((c, i) => yuvarlak(12.7 + i * 13.4, 25.7, 5.6)).join('') + T(29, 34, 'Sağa götüren kartı', 2.5, '#64748b') + T(29, 37.6, 'yuvarlak içine al', 2.5, '#64748b');
         const s2 = son([0, 2], ['I', 'I']);
         g4 += durak(59, 54, 2) + C.izgara({ x: 66, y: 9, sut: 1, sat: 3, hucre: 10, robot: { x: 0, y: 2 } }) + kartlar(['I', 'I'], 82, 14, 8, 1.5) + T(98, 35, 'Durduğu yere X', 2.5, '#64748b');
         g4 += durak(116, 54, 3) + C.izgara({ x: 120, y: 11, sut: 4, sat: 1, hucre: 10, robot: { x: 0, y: 0 } }) + em(155, 16, '🧀', 7) + T(140, 29, 'Kaç kare gider?', 2.5, '#64748b') + sayiKutu(140, 36, 6.5);
@@ -114,13 +114,13 @@ module.exports = {
         return [
           B(3, 'İki durak var! Kartı oku, Robi\'nin yolunun üzerinden geç. Bitirince yıldızı boya.', 'yön · ince motor', g3, '1. durak: İLERİ (yukarı) ile elmaya, 2. durak: GERİ (aşağı) ile topa gidilir. Her durakta yıldızı boyayıp kutlayın.'),
           B(4, 'Üç durağı sırayla bitir. Her durağı bitirince köşedeki yıldızı boya.', 'karma görev · yön', g4, `1: SAĞ kartı (mavi) · 2: Robi ${3 - s2[1]}. kareye, yani en üste çıkar · 3: 3 kare. İLERİ (yukarı) kartı yukarı götürür.`),
-          B(5, 'Üç durak: kodu oku, eksik kartı bul, dönen Robi\'nin gözlerini çiz. Yıldızları boya!', 'karma görev · kod', g5, `1: Robi soldan ${s51[0] + 1}. sütun en üst sırada durur (İLERİ yukarı) · 2: eksik kart SAĞ · 3: SOL dönüşten sonra Robi ${SAYFA_YON[d53]} bakar.`),
-          B(6, 'Üç zor durak: kodu yaz, yanlış kartı bul, iki dönüşü çöz. Her durakta yıldızını kazan!', 'karma görev · hata ayıklama', g6, `1: ${adlar(k61)} · 2: GERİ (aşağı) yanlış, yerine İLERİ · 3: SAĞ, SAĞ ile Robi sağdan ${SAYFA_YON[d63]} döner.`)
+          B(5, 'Üç durak: kodu oku, eksik kartı bul, dönen Robi\'nin gözlerini çiz. Yıldızları boya!', 'karma görev · kod', g5, `1: Robi soldan ${s51[0] + 1}., alttan ${3 - s51[1]}. karede durur (İLERİ yukarı) · 2: eksik kart SAĞ · 3: SOL dönüşten sonra Robi ${SAYFA_YON[d53]} bakar.`),
+          B(6, 'Üç zor durak: kodu yaz, yanlış kartı bul, iki dönüşü çöz. Yıldızlarını kazan!', 'karma görev · hata ayıklama', g6, `1: ${adlar(k61)} · 2: GERİ (aşağı) yanlış, yerine İLERİ · 3: SAĞ, SAĞ ile Robi sağdan ${SAYFA_YON[d63]} döner.`)
         ];
       } },
     /* ---------- S4 · Yön Bingosu ---------- */
     { baslik: 'Yön Bingosu', emoji: '🎲', kisa: 'aileyle bingo', alt: 'Büyüğün yönü söylesin, sen kartında bul ve boya: bir sırayı dolduran "Bingo!" der',
-      olustur({ r }) {
+      olustur(k, { r }) {
         const hucre = (x, y, w, h) => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="#fff" stroke="#64748b" stroke-width=".4"/>`;
         const cagir = (yon, x, y, s) => C.kutu(x - 1.5, y - 1.5, s + 3, s * 1.28 + 3, { kesik: 1, dolgu: '#fff' }) + C.okKart(yon, x, y, s);
         /* 3 yaş */
@@ -141,12 +141,12 @@ module.exports = {
         const d6 = r.karistir(kombi);
         const yolResim = (cx, cy, k, a) => { const p = C.calistir([0, 0], k).map(q => [cx + q[0] * a, cy + q[1] * a]); const x0 = cx - (C.calistir([0, 0], k).reduce((s, q) => s + q[0], 0) / 3) * a, y0 = cy - (C.calistir([0, 0], k).reduce((s, q) => s + q[1], 0) / 3) * a; const pp = p.map(q => [q[0] - cx + x0, q[1] - cy + y0]); const u = pp[2], v = pp[1]; const ang = Math.atan2(u[1] - v[1], u[0] - v[0]) * 180 / Math.PI + 90; return `<path d="M${pp.map(q => f(q[0]) + ',' + f(q[1])).join(' L')}" fill="none" stroke="${kz}" stroke-width=".8" stroke-linejoin="round"/>` + C.basla(pp[0][0], pp[0][1], 1.3) + `<g transform="translate(${f(u[0])},${f(u[1])}) rotate(${f(ang)})"><path d="M0,-1.8 L1.6,1 L-1.6,1Z" fill="${kz}"/></g>`; };
         let g6 = ''; d6.forEach((k, i) => { const x = 4 + (i % 4) * 15, y = 2 + Math.floor(i / 4) * 13.3; g6 += hucre(x, y, 15, 13.3) + yolResim(x + 7.5, y + 6.65, k, 3.6); });
-        g6 += C.kutu(70, 3, 98, 38, { dolgu: '#f8fafc', cizgi: '#e2e8f0' }) + T(119, 9, 'Örnek: büyüğün "İLERİ, SAĞ" der', 2.8, '#475569') + yolResim(96, 24, ['I', 'S'], 7) + T(112, 25.5, '→', 4, '#94a3b8') + T(140, 22, 'yeşil noktadan', 2.6, '#64748b') + T(140, 26, 'önce yukarı,', 2.6, '#64748b') + T(140, 30, 'sonra sağa', 2.6, '#64748b') + T(119, 38.5, 'Bu kareyi boya!', 2.8, '#1e3a8a');
+        g6 += C.kutu(70, 3, 98, 38, { dolgu: '#f8fafc', cizgi: '#e2e8f0' }) + T(119, 9, 'Örnek: büyüğün "İLERİ, SAĞ" der', 2.8, '#475569') + yolResim(96, 24, ['I', 'S'], 7) + T(140, 22, 'yeşil noktadan', 2.6, '#64748b') + T(140, 26, 'önce yukarı,', 2.6, '#64748b') + T(140, 30, 'sonra sağa', 2.6, '#64748b') + T(119, 38.5, 'Bu kareyi boya!', 2.8, '#1e3a8a');
         const ilk = d6[0].map(c => AD[c]).join(', ');
         return [
-          B(3, 'Büyüğün "İLERİ!" ya da "GERİ!" desin. Söylenen oklardan birini boya. Hepsi dolunca: Bingo!', 'dinleme · yön', g3, 'Çağırma kartlarını kesin (makası bir büyük kullansın), ters koyup çekin. İLERİ (yukarı) yeşil, GERİ (aşağı) kırmızı boyanır.'),
-          B(4, 'Büyüğün kart çekip okusun. Kartındaki aynı oklardan birini boya. Bir sıra dolunca: Bingo!', 'dinleme · eşleme', g4, 'Kartları kesip ters çevirin, karıştırın (makası bir büyük kullansın). Çekilen kartı okuyun: İLERİ (yukarı), GERİ (aşağı), SAĞ.'),
-          B(5, 'Büyüğün yön adını okusun. Robi\'si o yöne giden bir kareyi boya. Bir sıra dolunca: Bingo!', 'söz-sembol · dinleme', g5, 'Kartlarda renk yok, çocuk okun yönüne bakmalı. İLERİ (yukarı) = yukarı ok, GERİ (aşağı) = aşağı ok. Kartları büyük kessin.'),
+          B(3, 'Büyüğün "Yukarı!" ya da "Aşağı!" desin. O oklardan birini boya. Hepsi dolunca: Bingo!', 'dinleme · yön', g3, 'Çağırma kartlarını kesin (makası bir büyük kullansın), ters koyup çekin. İLERİ (yukarı) yeşil, GERİ (aşağı) kırmızı boyanır.'),
+          B(4, 'Büyüğün kart çekip okusun; sen aynı oklardan birini boya. Bir sıra dolunca: Bingo!', 'dinleme · eşleme', g4, 'Kartları kesip ters çevirin, karıştırın (makası bir büyük kullansın). Çekilen kartı okuyun: İLERİ (yukarı), GERİ (aşağı), SAĞ.'),
+          B(5, 'Büyüğün yön adını okusun; Robi o yöne giden bir kareyi boya. Sıra dolunca: Bingo!', 'söz-sembol · dinleme', g5, 'Kartlarda renk yok, çocuk okun yönüne bakmalı. İLERİ (yukarı) = yukarı ok, GERİ (aşağı) = aşağı ok. Kartları büyük kessin.'),
           B(6, 'Büyüğün iki yön söylesin. O iki adımlı yolu bul, kareyi boya. Bir sıra dolunca: Bingo!', 'kod okuma · dinleme', g6, `İki yönü sırayla söyleyin (geri dönüş yok). Ör. "İLERİ (yukarı), SAĞ"; sol üst kare: ${ilk}. Her yol yeşil noktadan başlar.`)
         ];
       } },
@@ -164,14 +164,14 @@ module.exports = {
         let g5 = '';
         const kutu5 = (x, y, ikon, a, b) => C.kutu(x, y, 82, 19.5, { dolgu: '#fff', cizgi: '#e2e8f0', rx: 2 }) + ikon + T(x + 24, y + 8.4, a, 3, kz, { hiza: 'start' }) + T(x + 24, y + 13.4, b, 3, kz, { hiza: 'start' }) + yuzler(x + 56, y + 9.8, 4.6, 10.8);
         g5 += kutu5(2, 2, kartlar(['L', 'S'], 5, 4, 7.2, 1), 'SAĞ ile SOL\'u', 'ayırırım.');
-        g5 += kutu5(88, 2, ust(97, 11.8, 9, 'I') + T(105.5, 13, '→', 3, '#94a3b8') + ust(112, 11.8, 9, 'S'), 'Dönünce nereye', 'baktığını bilirim.');
+        g5 += kutu5(88, 2, ust(94, 11.8, 7.5, 'I') + T(99.5, 13, '→', 2.6, '#94a3b8') + ust(105, 11.8, 7.5, 'S'), 'Dönünce nereye', 'baktığını bilirim.');
         g5 += kutu5(2, 23, kartlar(['I', 'S', 'I'], 4, 26.5, 5.4, .6), 'Kodu okuyup', 'yolu çizerim.');
         g5 += kutu5(88, 23, em(97, 32.8, '🗣️', 7) + em(107, 32.8, '🧭', 6.5), 'Arkadaşıma', 'yol tarif ederim.');
         /* 6 yaş: beceri merdiveni */
         const bas = ['deniyorum', 'yapıyorum', 'anlatıyorum', 'öğretiyorum'];
-        let g6 = bas.map((b, i) => T(36, 39.5 - i * 8.2, b, 2.7, '#475569', { hiza: 'end' })).join('');
+        let g6 = bas.map((b, i) => T(36, 40.2 - i * 7.4, b, 2.7, '#475569', { hiza: 'end' })).join('');
         const sut6 = [[kartlar(['I', 'G'], 0, 0, 5, .8), 'yön kartları'], [ust(6, 3.5, 7.5, 'S'), 'dönüş'], [kartlar(['I', 'S', 'S'], -2, 0, 4.4, .5), 'kod yazma']];
-        sut6.forEach((s, i) => { const x = 42 + i * 23; g6 += `<g transform="translate(${x + 4},0.5)">${s[0]}</g>` + T(x + 10, 11.5, s[1], 2.5, '#64748b'); for (let k = 0; k < 4; k++) g6 += `<rect x="${x + 2}" y="${f(34.2 - k * 8.2)}" width="16" height="7.4" rx="1" fill="#fff" stroke="${kz}" stroke-width=".5"/>`; });
+        sut6.forEach((s, i) => { const x = 42 + i * 23; g6 += `<g transform="translate(${x + 4},0)">${s[0]}</g>` + T(x + 10, 11, s[1], 2.4, '#64748b'); for (let k = 0; k < 4; k++) g6 += `<rect x="${x + 2}" y="${f(35.6 - k * 7.4)}" width="16" height="6.8" rx="1" fill="#fff" stroke="${kz}" stroke-width=".5"/>`; });
         g6 += C.kutu(114, 3, 55, 38, { kesik: 1.1, dolgu: '#fff' }) + T(141.5, 9, 'Bir dahaki derste', 2.8, '#475569') + T(141.5, 13.5, 'denemek istediğim:', 2.8, '#475569') + cizgi(118, 23, 47) + cizgi(118, 31, 47) + cizgi(118, 39, 47);
         return [
           B(3, 'Bunları yapabiliyor musun? Her satırda sana uyan yüzü boya.', 'öz değerlendirme', g3, 'Gülen yüz: kolay, düz yüz: biraz zor, dalgalı ağız: henüz zor. Her cevap değerlidir; övgüyle karşılayın.'),
