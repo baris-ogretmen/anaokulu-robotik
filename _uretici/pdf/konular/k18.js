@@ -152,7 +152,7 @@ module.exports = {
         g6 += yz(110, 43, '', {});
         return [
           B(3, 'Arkadaşın iki yol çizdi. Parmağınla dene: bayrağa ulaşan yolun yıldızını boya.', 'deneme · ince motor', g3, 'Cevap: üstteki yol bayrağa ulaşır; alttaki ağaçta biter. "Alttaki yola ne önerirsin?" diye sorun: "Uzatalım!"'),
-          B(4, 'İki ekip kod yazdı. Robi her kodla bayrağa ulaşıyor mu? ✓ ya da ✗ yuvarlağını boya.', 'kod deneme · kontrol', g4, 'Cevap: 1. ekip (İLERİ (yukarı), SAĞ, SAĞ) ✓ ulaşır; 2. ekip (SAĞ, İLERİ, İLERİ) ✗ ulaşmaz, bir kare solda kalır.'),
+          B(4, 'İki ekip kod yazdı. Robi her kodla bayrağa ulaşıyor mu? ✓ ya da ✗ yuvarlağını boya.', 'kod deneme · kontrol', g4, 'Cevap: 1. ekip (İLERİ (yukarı), SAĞ, SAĞ) ✓ ulaşır; 2. ekip (SAĞ, İLERİ, İLERİ) ✗ ulaşmaz, bayrağın sol üst çaprazında kalır.'),
           B(5, 'Robi taşa çarpıyor! Çarptığı kartı yuvarlak içine al; kendi önerini yaz.', 'hata bulma · öneri', g5, 'Cevap: BAŞLAT\'tan sonraki 3. kart (İLERİ) taşa çarpar. Öneri: İLERİ, İLERİ (yukarı), SAĞ, SAĞ, SAĞ. Öneriyi nazikçe sunsun.'),
           B(6, 'İkisi de hediyeye varıyor. Kısa koda yıldız ver; uzunda 2 gereksiz kartı X yap.', 'karşılaştırma · iyileştirme', g6, 'Cevap: 1. ekip 6 kart, 2. ekip 8 kart; yıldız 1. ekibe. 2. ekipte GERİ (aşağı) ve son İLERİ (yukarı) gereksiz.')
         ];

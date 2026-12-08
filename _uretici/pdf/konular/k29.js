@@ -39,7 +39,7 @@ module.exports = {
         // 3 yaş: iki robot, iki iş; kesik yollar çapraz
         let g3 = supurge(30, 9.5, 18) + etk(30, 21.5, 'süpürge robotu') + em(30, 32, '🦾', 11) + etk(30, 41.5, 'robot kol');
         g3 += Z.kesEgri(44, 12, 124, 32, 1.4) + C.basla(44, 12, 1.7) + Z.kesEgri(44, 32, 124, 12, 1.4) + C.basla(44, 32, 1.7);
-        g3 += em(140, 12, '🧹', 11) + etk(140, 21.5, 'yeri süpürür') + em(140, 32, '🚗', 11) + etk(140, 41.5, 'araba yapar');
+        g3 += em(140, 12, '🚗', 11) + etk(140, 21.5, 'araba yapar') + em(140, 32, '🧹', 11) + etk(140, 41.5, 'yeri süpürür');
         // 4 yaş: üç robot → üç iş (çocuk çizer)
         const sol4 = [s => supurge(26, s - 1.2, 13), s => otoKapi(26, s, 11.5), s => kargo(26, s + .6, 12)], ad4 = ['süpürge robotu', 'otomatik kapı', 'kargo robotu'];
         const sag4 = [['📦', 'paketi getirir'], ['🧹', 'yeri süpürür'], ['🚶', 'kendi açılır, geçeriz']];
