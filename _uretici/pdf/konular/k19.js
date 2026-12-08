@@ -114,7 +114,7 @@ module.exports = {
         g6 += yz(75, 7, 'Benim ayna dansım:', { boy: 2.8, hiza: 'start', renk: '#1e3a8a' }) + bosKart(5, 75, 9.5, 11, 1.3) + C.robot(34, 36, 10, {}) + C.robot(104, 36, 10, {}) + yz(52, 37.5, '↔', { boy: 5, renk: '#94a3b8' });
         g6 += cerceve(141, 6, 27, 32) + yz(154.5, 13, 'SAĞ ↔ SOL', { boy: 2.7, renk: '#1e3a8a' }) + yz(154.5, 21, 'değişir', { boy: 2.5, renk: '#64748b' }) + yz(154.5, 29, 'İLERİ, GERİ', { boy: 2.5, renk: '#1e3a8a' }) + yz(154.5, 34, 'aynı kalır', { boy: 2.5, renk: '#64748b' });
         return [
-          B(3, 'Dans kartlarını doğru renge boya: İLERİ (yukarı) yeşil, SAĞ mavi. Sonra kartlara bakıp dans et!', 'renk · beden', g3, 'İLERİ kartında bir adım öne, SAĞ kartında bir adım sağa. Müzik açıp birlikte "robot dansı" yapın.'),
+          B(3, 'Dans kartlarını doğru renge boya: İLERİ (yukarı) yeşil, SAĞ mavi. Sonra kartlara bakıp dans et!', 'renk · beden', g3, 'İLERİ (yukarı) kartında bir adım öne, SAĞ kartında bir adım sağa. Müzik açıp birlikte "robot dansı" yapın.'),
           B(4, 'Kendi dansını yap: soldaki kartlardan seç, 3 boş karta ok çiz. Sonra ailene oynat!', 'kod yazma · beden', g4, 'Her kod doğrudur. Çocuk kodunu okusun, siz robot olun; sonra yer değiştirin. İLERİ yukarı (öne), GERİ aşağı (geriye).'),
           B(5, 'Robi dans pistinde: BAŞLAT\'tan sonra kartları sırayla uygula. Dans bitince durduğu kareye X koy.', 'kod okuma · takip', g5, 'Kod: İLERİ (yukarı), SAĞ, GERİ (aşağı), GERİ, SOL. Robi başladığı karenin hemen altında durur.'),
           B(6, 'Ayna dansı: arkadaşın SAĞ yaparsa sen SOL yaparsın. Arkadaşının dansının ayna kodunu yaz.', 'dönüştürme · simetri', g6, 'Cevap: SOL, İLERİ (yukarı), SOL, GERİ (aşağı), SAĞ. Karşılıklı durup deneyin: ayna gibi görünüyor mu?')

@@ -30,7 +30,7 @@ function kalpK(x, y, s) { const k = s / 20; return `<path transform="translate($
 function tik(x, y, s) { return C.kutu(x - s / 2, y - s / 2, s, s, { kesik: .9 }); }
 
 module.exports = {
-  kopru: 'Robotlar söyleneni yapan, insanlara yardım eden makinelerdir → bu hafta robotları ve Robi\'yi tanıyoruz → yıl boyunca robota adım adım komut vermeyi öğreneceğiz.',
+  kopru: 'Robot, söyleneni yapan yardımcı bir makinedir → bu hafta robotları ve Robi\'yi tanıyoruz → yıl boyunca robota adım adım komut vereceğiz.',
   sayfalar: [
     /* 1 · Robotlar Nerede Yardım Eder? */
     {
