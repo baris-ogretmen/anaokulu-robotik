@@ -106,6 +106,7 @@
   w.AR_KUR = kurPencere;
 
   function banner() {
+    if (/[?&]onizle=1/.test(location.search)) return; // Sürüm 17: yönetici önizlemesinde uygulama şeridi yok
     if (tek || d.querySelector('.ar-ban')) return;
     var gec = ls('ar_ban_sonra'); if (gec && Date.now() - gec < 3 * 864e5) return;
     var kap = d.querySelector('#app .w'); if (!kap) return;
@@ -238,7 +239,7 @@
 
   w.addEventListener('ar-ciz', function (ev) {
     durum = ev.detail; banner(); nav(); hakkimda(); kontrol(); aktif(); bildirimKart(); videoKart();
-    var o = durum && durum.ok; if (o && !w.AR_ANAHTAR) try { localStorage.setItem('ar_okul', o); } catch (x) { }
+    var o = durum && durum.ok; if (o && !w.AR_ANAHTAR && !/[?&]onizle=1/.test(location.search)) try { localStorage.setItem('ar_okul', o); } catch (x) { }
   });
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', acilis); else acilis();
 })();

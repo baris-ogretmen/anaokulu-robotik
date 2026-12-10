@@ -1,7 +1,7 @@
 /* Anaokulu Robotik ve Kodlama · çevrimdışı önbellek (Sürüm 4)
    Sayfa/kod: önce internet (güncel kalsın), yoksa önbellek. Resim: önce önbellek, PDF: önce internet. Firestore'a dokunulmaz. */
-const ONBELLEK='ar-v17';
-const TEMEL=['stil.css?v=4','ortak.js?v=16','okul.js?v=13','uygulama.js?v=13','kasa.js?v=10','stil.css?v=5','mudire.html','tugcem.html','melisa.html','ornek.html','okul.html','img/tugcem.png','img/melisa.png','img/ornek.png','img/genel.png'];
+const ONBELLEK='ar-v18';
+const TEMEL=['stil.css?v=4','ortak.js?v=16','okul.js?v=14','uygulama.js?v=14','kasa.js?v=10','stil.css?v=5','mudire.html','tugcem.html','melisa.html','ornek.html','okul.html','img/tugcem.png','img/melisa.png','img/ornek.png','img/genel.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(ONBELLEK).then(c=>Promise.all(TEMEL.map(u=>c.add(u).catch(()=>null)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==ONBELLEK&&x!=='ar-video'&&x.startsWith('ar-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

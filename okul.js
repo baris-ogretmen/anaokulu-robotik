@@ -24,7 +24,8 @@ function ciz(bulut){
  const sec=hp||(liste.length?liste[liste.length-1]:0);
  const ekler=(bulut&&bulut.ekler&&bulut.ekler[ok])||{};
  const sira_no=n=>liste.indexOf(n)+1;
- let s=(O.ornek?'<div class="uyari" style="background:#faf5ff;border-color:#d8b4fe">🎈 Bu bir <b>örnek okul</b> sayfasıdır: Barış Öğretmen\'in sistemi veliler için nasıl göründüğünü gösterir.</div>':'')+`<div class="hero"><div class="ust">${O.logo?`<img src="${esc(O.logo)}" alt="${esc(O.ad)} amblemi">`:'<div style="font-size:64px">🏫</div>'}<div><h1>${esc(O.ad)}</h1><p>🤖 Robotik ve Kodlama · <b>Barış Öğretmen</b></p>${O.yer?`<p style="font-size:13px">📍 ${esc(O.yer)}</p>`:''}${dersSaatYazi(dersSaati(ok,bulut))?`<p style="font-size:13px">🗓️ Ders günümüz: <b>${esc(dersSaatYazi(dersSaati(ok,bulut)))}</b></p>`:''}</div></div>${renk}<div class="alt">${O.ig?`<a class="btn ig" href="https://instagram.com/${esc(O.ig)}" target="_blank" rel="noopener">📸 @${esc(O.ig)}</a>`:''}${O.web?`<a class="btn g" href="${esc(O.web)}" target="_blank" rel="noopener">${esc(O.webAd||'🌐 Okulun sitesi')}</a>`:''}<a class="btn y" href="#iletisim">💬 Barış Öğretmen</a></div></div>`;
+ const ONZ=P.get('onizle')==='1';/* Sürüm 17: yönetici önizlemesi */
+ let s=(ONZ?`<div class="uyari" style="background:#fff7ed;border-color:#fdba74;text-align:center;position:sticky;top:0;z-index:9">👁️ <b>Önizleme</b> · ${hp&&tahmini.has(hp)?'Bu ders henüz gönderilmedi. Gönderince veliler tam olarak böyle görecek.':'Velilerin gördüğü ekran.'}</div>`:'')+(O.ornek?'<div class="uyari" style="background:#faf5ff;border-color:#d8b4fe">🎈 Bu bir <b>örnek okul</b> sayfasıdır: Barış Öğretmen\'in sistemi veliler için nasıl göründüğünü gösterir.</div>':'')+`<div class="hero"><div class="ust">${O.logo?`<img src="${esc(O.logo)}" alt="${esc(O.ad)} amblemi">`:'<div style="font-size:64px">🏫</div>'}<div><h1>${esc(O.ad)}</h1><p>🤖 Robotik ve Kodlama · <b>Barış Öğretmen</b></p>${O.yer?`<p style="font-size:13px">📍 ${esc(O.yer)}</p>`:''}${dersSaatYazi(dersSaati(ok,bulut))?`<p style="font-size:13px">🗓️ Ders günümüz: <b>${esc(dersSaatYazi(dersSaati(ok,bulut)))}</b></p>`:''}</div></div>${renk}<div class="alt">${O.ig?`<a class="btn ig" href="https://instagram.com/${esc(O.ig)}" target="_blank" rel="noopener">📸 @${esc(O.ig)}</a>`:''}${O.web?`<a class="btn g" href="${esc(O.web)}" target="_blank" rel="noopener">${esc(O.webAd||'🌐 Okulun sitesi')}</a>`:''}<a class="btn y" href="#iletisim">💬 Barış Öğretmen</a></div></div>`;
  /* Sürüm 7: süreli duyurular */
  /* Sürüm 13: okunan duyuru "✓ Okudum" ile bu cihazdan kalkar (düzenlenirse yeniden görünür) · duyuruya bağlantı */
  const okK='ar_okundu_'+ok;let OKU=[];try{OKU=JSON.parse(localStorage.getItem(okK)||'[]')}catch(e){}
@@ -56,6 +57,7 @@ function ciz(bulut){
  s+=`<div class="alt-not">${esc(O.ad)} · Robotik ve Kodlama · Barış Öğretmen<br>Bu sayfada çocuk adı veya fotoğrafı yer almaz.</div>`;
  app.innerHTML='<div class="w">'+s+'</div>';
  /* Sürüm 4: uygulama katmanına (uygulama.js) durum bildir */
+ if(P.get('onizle')==='1')setTimeout(()=>{const e=document.getElementById('buhafta'),u=document.querySelector('.uyari');if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-(u?u.offsetHeight:0)-10)},250);
  window.AR_DURUM={ok,O,liste,yay,sec,hp,bulut:!!bulut,video:(bulut&&bulut.video)||{}};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
 }
 app.innerHTML='<div class="w"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:44px">🤖</div><p class="ip">Yükleniyor…</p></div></div>';

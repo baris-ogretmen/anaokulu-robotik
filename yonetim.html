@@ -49,7 +49,7 @@ textarea.f{min-height:170px;font-size:14px}
 <div class="mod" id="mod"><div class="ic" id="modIc"></div></div><div class="toast" id="toast"></div>
 <script src="ortak.js?v=16"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
 <script>
-const SURUM=13;
+const SURUM=17;
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('g');clearTimeout(t._z);t._z=setTimeout(()=>t.classList.remove('g'),2800)}
 const ANAHTAR='anaokulu_yonetim_v1';
@@ -357,4 +357,46 @@ duyuruDuzenle=function(i){const ok=S.okul,L=(S.duyuru[ok]||[]).slice(),d=L[i];co
 const _cListe=cListe;
 cListe=function(){_cListe();const ok=S.okul;document.querySelectorAll('#ic button[onclick^="notDuzenle("]').forEach(b=>{const n=+(b.getAttribute('onclick').match(/\d+/)||[0])[0];if(!n)return;const d=document.createElement('button');d.className='kbtn';d.style.cssText='background:#2563eb;color:#fff';d.textContent='✏️ Düzenle · bağlantı ekle';d.onclick=()=>dersPencere(n,false);b.parentNode.insertBefore(d,b);const ek=(S.ekler[ok]||{})[n]||[];if(ek.length){const o=b.closest('.hs').querySelector('.orta');const s=document.createElement('small');s.style.cssText='display:block;color:#1d4ed8';s.textContent='🔗 '+ek.map(x=>x.t).join(' · ');o.appendChild(s)}});
  const D=(S.duyuru||{})[ok]||[];document.querySelectorAll('#ic button[onclick^="duyuruDuzenle("]').forEach(b=>{const i=+(b.getAttribute('onclick').match(/\d+/)||[0])[0],d=D[i];if(d&&d.l&&d.l.length){const o=b.closest('.hs').querySelector('.orta');const s=document.createElement('small');s.style.cssText='display:block;color:#1d4ed8';s.textContent='🔗 '+d.l.map(x=>x.t).join(' · ');o.appendChild(s)}})};
-</script></body></html>
+</script>
+<script>/* ===== Sürüm 17: konunun içeriği · gönderilmeden önce velinin ekranı · Melisa/Tuğçem'e gidenler Örnek Anaokulu'nda da görünür ===== */
+const ORNEK_OK='ornek';
+function gercekOkullar(){return Object.keys(tumOkullar()).filter(k=>!(tumOkullar()[k]||{}).ornek)}
+function veliSrc(ok,n){return 'okul.html?o='+encodeURIComponent(ok)+'&h='+n+'&onizle=1&t='+Date.now()}
+function telefonHTML(id,ok,n){return `<div class="tel"><div class="telic"><iframe id="${id}" src="${veliSrc(ok,n)}" loading="lazy" title="Velinin ekranı"></iframe></div></div>`}
+function veliSekme(id,oklar,n,yazi){const T=tumOkullar();
+ return `<div class="vs"><div class="vsb">📱 <b>${yazi}</b></div><div class="vss">${oklar.map((k,i)=>`<button type="button" class="vst ${i?'':'ak'}" data-ok="${k}" onclick="veliGoster('${id}','${k}',${n},this)">${esc((T[k].ornek?'🎈 ':'🏫 ')+(T[k].kisa||T[k].ad))}</button>`).join('')}</div>${telefonHTML(id,oklar[0],n)}<p class="ip" style="margin:6px 0 0;text-align:center" id="${id}N">${esc(notYaz(oklar[0],n))}</p></div>`}
+function notYaz(ok,n){const T=tumOkullar()[ok],y=(S.yayin[ok]||{})[String(n)];return y?`${T.ad}: bu ders zaten gönderilmiş, veliler bunu görüyor.`:T.ornek?'Örnek Anaokulu: Melisa ya da Tuğçem\'e gönderdiğin her ders burada da görünür.':`${T.ad}: gönderirsen ${dersNo(ok,n)}. ders olarak böyle görünecek.`}
+function veliGoster(id,ok,n,b){const f=$('#'+id);if(f)f.src=veliSrc(ok,n);b.parentNode.querySelectorAll('.vst').forEach(x=>x.classList.toggle('ak',x===b));const nn=$('#'+id+'N');if(nn)nn.textContent=notYaz(ok,n)}
+/* 1) Program satırına dokun → konunun içeriği */
+function konuIcerik(n){const ok=S.okul,h=HAFTALAR[n-1],dc=DONEM[h.d],y=yayinda(ok,n),sp=pdfSayfa(n),R=gercekOkullar().concat([ORNEK_OK]);
+ const oy=(h.o||[]).filter(k=>OYUNLAR[k]).map(k=>`<a class="kbtn g" href="${esc(oyunLink(k))}" target="_blank" rel="noopener">${OYUNLAR[k][0]} ${esc(OYUNLAR[k][1])}</a>`).join(' ');
+ modAc(`<div style="background:linear-gradient(135deg,${dc[1]},#1d4ed8);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px"><small style="opacity:.9">Konu ${n} · ${h.d}. dönem: ${esc(dc[0])}</small><h2 style="margin:4px 0 0;color:#fff">${esc(h.ad)}</h2></div>
+ ${h.neden?`<p><b>💡 Neden?</b> ${esc(h.neden)}</p>`:''}<p><b>🧩 Derste:</b> ${esc(h.ne)}</p><p><b>🎯 Kazanım:</b> ${esc(h.kaz)}</p><p><b>🏠 Evde 5 dakika:</b> ${esc(h.ev)}</p>
+ ${oy?`<p style="margin-bottom:4px"><b>🎮 Oyunlar</b></p><div class="btnsira" style="margin-top:0">${oy}</div>`:''}
+ <h3 style="margin:14px 0 6px">📄 Kitapçık · 6 sayfa · her sayfada 3-4-5-6 yaş</h3>
+ <div class="onz6">${sp.map((x,i)=>`<a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,i+1)}" alt="" loading="lazy"><span>${i+1}. ${esc(x[0]+' '+x[1])}</span></a>`).join('')}</div>
+ <div class="btnsira"><a class="btn g" href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener">📄 Kitapçığı aç</a>${y?'':`<button class="btn y" onclick="modKapat();isledimSor(${n})">✅ İşledim · önizle ve gönder</button>`}</div>
+ ${veliSekme('vIc',[ok].concat(R.filter(k=>k!==ok)),n,y?'Velilerin gördüğü ekran':'Bu hafta gönderirsem veliler ne görür?')}
+ <div class="btnsira"><button class="btn g" onclick="modKapat()">Kapat</button></div>`);try{$('#modIc').scrollTop=0}catch(e){}}
+const _cPlan=cPlan;
+cPlan=function(){_cPlan();if(DUZENLE)return;document.querySelectorAll('#ic .hs').forEach(r=>{const no=r.querySelector('.no');const n=+((no&&no.getAttribute('title')||'').match(/\d+/)||[0])[0];if(!n)return;const o=r.querySelector('.orta');if(!o)return;o.style.cursor='pointer';o.title='İçeriği gör';o.onclick=()=>konuIcerik(n);const s=document.createElement('small');s.className='icgor';s.textContent='👁️ içeriği ve velinin ekranını gör';o.appendChild(s)})};
+/* 2) Önizleme penceresine velinin gerçek ekranı */
+const _dersPencere=dersPencere;
+dersPencere=function(n,yeni){_dersPencere(n,yeni);if(!yeni)return;const ok=S.okul,T=tumOkullar();const L=[ok];if(!T[ok].ornek)L.push(ORNEK_OK);
+ const d=document.createElement('div');d.innerHTML=veliSekme('vOn',L,n,'Gönderince velinin ekranı'+(T[ok].ornek?'':' · Örnek Anaokulu\'nda da görünür'));
+ const k=$('#skart');if(k)k.parentNode.insertBefore(d,k.nextSibling)};
+/* 3) Gerçek okula giden ders Örnek Anaokulu'na da gider (yalnız dersin kendisi; not ve bağlantılar okula özel kalır) */
+async function ornegeYansit(n,ts){if(!KULLANICI)return;const ok=S.okul;if(ok===ORNEK_OK||(tumOkullar()[ok]||{}).ornek)return;S.yayin[ORNEK_OK]=S.yayin[ORNEK_OK]||{};if(S.yayin[ORNEK_OK][String(n)])return;
+ const b=await bulutaYaz(['yayin',ORNEK_OK,String(n)],ts||Date.now());if(b){S.yayin[ORNEK_OK][String(n)]=ts||Date.now();kaydet();setTimeout(()=>toast('🎈 Örnek Anaokulu\'nda da açıldı'),2600)}}
+const _dersGonder=dersGonder;
+dersGonder=async function(n,yeni){const ok=S.okul,once=!!(S.yayin[ok]||{})[String(n)];await _dersGonder(n,yeni);const ts=(S.yayin[ok]||{})[String(n)];if(yeni&&!once&&ts)ornegeYansit(n,+ts)};
+const _geriAl=geriAl;
+geriAl=async function(n){const ok=S.okul;await _geriAl(n);if((S.yayin[ok]||{})[String(n)])return;if(ok===ORNEK_OK)return;const baska=gercekOkullar().some(k=>(S.yayin[k]||{})[String(n)]);
+ if(!baska&&(S.yayin[ORNEK_OK]||{})[String(n)]&&KULLANICI){delete S.yayin[ORNEK_OK][String(n)];kaydet();await bulutaYaz(['yayin',ORNEK_OK,String(n)]);toast('🎈 Örnek Anaokulu\'ndan da kaldırıldı')}};
+</script><style id="s17">.icgor{display:block;color:#2563eb!important;font-weight:700;margin-top:2px}
+.vs{margin:12px 0;padding:12px;border:2px solid #e2e8f0;border-radius:18px;background:#f8fafc}.vsb{margin-bottom:8px}
+.vss{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.vst{border:2px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}.vst.ak{background:#2563eb;border-color:#2563eb;color:#fff}
+.tel{width:312px;height:600px;margin:0 auto;border:9px solid #0f172a;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 10px 26px #0f172a33}
+.telic{width:390px;height:750px;transform:scale(.8);transform-origin:0 0}.telic iframe{width:390px;height:750px;border:0;display:block}
+.onz6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.onz6 a{display:block;text-decoration:none;color:inherit;font-size:12px;line-height:1.25}.onz6 img{width:100%;aspect-ratio:210/297;object-fit:cover;border:1px solid #e2e8f0;border-radius:8px;display:block;margin-bottom:3px}
+@media(max-width:380px){.tel{transform:scale(.9);transform-origin:top center;margin-bottom:-60px}}</style></body></html>
