@@ -206,12 +206,18 @@ function dongu(x, y, w, h, sayi, o) {
 /* ---------- Sayfa çerçevesi ----------
    sayfa({okul, konu, no, toplam, baslik, emoji, alt, bantlar:[{yas, yonerge, icerik(HTML/SVG), veliNotu}]}) → HTML */
 function yildizlar(n, renk) { let s = ''; for (let i = 0; i < n; i++)s += '★'; return `<span style="color:${renk}">${s}</span>`; }
+/* Sürüm 18: etkinlik sayfasının köşesine dijital etkinlik QR'ı (Robi'nin yerine, aynı 15 mm) */
+function qrKucuk(metin, boy) {
+  const q = require('qrcode').create(metin, { errorCorrectionLevel: 'M' }); const n = q.modules.size, d = q.modules.data, m = 1, t = n + m * 2;
+  let p = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (d[y * n + x]) p += `M${x + m},${y + m}h1v1h-1z`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t} ${t}" width="${boy}mm" height="${boy}mm" shape-rendering="crispEdges"><rect width="${t}" height="${t}" fill="#fff"/><path d="${p}" fill="#0f172a"/></svg>`;
+}
 function sayfa(o) {
   const K = o.konu, Ok = o.okul;
   const ust = `<header class="su">
     <div class="sl">${Ok.logoURI ? `<img src="${Ok.logoURI}" alt="">` : '<span class="ro">🤖</span>'}</div>
     <div class="sb"><div class="sk">Konu ${K.gercekNo || K.no} · ${esc(K.ad)}</div><h1>${o.emoji} ${esc(o.baslik)}</h1><div class="sa">${esc(o.alt || '')}</div></div>
-    <div class="sn"><div class="snn">${o.no}<small>/${o.toplam}</small></div><div class="robi">${svg(15, 15, robot(7.5, 8.5, 13, {}))}</div></div>
+    <div class="sn"><div class="snn">${o.no}<small>/${o.toplam}</small></div>${o.qr ? `<div class="robi" title="Dijital etkinlik">${qrKucuk(o.qr, 15)}</div>` : `<div class="robi">${svg(15, 15, robot(7.5, 8.5, 13, {}))}</div>`}</div>
   </header>`;
   const bant = (o.bantlar || []).map(b => {
     const Y = YAS[b.yas];

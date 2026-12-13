@@ -1,0 +1,29 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anaokulu Robotik Kodlama · Dijital Etkinlikler · Barış Öğretmen</title>
+<meta property="og:title" content="Anaokulu Robotik Kodlama · Dijital Etkinlikler"><meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="../stil.css?v=4">
+<style>.izg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.ek{display:block;text-decoration:none;color:inherit;border:2px solid #e2e8f0;border-radius:16px;padding:12px;background:#fff}.ek.var{border-color:#86efac;background:#f0fdf4}.ek small{display:block;color:#64748b}.ek b{display:block;margin:2px 0}.dn{margin:16px 0 8px;font-weight:800}</style></head><body>
+<!-- Sürüm 18 · Dijital etkinlik yönlendiricisi: kitapçıktaki QR → e/?k=KONU&s=SAYFA. Etkinlik e/KONU.html olarak yüklüyse oraya gider, yoksa "hazırlanıyor" der. Liste: e/liste.json -->
+<div class="w" id="app"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:48px">🤖</div><p class="ip">Açılıyor…</p></div></div>
+<script src="../ortak.js?v=16"></script>
+<script>
+(async function(){
+ const P=new URLSearchParams(location.search),k=parseInt(P.get('k'),10),s=parseInt(P.get('s'),10)||0,app=document.getElementById('app');
+ let L={};try{L=await (await fetch('liste.json',{cache:'no-cache'})).json()}catch(e){}
+ const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ if(k>=1&&k<=HAFTALAR.length){
+  if(L[k]){location.replace(k+'.html'+(s?'#s'+s:''));return}
+  const h=HAFTALAR[k-1],sp=(typeof pdfSayfa==='function'?pdfSayfa(k):[]),sa=s&&sp[s-1]?sp[s-1]:null;
+  app.innerHTML=`<div class="kart" style="text-align:center"><div style="font-size:52px">🛠️</div><h2 style="margin:6px 0">${e(h.ad)}</h2>
+  ${sa?`<p class="ip" style="margin:0">Kitapçık sayfası: ${e(sa[0]+' '+sa[1])}</p>`:''}
+  <p>Bu konunun <b>dijital etkinliği hazırlanıyor</b>. Çok yakında bu karekodu okuttuğunuzda burada açılacak.</p>
+  <p class="ip">O zamana kadar kitapçıktaki etkinlikleri birlikte yapabilir, bu haftanın oyununu oynayabilirsiniz.</p>
+  <div class="btnsira" style="justify-content:center"><a class="btn y" href="../o/${k}.html">🎮 Bu haftanın oyunu</a><a class="btn g" href="./">📚 Bütün dijital etkinlikler</a></div></div>`;
+  return}
+ const D={};HAFTALAR.forEach((h,i)=>{(D[h.d]=D[h.d]||[]).push(i+1)});
+ const var_=Object.keys(L).length;
+ app.innerHTML=`<div class="kart"><h1 style="margin:0">🤖 Anaokulu Robotik Kodlama</h1><p class="ip" style="margin:4px 0 0">Dijital etkinlikler · 3–6 yaş · Barış Öğretmen</p><p>Her konunun kitapçığındaki etkinliklerin dokunmatik ekranda oynanan hâli. Kitapçıktaki karekodu okutunca doğrudan o sayfanın etkinliği açılır.</p><p class="ip">${var_} / ${HAFTALAR.length} konu hazır.</p></div>`+
+ Object.keys(D).map(d=>`<div class="dn" style="color:${DONEM[d][1]}">${d}. dönem · ${e(DONEM[d][0])}</div><div class="izg">${D[d].map(n=>`<a class="ek ${L[n]?'var':''}" href="?k=${n}"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>${L[n]?'✅ hazır':'🛠️ hazırlanıyor'}</small></a>`).join('')}</div>`).join('')+
+ `<p class="ip" style="text-align:center;margin:20px 0">Barış Öğretmen · baris-ogretmen.github.io/site-1</p>`;
+})();
+</script></body></html>
