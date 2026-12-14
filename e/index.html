@@ -22,7 +22,7 @@
   return}
  const D={};HAFTALAR.forEach((h,i)=>{(D[h.d]=D[h.d]||[]).push(i+1)});
  const var_=Object.keys(L).length;
- app.innerHTML=`<div class="kart"><h1 style="margin:0">🤖 Anaokulu Robotik Kodlama</h1><p class="ip" style="margin:4px 0 0">Dijital etkinlikler · 3–6 yaş · Barış Öğretmen</p><p>Her konunun kitapçığındaki etkinliklerin dokunmatik ekranda oynanan hâli. Kitapçıktaki karekodu okutunca doğrudan o sayfanın etkinliği açılır.</p><p class="ip">${var_} / ${HAFTALAR.length} konu hazır.</p></div>`+
+ app.innerHTML=`<div class="kart"><h1 style="margin:0">🤖 Anaokulu Robotik Kodlama</h1><p class="ip" style="margin:4px 0 0">Dijital etkinlikler · 3–6 yaş · Barış Öğretmen</p><p>Her konunun kitapçığındaki etkinliklerin dokunmatik ekranda oynanan hâli. Kitapçıktaki karekodu okutunca doğrudan o sayfanın etkinliği açılır.</p><p class="ip">${var_} / ${HAFTALAR.length} konu hazır; her hafta yenileri ekleniyor.</p></div>`+(var_?`<div class="dn" style="color:#16a34a">✅ Hazır etkinlikler</div><div class="izg">${Object.keys(L).map(Number).sort((a,b)=>a-b).map(n=>`<a class="ek var" href="${n}.html"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>▶️ Oyna · 5 etkinlik · 3–6 yaş</small></a>`).join('')}</div><div class="dn" style="color:#64748b;margin-top:22px">Bütün konular</div>`:'')+
  Object.keys(D).map(d=>`<div class="dn" style="color:${DONEM[d][1]}">${d}. dönem · ${e(DONEM[d][0])}</div><div class="izg">${D[d].map(n=>`<a class="ek ${L[n]?'var':''}" href="?k=${n}"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>${L[n]?'✅ hazır':'🛠️ hazırlanıyor'}</small></a>`).join('')}</div>`).join('')+
  `<p class="ip" style="text-align:center;margin:20px 0">Barış Öğretmen · baris-ogretmen.github.io/site-1</p>`;
 })();
