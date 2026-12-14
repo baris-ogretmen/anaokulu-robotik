@@ -5,7 +5,7 @@
 <style>.izg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.ek{display:block;text-decoration:none;color:inherit;border:2px solid #e2e8f0;border-radius:16px;padding:12px;background:#fff}.ek.var{border-color:#86efac;background:#f0fdf4}.ek small{display:block;color:#64748b}.ek b{display:block;margin:2px 0}.dn{margin:16px 0 8px;font-weight:800}</style></head><body>
 <!-- Sürüm 18 · Dijital etkinlik yönlendiricisi: kitapçıktaki QR → e/?k=KONU&s=SAYFA. Etkinlik e/KONU.html olarak yüklüyse oraya gider, yoksa "hazırlanıyor" der. Liste: e/liste.json -->
 <div class="w" id="app"><div class="kart" style="text-align:center;padding:40px 16px"><div style="font-size:48px">🤖</div><p class="ip">Açılıyor…</p></div></div>
-<script src="../ortak.js?v=16"></script>
+<script src="../ortak.js?v=17"></script>
 <script>
 (async function(){
  const P=new URLSearchParams(location.search),k=parseInt(P.get('k'),10),s=parseInt(P.get('s'),10)||0,app=document.getElementById('app');
@@ -23,7 +23,7 @@
   return}
  const D={};HAFTALAR.forEach((h,i)=>{(D[h.d]=D[h.d]||[]).push(i+1)});
  const var_=Object.keys(L).length;
- app.innerHTML=`<div class="kart"><h1 style="margin:0">🤖 Anaokulu Robotik Kodlama</h1><p class="ip" style="margin:4px 0 0">Dijital etkinlikler · 3–6 yaş · Barış Öğretmen</p><p>Her konunun kitapçığındaki etkinliklerin dokunmatik ekranda oynanan hâli. Kitapçıktaki karekodu okutunca doğrudan o sayfanın etkinliği açılır.</p></div>`+`<div class="izg" style="margin-top:14px">${Object.keys(L).map(Number).sort((a,b)=>a-b).map(n=>`<a class="ek var" href="${n}.html"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>▶️ Oyna · 5 etkinlik · 3–6 yaş</small></a>`).join('')}</div>`+
+ app.innerHTML=`<div class="kart"><h1 style="margin:0">🤖 Anaokulu Robotik Kodlama</h1><p class="ip" style="margin:4px 0 0">Dijital etkinlikler · 3–6 yaş · Barış Öğretmen</p><p>Her konunun kitapçığındaki etkinliklerin dokunmatik ekranda oynanan hâli. Kitapçıktaki karekodu okutunca doğrudan o sayfanın etkinliği açılır.</p></div>`+Object.keys(D).map(d=>{const H=D[d].filter(n=>L[n]);return H.length?`<div class="dn" style="color:${DONEM[d][1]}">${d}. dönem · ${e(DONEM[d][0])}</div><div class="izg">${H.map(n=>`<a class="ek var" href="${n}.html"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>▶️ Oyna · 5 etkinlik · 3–6 yaş</small></a>`).join('')}</div>`:''}).join('')+
  `<p class="ip" style="text-align:center;margin:20px 0">Barış Öğretmen · baris-ogretmen.github.io/site-1</p>`;
 })();
 </script></body></html>

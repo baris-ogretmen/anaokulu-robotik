@@ -59,7 +59,7 @@ function ciz(bulut){
  /* Sürüm 4: uygulama katmanına (uygulama.js) durum bildir */
  if(P.get('onizle')==='1')setTimeout(()=>{const e=document.getElementById('buhafta'),u=document.querySelector('.uyari');if(e)window.scrollTo(0,e.getBoundingClientRect().top+window.scrollY-(u?u.offsetHeight:0)-10)},250);
  /* Sürüm 18: konunun dijital etkinliği yüklüyse ders kartına düğme (e/liste.json) */
- const DIJITAL_ACIK=false;/* Sürüm 19: 38 konu tamamlanınca true */
+ const DIJITAL_ACIK=true;/* Sürüm 20: 38 konu tamam */
  if(DIJITAL_ACIK&&sec)fetch('e/liste.json',{cache:'no-cache'}).then(r=>r.json()).then(L=>{if(!L||!L[sec]||document.getElementById('dijEt'))return;const hi=document.querySelector('#buhafta .hi');if(!hi)return;const d=document.createElement('div');d.id='dijEt';d.className='sat';d.style.cssText='--bg:#eef2ff;--c:#4338ca';d.innerHTML='<em>📲</em><div><b>Dijital etkinlik</b>Kitapçıktaki etkinlikler ekranda: dokun, sürükle, oyna. <a class="btn y" style="display:inline-flex;margin-top:6px" href="e/'+sec+'.html">▶️ Aç</a></div>';hi.appendChild(d)}).catch(()=>{});
  window.AR_DURUM={ok,O,liste,yay,sec,hp,bulut:!!bulut,video:(bulut&&bulut.video)||{}};try{window.dispatchEvent(new CustomEvent('ar-ciz',{detail:window.AR_DURUM}))}catch(e){}
 }

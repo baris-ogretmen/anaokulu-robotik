@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Konu 15 · Robotla kare çizelim · Dijital Etkinlik · Barış Öğretmen</title>
+<meta name="konu" content="15">
+<meta name="etkinlik-surum" content="1">
+<meta name="theme-color" content="#f5f9ff">
+<link rel="icon" href="data:,">
+<style>
+
+:root{--ink:#192f50;--muted:#4d6481;--line:#dae5f1;--blue:#4b50c9;--a:#0d9488;--light:#daf7f2;--up:#16a34a;--down:#dc2626;--bg:#f5f9ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(#dce7f5 .95px,transparent 1.15px) 0 0/23px 23px,var(--bg);color:var(--ink);font:600 18px/1.4 "Nunito",ui-rounded,"Avenir Next","Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,a,summary{min-width:56px;min-height:56px;color:inherit;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--line);border-radius:18px;background:white;padding:7px 16px;box-shadow:0 3px 0 #dfe9f4;transition:transform .15s,border-color .2s,background-color .2s;line-height:1.2}
+button:enabled:active{transform:translateY(3px);box-shadow:none}
+@media(hover:hover){button:enabled:hover{border-color:var(--blue);transform:translateY(-2px)}}
+button:disabled{cursor:default;opacity:1}
+:focus-visible{outline:4px solid #2e74d6;outline-offset:3px}
+button svg,button span{pointer-events:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b{font-weight:900}
+svg{display:block;max-width:100%;max-height:100%;overflow:visible}
+.shell{width:min(1100px,calc(100% - 40px));margin:20px auto 12px}
+header,section{border-radius:30px;border:1px solid var(--line);box-shadow:0 6px 24px #435c8810,0 2px 2px #40629608;background:white}
+header{position:relative;isolation:isolate;overflow:hidden;padding:22px 30px;background:linear-gradient(110deg,#ecfaff 6%,#e5f8ff 57%,#aee5ff);border-color:#c8e7f6}
+.scene{position:absolute;z-index:-1;inset:0 0 0 auto;width:39%;mask-image:linear-gradient(90deg,transparent,#000 26%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.scene svg{width:100%;height:100%;max-width:none}
+.wave{animation:tilt 5.4s ease-in-out infinite;transform-origin:220px 221px}
+@keyframes tilt{0%,70%,100%{transform:rotate(0deg)}83%{transform:rotate(2.8deg)}93%{transform:rotate(-1.4deg)}}
+.eyebrow,.chain,.head,.ages,.ask,.actions,.flex,.line,footer,footer div,.choice,.paint,.split,.toolbox,.opts,.designer,.maptitle{display:flex;align-items:center}
+.eyebrow{gap:13px;color:#375c79;font-weight:800}
+.badge{background:#244568;color:white;border-radius:12px;padding:4px 14px;letter-spacing:.25px}
+h1{font-size:clamp(30px,4.05vw,46px);letter-spacing:-1.35px;line-height:1.15;margin:10px 0 9px;white-space:nowrap}
+h1 span{color:#087f86;position:relative;display:inline-block}
+h1 span:after{content:"";position:absolute;bottom:-2px;left:2%;right:0;height:8px;z-index:-1;background:#ffda60;border-radius:60% 80% 30% 90%;transform:rotate(-1deg)}
+.lesson{max-width:65%;color:#33516c;line-height:1.38}
+.lesson strong{color:#162f51;margin-right:.3em}
+.lesson strong:after{content:"";display:inline-block;height:15px;border-right:2px solid #89bbce;margin-left:.55em;vertical-align:-1px}
+.chain{gap:10px;margin-top:11px;color:#135d71;font-weight:850;white-space:nowrap}
+.chain i{font:900 24px/1 Arial,sans-serif;color:#2296a4}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+nav button{background:#fff;color:#354865;border-radius:19px;border:1.6px solid #d8e4f1;min-height:64px;padding:6px 4px;font-size:20px;gap:10px;box-shadow:0 4px #e0eaf6}
+nav button[aria-selected=true],.primary{color:white;background:var(--blue);border-color:var(--blue);box-shadow:0 4px #353997}
+nav button span{font-size:29px;line-height:1.2}
+nav button b{font-weight:850}
+nav button i{display:none;font-style:normal}
+section{padding:20px 24px 8px;scroll-margin-top:105px}
+.head{justify-content:space-between;gap:12px}
+h2{font-size:clamp(24px,2.55vw,30px);letter-spacing:-.5px;line-height:1.2}
+.ages{gap:8px;flex-shrink:0}
+.ages button{font-size:19px;line-height:1.1;padding:0 14px;border:2px solid var(--tint);color:var(--deep);background:var(--tint);border-radius:16px;box-shadow:none}
+.ages button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.ages button:hover{border-color:var(--c)}
+.ask{margin:14px 0;gap:15px;line-height:1.33;font-size:clamp(19px,1.84vw,22px);color:#354866;font-weight:700}
+.listen{flex:none;background:#f0efff;border:0;color:#4746b2;border-radius:17px;font-size:18px;box-shadow:none}
+.listen svg{width:26px;height:26px}
+.listen.talking{background:#4846b8;color:white}
+.play{border-radius:24px;position:relative;padding:18px;background:#f3f8fe radial-gradient(#dce6f4 1px,transparent 1px) 0 0/19px 19px;border:1px solid #e0ebf6;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.actions{justify-content:space-between;gap:11px;margin:16px 0;flex-wrap:wrap}
+.reset{box-shadow:none;color:#465a72}
+.result{flex:1;font-size:20px;color:#146257;font-weight:850}
+details{border-top:1.5px solid #e4ebf5}
+summary{display:flex;align-items:center;gap:9px;list-style:none;padding:5px 0;color:#445c78}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:auto;line-height:1;font-size:26px;color:#586fc2}
+details[open] summary:after{content:"−"}
+.notes{padding:4px 4px 15px;font-weight:600}
+.notes p{margin:0 0 10px}
+.notes .answer{padding:14px 18px;background:#ecf9f6;border-radius:14px}
+.notes strong{display:block;margin-bottom:3px}
+.notes .skills{color:var(--muted);font-weight:800}
+footer{font-size:18px;font-weight:650;justify-content:space-between;gap:8px;color:#4d6480;padding:14px 6px;flex-wrap:wrap}
+footer div{gap:15px;flex-wrap:wrap}
+a{color:#384898;text-decoration:none;display:inline-flex;align-items:center}
+a:hover{text-decoration:underline}
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pop{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff2c4;border:2px solid #f3cd6b;border-radius:25px;box-shadow:0 9px 38px #13284627;max-width:calc(100% - 20px);width:max-content;padding:14px 24px;text-align:center;pointer-events:none;z-index:20;font-weight:900;font-size:21px}
+#pop.good{font-size:27px;background:#e0fff2;border-color:#79d5b3;color:#116554}
+.spark{position:fixed;z-index:30;width:14px;height:14px;border-radius:40% 10% 30% 0;pointer-events:none;animation:party 1.25s ease-out forwards}
+@keyframes party{to{transform:translate(var(--x),var(--y)) rotate(290deg);opacity:0}}
+.pic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--size,80px);height:var(--size,80px);max-width:100%;color:#23c5b6}
+.pic svg{width:100%;height:100%}
+.pic em{font-size:calc(var(--size,80px)*.8);font-style:normal;line-height:1}
+.pic.dim{filter:grayscale(1);opacity:.6}
+.choice{flex-direction:column;justify-content:center;text-align:center;position:relative;gap:5px;line-height:1.14;min-width:0;padding:10px 8px;font-size:20px}
+button.picked,.picked{border-color:var(--a);background:var(--light);box-shadow:0 3px 0 var(--a)}
+button.done{border-color:#31aa94;background:#eefff9;box-shadow:0 3px #b7e9d8}
+.done:after,.marked:after{content:"✓";position:absolute;display:grid;place-items:center;top:5px;right:5px;color:white;background:#128471;width:27px;height:27px;font-size:19px;font-weight:900;border:2px solid white;border-radius:50%;line-height:1}
+.flex,.line,.split,.paint,.opts,.designer,.toolbox{justify-content:center;gap:14px;flex-wrap:wrap}
+.stack{display:grid;align-content:center;justify-items:center;gap:12px}
+h3{font-size:21px}
+.smalltip{font-size:18px;color:#475d7c;margin:10px 0 0;font-weight:700}
+.ghost{position:fixed;z-index:11;pointer-events:none;transform:translate(-50%,-76%) rotate(-6deg);filter:drop-shadow(0 5px 3px #18335230);--size:75px}
+@media(max-width:980px){
+ .shell{width:calc(100% - 26px);margin:13px auto}
+ header{padding:18px 23px}
+ .lesson{max-width:68%}
+ .scene{width:36%}
+ section{padding:18px 18px 6px}
+ .ages button{padding:4px 11px;font-size:18px}
+ nav button{font-size:18px;gap:6px}
+ footer{justify-content:center;text-align:center}
+}
+@media(max-width:800px){
+ .head{flex-wrap:wrap}
+ .ages{gap:6px}
+ nav{gap:7px}
+ nav button{flex-direction:column;padding:7px 2px;gap:3px}
+ .scene{width:35%;height:100%;display:flex;align-items:center}
+ .scene svg{height:auto}
+ .chain{gap:6px}
+ .chain span{font-size:18px}
+}
+@media(max-width:720px){
+ .lesson{max-width:none}
+ .intro{min-height:119px;display:flex;flex-direction:column;justify-content:center}
+ .scene{height:auto;top:0;width:248px;bottom:auto;right:0;mask-image:linear-gradient(90deg,transparent,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)}
+ .scene svg{mask-image:linear-gradient(0deg,transparent,black 17%);-webkit-mask-image:linear-gradient(0deg,transparent,black 17%)}
+ h1{white-space:normal;width:59%;font-size:32px;margin:7px 0 11px;letter-spacing:-.8px}
+ .eyebrow{gap:9px}
+ .eyebrow>span+span{display:none}
+ .ask{gap:10px}
+ .listen{padding:6px 12px}
+ .listen span{display:none}
+}
+@media(max-width:600px){
+ .shell{width:calc(100% - 16px);margin-top:8px}
+ header,section{border-radius:22px}
+ header{padding:12px 15px 14px}
+ h1{font-size:clamp(26px,6.9vw,31px);width:64%;line-height:1.09}
+ .scene{width:48%;top:1px}
+ .intro{min-height:109px}
+ .lesson{font-size:18px;line-height:1.27}
+ .chain{gap:6px;justify-content:space-between}
+ .chain i{font-size:20px}
+ .badge{padding:3px 10px}
+ nav{gap:5px;margin:12px 0 14px}
+ nav button{border-radius:15px;gap:3px;min-height:70px;padding:5px 0;min-width:56px}
+ nav button b{display:none}
+ nav button i{display:block;font-size:18px;letter-spacing:-.45px}
+ nav button span{font-size:25px}
+ section{padding:15px 11px 5px;scroll-margin-top:94px}
+ .head{gap:12px}
+ .ages{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ages button{padding:4px 2px}
+ .ask{line-height:1.26;margin:13px 0 11px;font-size:18px}
+ .listen{padding:5px 8px}
+ .play{padding:12px 9px;border-radius:18px}
+ .choice{font-size:18px}
+ .actions{gap:8px;margin:13px 0}
+ .actions button{padding:5px 10px}
+ .result{font-size:18px;line-height:1.2}
+ .result:empty{display:none}
+ .actions:has(.next:not([hidden])) .result{order:-1;flex-basis:100%;text-align:center}
+}
+@media(max-width:380px){
+ .shell{width:calc(100% - 10px)}
+ header{padding:11px}
+ section{padding:13px 7px 4px}
+ .play{padding:9px 5px 12px}
+ .chain{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.spark{display:none}}
+@media (min-width:721px) and (max-width:800px){.scene{align-items:flex-end}}
+@media (max-width:720px){.scene{width:min(47%,214px)}}
+
+
+header{background:linear-gradient(110deg,#fff,#fff3ce 55%,#fff3ce);border-color:#dfe8e7}
+.scene{width:37%}
+h1{white-space:normal;max-width:67%;font-size:clamp(28px,3.4vw,42px);line-height:1.12;text-wrap:balance}
+.chain span:nth-child(3){border-bottom:4px solid #ffd15a}
+nav button b{line-height:1.14}
+.guide,.gtitle{font-weight:850;color:#2c4772;text-align:center;font-size:20px}
+.play{background:#f1f6fd radial-gradient(#d8e5f7 1px,transparent 1px) 0 0/19px 19px}
+.sample{position:relative;background:white;border-radius:20px;border:1.6px solid #dbe6f3;padding:12px 58px 12px 9px;margin:auto;max-width:955px}
+.sheet{width:100%;height:auto;aspect-ratio:174/46;font-weight:700;overflow:hidden}
+.enlarge{position:absolute;top:5px;right:5px;padding:4px;box-shadow:none;border:0;background:#ebf3ff;color:#3d559d}
+#zoom{max-width:98%;width:1350px;max-height:95dvh;overflow:auto;padding:16px;border-radius:25px;color:var(--ink);border:0;text-align:center}
+#zoom::backdrop{background:#112845aa}
+.zoomhead{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px}
+.scroller{overflow:auto;margin-block:12px}.scroller .sheet{min-width:1180px;aspect-ratio:auto}
+.zone,.console{display:grid;gap:13px;justify-items:center;min-width:0}
+.zone{margin-top:12px}.zone>*{min-width:0;max-width:100%}
+.tracker{display:flex;justify-content:center;gap:6px}.tracker i{width:30px;height:7px;background:#c5d5ee;border-radius:6px;margin-bottom:11px}.tracker i.on{background:var(--a)}
+.answers,.swatches,.slots,.miniGroups,.repeatbox{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;justify-content:center}
+.answers button,.pairs button,.tiles button,.patch,.picker{position:relative;border-radius:19px;max-width:100%;min-height:73px;padding:9px 16px;font-size:22px}
+button.done{position:relative}.pick,.tokenButton,.patch{min-width:83px}
+.emoji{display:inline-grid;place-items:center;font-size:clamp(32px,4vw,48px);line-height:1.22}
+.emoji:has(+span){font-size:27px}.answers .pic,.token .pic,.pairs .pic,.memory .pic{--size:56px}
+.dot{flex-shrink:0;height:31px;width:31px;border-radius:50%;border:2px solid #25386522;box-shadow:inset 1px -4px #1a284522}
+.swatch{padding-inline:11px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:850;line-height:1.12;justify-content:center}
+.chip b{flex:none;border-radius:11px;background:var(--h);color:#0d1d34;display:inline-grid;place-items:center;height:40px;width:40px;box-shadow:inset 0 -3px #0002;font:900 30px/1 Arial,sans-serif}
+.chip[style*="2563eb"] b,.chip[style*="dc2626"] b,.chip[style*="16a34a"] b{color:#fff}
+.chip[style*="f97316"] b{font-size:20px}
+.notes .chip{margin:5px}
+.slots{gap:7px}.token{border-radius:16px;border:2px dashed #acbed9;background:#fff9;min-width:56px;min-height:56px;padding:6px;display:grid;place-items:center;color:#566a88;line-height:1.1;font-weight:850}
+.token.complete{border:2px solid #93d7c1;background:#effff6;color:var(--ink)}
+.token .emoji{font-size:30px}.token.here,.square.here{background:var(--light);border:2px solid var(--a);color:var(--ink)}
+.token.now{border-color:#f6a014;background:#ffedba}
+.pairs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28%;width:min(725px,100%);isolation:isolate}
+.pairs>div{display:grid;gap:9px;grid-auto-rows:1fr}
+.pairs button{min-height:70px;padding:6px;font-size:20px}
+.wires,.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires{z-index:-1}
+.route{display:flex;align-items:center;justify-content:center;gap:24px;width:100%}
+.console{flex:1 1 47%;width:100%;max-width:550px}
+.world{flex:1 1 48%;min-width:0;max-width:100%;display:grid;justify-items:center;gap:12px}
+.map{display:grid;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(var(--h),1fr);width:min(100%,calc(83px * var(--w)),calc(360px / var(--h) * var(--w)));aspect-ratio:var(--w)/var(--h);position:relative;isolation:isolate;container-type:inline-size;border-radius:14px;background:white;box-shadow:0 0 0 3px #b7d3ed}
+.cell{display:grid;place-items:center;background:#fff;border:1px solid #d0e0ee;margin:0;padding:0;border-radius:10%;font-size:min(44px,calc(54cqw / var(--w)));position:relative;box-shadow:none;line-height:1}
+.cell.rock{background:#fcebe2}.cell.finish{background:#fff2bc;border:3px dashed #f6a023}.cell.first{background:#dbfff1}
+.cell small{position:absolute;left:-1px;top:-1px;background:#432c8b;color:white;border-radius:50%;min-width:22px;line-height:22px;font-size:18px;font-weight:800}
+.bot,.needle{transition:left .34s,top .34s,transform .35s;pointer-events:none;display:grid;place-items:center;position:absolute}
+.bot{width:calc(100% / var(--w));height:calc(100% / var(--h));filter:drop-shadow(0px 2px 1px #25436933)}
+.bot i,.needle i{position:absolute;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid #0f346d;top:-2px}
+.bot .actor,.needle .actor{width:94%;height:94%;min-width:0;min-height:0}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:min(100%,440px)}
+.key{box-shadow:0 3px #d2ddec;padding:7px}
+.key .chip b{width:44px;height:44px;font-size:31px}
+.go.primary{background:#344bab}.go:disabled,.ops button:disabled{opacity:.63}
+.pad{width:100%;padding:6px;background:white;border-radius:18px;overflow:auto;border:2px solid #c8d9f1}
+.pad .sheet{aspect-ratio:176/62;min-width:690px;touch-action:none;cursor:crosshair}
+.pad::-webkit-scrollbar,.scroller::-webkit-scrollbar{height:14px}.pad::-webkit-scrollbar-thumb,.scroller::-webkit-scrollbar-thumb{background:#819ccc;border-radius:14px}
+.pad:after{content:"";display:none}
+.repeatbox{padding:12px;align-items:center;border:3px solid #e5a322;border-radius:19px;background:#fff3d5;gap:8px;font-weight:850}
+.repeatbox>b{font-size:31px}
+.dial{width:min(100%,290px);aspect-ratio:1;background:conic-gradient(from 45deg,#d7e8ff 0 25%,#ffe2dc 25% 50%,#fff3b1 50% 75%,#d9fbe5 75%);position:relative;border-radius:50%;border:6px solid white;box-shadow:0 3px 8px #22366a22}
+.dial>span{position:absolute;transform:translate(-50%,-50%);font-size:38px}
+.d0{left:50%;top:13%}.d1{left:87%;top:50%}.d2{left:50%;top:87%}.d3{left:13%;top:50%}
+.needle{inset:29%;transition:transform .46s;background:white;border-radius:50%}
+.needle i{top:-12px;border-bottom-width:16px}
+.tiles,.trackgame{display:grid;gap:10px;width:min(720px,100%);grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles button{flex-direction:column}.miniPath{height:79px;width:79px}
+.trackgame{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+.square{display:grid;place-items:center;min-height:62px;background:white;border:2px solid #cdd9e7;border-radius:12px;font-size:18px}
+.square .pic{--size:56px}
+.chart{display:flex;align-items:end;gap:14px}.bar{display:grid;justify-items:center;gap:4px}.bar i{width:48px;height:29px;background:#7abafe;box-shadow:inset 0 -4px #263b7820;border-radius:7px}
+.bar:nth-child(2) i{background:#fc9a5b}.bar:nth-child(3) i{background:#6aceac}.bar:nth-child(4) i{background:#f082a9}
+.fruit{padding:4px}.puzzle{display:grid;grid-template-columns:repeat(2,1fr)}
+.puzzle button,.answers .piece{border-radius:9px;padding:0}
+.puzzle button{height:116px;width:116px}.tilePic{width:82px;height:82px;overflow:hidden}.tilePic svg{width:100%;height:100%;overflow:hidden}
+.pieceDrop .tilePic{width:100%;height:100%}.jumper{position:relative;justify-self:start;transform:translateX(-50%);transition:left .35s;left:12%;font-size:54px}
+.bones button{height:90px;background:#fff4bb;transform-origin:bottom right;transition:transform .38s}.bones .fall{transform:rotate(65deg);background:#bdffde}
+.danceIcon{font-size:58px}.danceIcon span{display:inline-block}
+.bounce{animation:upbeat .43s ease-in-out}
+@keyframes upbeat{50%{transform:translateY(-13px) rotate(5deg)}}
+.theatre{position:relative;width:100%;display:grid;place-items:center;min-height:185px;border-radius:22px;background:linear-gradient(#bfeaff 65%,#abebac 65%);--size:94px}
+.theatre .actor{transition:transform .42s}.theatre>span:last-child{position:absolute;right:9px;top:6px;padding:8px;background:white;border-radius:12px}
+.theatre>span:empty{display:none}
+@media(max-width:860px){.route{flex-direction:column;gap:16px}.world{width:100%}.map{width:min(100%,calc(72px * var(--w)),calc(300px / var(--h) * var(--w)))}.console{max-width:100%}.scene{width:35%}.head{flex-wrap:wrap}.swatch{padding:6px 8px}.zone{gap:12px}.chip{gap:5px}}
+@media(max-width:720px){
+ .intro{min-height:113px}.scene{width:42%;top:11px}.chain{justify-content:center;gap:7px}
+ h1{font-size:clamp(24px,5.4vw,30px);width:64%;letter-spacing:-.6px}
+ .answers,.swatches,.tools{gap:8px}.answers button,.pairs button,.tiles button{font-size:18px;min-height:60px;padding:5px 8px}
+ .pairs{gap:12%}.pairbtn .chip,.tiles .chip,.answers button .chip{flex-direction:column;line-height:1.1}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .gtitle,.guide{font-size:18px}
+ .sample{padding:6px 4px 56px}.enlarge{right:2px;top:auto;bottom:1px;border-radius:14px;width:100%;background:#f3f6ff;gap:9px}.enlarge:after{content:"Resmi büyüt"}
+ .diagram .sheet{min-width:100%;width:100%}
+ .pad .sheet{min-width:680px}.pad:after{display:block;position:sticky;left:0;width:100%;padding-block:13px;content:"← Resmi kaydır →";color:#496481;background:#eaf4ff;border-radius:13px}
+ .console{gap:11px}.token .chip{flex-direction:column;max-width:85px;line-height:1.03}.key{padding:4px}.key .chip b{width:34px;height:36px;font-size:26px}.line{gap:8px}.line button{padding:6px 9px}
+ .chart{gap:6px}.emoji{font-size:33px}
+ .map:has(button.cell){min-width:280px}
+}
+@media(max-width:380px){.pairs{gap:8%}.pairs button{padding:5px 2px}.keys{gap:5px}.keys .chip{flex-direction:column}.chip{letter-spacing:-.4px}.tools button{padding:4px 6px}.chain{gap:3px}.chain span{letter-spacing:-.6px}.choice{letter-spacing:-.5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.spark{display:none}}
+
+
+.go.orange,.go.orange:hover{background:#f97316;color:#231e1b;border-color:#cf540c;box-shadow:0 4px #b95110}
+.go.orange:focus-visible{outline-color:#273ba5}.bot .emoji{font-size:clamp(20px,calc(65cqw / var(--w)),50px);line-height:1}.cell.water{background:#a5e6ff}.cell.night{background:#394461}.cell.tree{background:#e7f5d9}.cell.door,.cell.crab{background:#ffe9db}
+.cell.litup{background:#fff4a6}.cell.touched{background:#8ce4d1}.bot.beaming:before{content:"";border-radius:50%;box-shadow:0 0 22px 10px #ffec73;position:absolute;inset:10%}
+.cell small{font-size:18px;line-height:1.2;min-width:22px;padding:1px 3px;border-radius:7px}
+.cell small+small{top:auto;bottom:0}.startChip{display:flex;justify-content:center;margin-bottom:8px}
+.coloredShape{font-size:34px;text-shadow:0 1px #32446e}
+.reveal{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:auto;width:min(96%,calc(var(--n) * 38px));gap:1px;border-radius:12px;background:#e3eaf7;overflow:hidden;border:1px solid #dbe2f1}.reveal i{aspect-ratio:1;background:white;transition:background .3s}
+.patch.done:after,.answers .done:after,.pairbtn.done:after,.tiles .done:after{right:-5px;top:-7px;height:23px;width:23px;font-size:18px}
+.map .cell{min-width:0;min-height:0}
+.map button.cell{min-width:56px;min-height:56px}
+#zoom .reveal{width:100%;max-width:450px}
+@media(max-width:380px){.map:has(button.cell){justify-self:center}.world:has(button.cell){display:flex;flex-direction:column;align-items:center}.bot .emoji{font-size:clamp(18px,calc(60cqw / var(--w)),38px)}}
+
+
+.mirror{display:grid;grid-template-columns:repeat(var(--columns),1fr);width:min(100%,260px)}
+.mirror .patch,.blank{min-width:56px;min-height:64px;display:grid;place-items:center;border-radius:14px;font-weight:800;font-size:20px}
+.blank{color:#8194ae;border:2px solid #dfebfd;background:white}
+.pad.mini .sheet{min-width:100%;width:100%}.pad.mini:after{display:none}
+.fit{display:none}.spinwrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;width:100%}
+.spinwrap .map{width:min(100%,345px)}.cell .pic{width:100%;height:100%;position:absolute}
+@media(max-width:776px){.fit{display:flex}}
+
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="shell" x1=".35" y1="0" x2=".62" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#f6fcff"/><stop offset="1" stop-color="#b5d9ed"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#376182"/><stop offset=".62" stop-color="#173353"/><stop offset="1" stop-color="#102840"/></linearGradient>
+<linearGradient id="mint" x1=".4" y1=".05" x2=".7" y2="1"><stop stop-color="#75f3e0"/><stop offset=".36" stop-color="#2bd2c2"/><stop offset="1" stop-color="#008e98"/></linearGradient>
+<linearGradient id="gold" x1=".25" y1="0" x2=".64" y2=".96"><stop stop-color="#fff386"/><stop offset=".42" stop-color="#ffcc45"/><stop offset="1" stop-color="#ff8c23"/></linearGradient>
+<linearGradient id="coral" x1=".37" y1="0" x2=".57" y2="1"><stop stop-color="#FFAD7B"/><stop offset=".55" stop-color="#ff6c5d"/><stop offset="1" stop-color="#d74458"/></linearGradient>
+<linearGradient id="sea" x1=".1" y1=".1" x2=".4" y2=".9"><stop stop-color="#8de7ff"/><stop offset="1" stop-color="#3683ef"/></linearGradient>
+<linearGradient id="leaf" x1=".25" y1="0" x2=".8" y2="1"><stop stop-color="#c4ef77"/><stop offset=".56" stop-color="#6dd47d"/><stop offset="1" stop-color="#24a991"/></linearGradient>
+<linearGradient id="lilac" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#c1b5ff"/><stop offset="1" stop-color="#7455dd"/></linearGradient>
+<path id="shine" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12"/>
+<path id="star" d="M0-14Q2-14 5-6L13-5Q16-4 9 3L10 12Q9 14 0 9Q-9 14-10 12L-9 3Q-16-4-13-5L-5-6Q-2-14 0-14"/>
+<g id="robieye"><ellipse rx="8" ry="11.5" fill="#65fff0"/><ellipse cx="-1" cy="-5" rx="4.7" ry="4" fill="#fff"/></g>
+<g id="foot" stroke="#194363" stroke-width="3"><rect x="-8" y="-12" width="16" height="23" rx="6" fill="#325279"/><path d="M-17 7Q-17-3-7-4H5Q15-4 15 8Q15 13 11 13H-12Q-17 13-17 7Z" fill="var(--coat,currentColor)"/><path d="M-11 2h7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
+<g id="hand" stroke="#194363" stroke-width="3" stroke-linejoin="round">
+ <path d="M-8 0C-12-5-17-19-12-20Q-7-22-4-10Q-5-28 1-27Q6-27 5-11Q10-24 15-20Q19-18 12-5Q22-13 23-6Q23-3 16 5Q14 14 3 15Q-11 17-14 6Z" fill="url(#shell)"/>
+ <rect x="-12" y="10" width="25" height="12" rx="5" fill="var(--coat,currentColor)"/></g>
+<g id="body" stroke="#194363" stroke-width="3.3" stroke-linejoin="round">
+ <rect x="81" y="105" width="38" height="24" rx="9" fill="#295472"/>
+ <path d="M65 129Q70 113 100 115Q134 114 137 136L134 156Q131 175 103 175Q71 175 66 159Z" fill="url(#shell)"/>
+ <path d="M78 132Q100 127 121 132L120 150Q117 164 100 164Q80 164 78 150Z" stroke="none" fill="var(--coat,currentColor)"/>
+ <use href="#star" transform="translate(100 146) scale(.89)" fill="url(#gold)" stroke="#fff" stroke-width="2.4"/>
+</g>
+<g id="head" stroke="#194363" stroke-width="3.3" stroke-linejoin="round">
+ <path d="M99 43L100 16" stroke-width="5"/>
+ <circle cx="100" cy="13" r="10.1" fill="url(#coral)"/><circle cx="97" cy="9" r="3.1" stroke="none" fill="#fff8dc"/>
+ <rect x="25" y="59" width="150" height="39" rx="15" fill="var(--coat,currentColor)"/>
+ <path d="M38 75C38 38 55 31 100 31S162 39 162 76Q162 114 130 118Q100 122 70 118Q38 115 38 75Z" fill="url(#shell)"/>
+ <path d="M39 66Q41 30 101 31Q160 30 161 66Q148 40 99 41Q50 40 39 66Z" stroke="none" fill="var(--coat,currentColor)"/>
+ <path d="M50 79Q49 49 78 49Q102 47 124 49Q151 51 150 80Q150 106 125 108Q101 111 76 108Q50 107 50 79Z" fill="url(#glass)" stroke="#397392" stroke-width="3"/>
+ <path d="M59 67Q64 54 80 55H94" stroke="#92ccee" opacity=".45" fill="none" stroke-linecap="round"/>
+ <g stroke="none"><use href="#robieye" x="76" y="76"/><use href="#robieye" x="124" y="76"/>
+ <ellipse cx="64" cy="91" rx="7" ry="3.8" fill="#ff9394"/><ellipse cx="136" cy="91" rx="7" ry="3.8" fill="#ff9394"/></g>
+ <path d="M90 88Q100 101 110 88" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</g>
+<symbol id="robi" viewBox="0 0 200 200">
+ <use href="#foot" transform="translate(80 182) rotate(-5)"/><use href="#foot" transform="translate(120 182) rotate(5)"/>
+ <path d="M72 132Q53 137 49 153 M131 134Q145 143 168 118" fill="none" stroke="#214565" stroke-width="18" stroke-linecap="round"/>
+ <path d="M69 130Q52 139 51 149M131 132Q145 142 165 117" stroke="#b0cfe5" stroke-width="7" fill="none"/>
+ <g stroke="#194363" stroke-width="3"><rect x="37" y="144" width="26" height="26" rx="12" fill="url(#shell)"/><rect x="39" y="140" width="25" height="12" rx="5" fill="currentColor" transform="rotate(13 51 146)"/></g>
+ <use href="#body"/><use href="#hand" transform="translate(181 108) rotate(24) scale(.89)"/>
+ <use href="#head" transform="rotate(-6 100 88)"/>
+</symbol>
+<g id="fir"><rect x="-3.5" y="-23" width="7" height="25" rx="3" fill="#53988e"/><path d="M-5-60Q0-73 5-60L19-29Q22-24 13-25L24-8Q26-2 16-2H-16Q-26-2-24-8L-13-25Q-22-24-19-29Z" fill="currentColor"/><path d="M1-60L18-30H8L20-7H1Z" fill="#176677" opacity=".13"/></g>
+<path id="cloud" d="M4 0Q-5-12 14-14C15-42 53-43 58-21Q76-25 79-10Q92-11 92 0Z" fill="white"/>
+<symbol id="audio" viewBox="0 0 32 32"><path d="M4 11h6l8-7v24l-8-7H4z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><path d="M22 11q4 5 0 10m4-15q8 10 0 20" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round"/></symbol>
+<g id="happy"><ellipse cx="-22" cy="0" rx="5.4" ry="7" fill="#193452" stroke="none" stroke-width="3"/><ellipse cx="-23" cy="-3" rx="2" ry="2" fill="white" stroke="none" stroke-width="3"/><ellipse cx="-29.700000000000003" cy="9" rx="7" ry="4" fill="#ff9294" stroke="none" stroke-width="3"/><ellipse cx="22" cy="0" rx="5.4" ry="7" fill="#193452" stroke="none" stroke-width="3"/><ellipse cx="21" cy="-3" rx="2" ry="2" fill="white" stroke="none" stroke-width="3"/><ellipse cx="29.700000000000003" cy="9" rx="7" ry="4" fill="#ff9294" stroke="none" stroke-width="3"/><path d="M-8 9Q0 20 8 9" fill="none" stroke="#163454" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g id="sunny"><path transform="rotate(0)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(30)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(60)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(90)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(120)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(150)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(180)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(210)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(240)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(270)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(300)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(330)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="46" ry="46" fill="url(#gold)" stroke="none" stroke-width="3"/><path d="M-32-19Q-23-35 0-36" fill="none" stroke="#fffad6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><use href="#happy" transform="scale(.85)"/></g>
+<symbol id="pofi" viewBox="0 0 100 110"><g stroke="#17435b" stroke-width="3" stroke-linejoin="round"><g fill="url(#gold)"><ellipse cx="29" cy="95" rx="14" ry="8"/><ellipse cx="71" cy="95" rx="14" ry="8"/></g><g fill="url(#leaf)"><circle cx="23" cy="19" r="15"/><circle cx="77" cy="19" r="15"/><ellipse cx="50" cy="53" rx="43" ry="42"/></g><ellipse cx="50" cy="75" rx="23" ry="15" fill="#d7fddc" stroke="none"/><use href="#happy" transform="translate(50 43) scale(.94)" stroke="none"/></g></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+ <div class="scene" aria-hidden="true"><svg viewBox="0 0 410 250" preserveAspectRatio="xMaxYMax meet">
+<use href="#sunny" transform="translate(340 59) scale(.74)"/><use href="#cloud" transform="translate(339 112)"/><use href="#cloud" transform="translate(36 74) scale(.91)"/>
+<path d="M0 173Q104 49 216 153Q316 103 440 141V262H0" fill="#afe2d1"/><path d="M0 190Q101 115 234 181Q345 110 421 136V260H0" fill="#6dceb5"/>
+<g color="#26a095"><use href="#fir" transform="translate(384 178) scale(.81)"/><use href="#fir" transform="translate(352 180) scale(.63)"/><use href="#fir" transform="translate(124 168) scale(.7)"/></g>
+<path d="M0 216Q36 163 147 190Q267 205 420 163V258H0" fill="#b5e685"/><path d="M129 263Q107 232 200 215T411 188" stroke="#fff4be" stroke-width="27" stroke-linecap="round" fill="none"/>
+<ellipse cx="241" cy="219" rx="77" ry="10" fill="#14887e" opacity=".2"/>
+<use class="wave" href="#robi" x="134" y="8" height="214" width="214" color="#23bfbd" style="--coat:url(#mint)"/>
+<g transform="translate(111 165) rotate(-10)"><rect x="-47" y="-48" width="94" height="96" rx="21" fill="#ebf2ff" stroke="#385679" stroke-width="4"/><rect x="-47" y="-54" width="94" height="96" rx="21" fill="white" stroke="#385679" stroke-width="4"/><text y="17" font-size="55" text-anchor="middle">🟦</text></g>
+<use href="#shine" x="147" y="39" fill="#ffb122"/><use href="#shine" x="369" y="212" fill="#fff"/>
+</svg>
+</div>
+ <div class="intro">
+  <div class="eyebrow"><span class="badge">Konu 15</span><span>Robotik ve Kodlama</span></div>
+  <h1>Robotla kare çizelim</h1>
+ </div>
+ <p class="lesson"><strong>Bu derste</strong> İLERİ (yukarı), sağa dön, İLERİ (yukarı)… dört kenarlı kare; tekrar eden parçayı fark etme.</p>
+ <div class="chain" aria-label="Öğrenme zinciri"><span>Çizgi</span><i>→</i><span>Kare</span><i>→</i><span>Parça</span></div>
+</header>
+<nav id="tabs" aria-label="Etkinlikler" role="tablist"></nav>
+<main>
+ <section id="s2" role="tabpanel" aria-labelledby="tab2" hidden></section>
+ <section id="s3" role="tabpanel" aria-labelledby="tab3" hidden></section>
+ <section id="s4" role="tabpanel" aria-labelledby="tab4" hidden></section>
+ <section id="s5" role="tabpanel" aria-labelledby="tab5" hidden></section>
+ <section id="s6" role="tabpanel" aria-labelledby="tab6" hidden></section>
+</main>
+<footer><strong>Barış Öğretmen · Anaokulu Robotik ve Kodlama</strong><div><a href="../o/15.html">🎮 Bu haftanın oyunu</a><a href="./">📚 Bütün dijital etkinlikler</a></div></footer>
+</div>
+<div id="announce" aria-live="polite" aria-atomic="true" class="visually"></div>
+<div id="pop" hidden aria-hidden="true"></div>
+<script type="application/json" id="lesson-data">{"no":15,"ad":"Robotla kare çizelim","neden":"Tekrar eden parçayı fark etmek işi kısaltır: bu kodlamanın sırrıdır.","derste":"İLERİ (yukarı), sağa dön, İLERİ (yukarı)… dört kenarlı kare; tekrar eden parçayı fark etme.","kazanim":"Tekrar eden komut parçasını (desen) fark eder.","evde":"Evde dört adım yürüyüp dönerek \"kare yürüyüş\".","ogrenme_zinciri":"Çizgi ve köşeyi öğrendik → şimdi kare çizip tekrar eden parçayı buluyoruz → sırada desenler var.","komutlar_yasa_gore":{"3":["I","S","B"],"4":["I","G","S","L","B"],"5":["I","G","S","L","B"],"6":["I","G","S","L","B"]},"sayfalar":[{"baslik":"Dört Kenar, Dört Köşe","emoji":"🟦","tur":"karenin özellikleri","aciklama":"Karenin dört kenarı eşit uzunluktadır ve dört köşesi vardır.","yas":{"3":{"yonerge":"Karenin kenarlarını çiz. Köşelerine birer işaret koy.","beceri":"kare · ince motor","veli_notu_ve_cevap":"Köşeleri sayarak nokta koysun: 1, 2, 3, 4. Odada kare biçimli eşyaları birlikte arayın (pencere, kutu, fayans).","steps":[{"type":"*","count":2,"make":false,"walls":0,"hint":"Karenin kenarlarını çiz. Köşelerine birer işaret koy."},{"type":"choose","multi":false,"free":false,"answer":["4"],"options":["2","3","4"],"count":1,"hint":"Karenin kaç köşesi var?"}],"art":"Tjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNNTAsNSBMODSDAAYnMzkgTDUwLDM5IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOIQAEQgtd2lkdGg9IjKFABEQZGFzaGFycmF5PSIzLjIgMi6GACwNbGluZWNhcD0icm91bmSJABcDam9pboQAGBkvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNSIgcoEAaIIAlgYjMTZhMzRhhABFBT0iI2ZmZoQADoQAlgIwLjaZAE4CMC44hQBQAmZmZpkALAIzLjaEACyLARIEN2MzYWWGAM+DAHwBLjaFABKHARMBMSCNAJMBODTpAGcBMznaAGiEATbRAGgMZyB0cmFuc2Zvcm09IoEACxZsYXRlKDIwLDI0KSBzY2FsZSgwLjUpIosAKyhyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAUyPSItMTWEAIkHPSIjMGYxNzKFAm2EAKwCMS40iwD9gwD8Ay0xOS6CAc+GArAEZjk3MzGFAN2WAFQLIi8+CiAgPHJlY3QggQPZAjUiIIICHoMAIhM3IiBoZWlnaHQ9IjExIiByeD0iM4UAZgQzMzQxNaAAugAyiwBoADjhAGYCLTEygQBogQDWgwAmATI0hgBrATI5ggBrADmGAGsDOGJkZoUEQ5cAawA2jABrADmDAGoAMoUAagExOIYAagExMoIAagA1hQBqBGUwZjJmiAKhlABqhADVhwH4AC2DA10BLTeLAfaDAESKAiadAC2MAF4CMy4zhAAzAC6CADUCMC43hQA3jgS6AjQuN50AMAIKICCGBgYPLTMuNCwtNCBRMCwtMC44IIIAD4QAMosDuYMAp4MAEYYBGAAzhQATiwXpggBthwCgAS02ggCfggQjADGGBCOOBdaSAG2OBdmDA3qOAFIDZmFjY58DzI4AUpUApARkYzI2Mp4DyoIAUgYKICA8L2c+gQAEAnRleIECmwIxMzCBApwfMTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiICBmb250LXeDAqsDODAwIoIAEgNzaXplgQI/gwCKgwB5DT40IGtlbmFyPC90ZXh0jgBoADK8AGiDBasIPjQga8O2xZ9lhABphwEuAjExOIIBMAEzNIEBMQEyLoYAP4cHmoYATYMAEYQBLgEuNYsBfwExMoMBgcUAUQAzgwN4xQBRATQyvwBRBC9zdmc+"},"4":{"yonerge":"Kare olan şekillerin numaralarını seç.","beceri":"şekil tanıma · kare","veli_notu_ve_cevap":"Cevap: 1 ve 5 (büyük ve küçük kare). 2 dikdörtgendir: kenarları eşit değil. Büyüklük karenin adını değiştirmez.","steps":[{"type":"choose","multi":true,"free":false,"answer":["1","5"],"options":["1","2","3","4","5"],"count":2,"hint":"Kare olan şekillerin numaralarını seç."}],"art":"Xzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI3IiB5PSI4IiB3aWR0aD0iMjIiIGhlaWdodIIADBpmaWxsPSIjZmZmIiBzdHJva2U9IiMwZjE3MmGEABEALYMAOwguOCIvPjx0ZXiBAFkBMTiBAFofNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiICBmb250LXeDAGsDODAwIoIAEghzaXplPSIyLjeFAHwOOTRhM2I4Ij4xPC90ZXh0hgC8ADOCAGMBMTOGAL4AOIYAvgAxuAC+ATUygQBbxwC+ADKEAL4ccGF0aCBkPSJNODYsNyBMOTgsMzAgTDc0LDMwIFqFADejALOEABIObGluZWpvaW49InJvdW5kiADLATg2zADLADOEAMscY2lyY2xlIGN4PSIxMjAiIGN5PSIxOSIgcj0iMTGFADejAMuHALOBAE3KALQANIQAtIQCPQExNIIC+wExMoUCPgExNIcCPgA0hQBDrwDAATU0gQBcxwDAADWEAMAEL3N2Zz4="},"5":{"yonerge":"Her şeklin enini, boyunu ve kare olup olmadığını seç.","beceri":"ölçme · karşılaştırma","veli_notu_ve_cevap":"Cevap: A 3 ve 3, evet kare. B 5 ve 2, hayır (dikdörtgen). Karede en ile boy eşittir.","steps":[{"type":"choose","multi":false,"free":false,"answer":["3","3","Evet","5","2","Hayır"],"options":["2","3","4","5","Evet","Hayır"],"count":6,"hint":"Her şeklin enini, boyunu ve kare olup olmadığını seç."}],"art":"Yzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI0IiB5PSIxMC42IiB3aWR0aD0iNi42IiBoZWlnaHSDAA0dZmlsbD0iI2Y1ZjNmZiIgc3Ryb2tlPSIjYzRiNWZkhAARAC2DAEAELjM1Ii+GAGKCAFzcAGUCNy4y3QBlgwEsgQBrgwAigQBVxgBiggC+3ABlgQBc2wBlggEsAzIzLjjUAGKFASzZAGWBASPbAGWCASyCANCDACIDMTkuOIYAY4IADoIAZANub25lhABQCD0iIzBmMTcyYYQAEYUAYQc5Ii8+PHRleIIAYIIAwx05IiB0ZXh0LWFuY2hvcj0ic3RhcnQiICBmb250LXeDAGsDODAwIoIAEghzaXplPSIzLjKEAHoPIzdjM2FlZCI+QTwvdGV4dI0AYQExNrAAYgAyhgDchADOAz5lbjqEAGSEASUBNTGCAGSGArKHASEHNiIgcng9IjGIAYuJAYgFOTRhM2I4hAARhQEnADWFABIOZGFzaGFycmF5PSIxIC43jwE/ATI0xADeAmJveZQA3wEyMPQA3wMzMi41xADhB0thcmUgbWk/hADlCmNpcmNsZSBjeD0igQaeDHk9IjM4LjUiIHI9IjOFAD7HANOCBBkCMzkujAG0BW1pZGRsZZ4A1AA1hQCWCDY0NzQ4YiI+RY8AzQA14ADNADXPAM0ASIQAzQ5saW5lIHgxPSI4NiIgeTGBAMIBeDKDAA8EMj0iNDGEAKMIPSIjZTJlOGYwhAARhwDGhwTMATkwgQCuAzEzLjmFAsqBBSKFAsyIAsWxBS8AOYEAQ9sAZQExMIEE+t0AZoEF2twAZgIxNi6DBmTXAGaDAfoDMjAuNdUAY4EAQ9sAZYYB+toAZoQB+tkAZoUB+tgAZoMB+okCXQEzM4YAYgAxgQFRggBjrwi/ATEyggEpxQjAAEKEBP6MAGLZCMECMTM3ggBl7gjChADg2gjDhADh7wjEhADh4wjFAjEzMt8H+YEAZswH+pAIxwExNOEAz4QKacgAz4UIyQQvc3ZnPg=="},"6":{"yonerge":"Hangi kod bir kare çizer?","beceri":"kod analizi · test","veli_notu_ve_cevap":"Cevap: A. B kapanır ama uzun bir dikdörtgen çizer; C'de bir GERİ (aşağı) eksik, şekil kapanmaz. İLERİ = yukarı.","steps":[{"type":"choose","multi":false,"free":false,"answer":["A"],"options":["A","B","C"],"count":1,"hint":"Hangi kod bir kare çizer?"}],"art":"dzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48dGV4dCB4PSI2IiB5PSI5LjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiICBmb250LXdlaWdodD0iODAwIoIAEi9zaXplPSIzLjYiIGZpbGw9IiMwZjE3MmEiPkE8L3RleHQ+PGcgdHJhbnNmb3JtPSKBAAscbGF0ZSgxMSwzKSI+PHJlY3Qgd2lkdGg9IjgiIGiEAGMJIiByeD0iMS4yOIUAWwpmZmYiIHN0cm9rZYYAaYMAEQAtgwBDBTAuMjQiL4MAVwZ4PSIwLjQ4gQDcggAJgwAmAzcuMDSGAGyCAA4AcoEALgA5hgDKBDE2YTM0hQBhBT0ibm9uZYQADocAb4UAEwhkYXNoYXJyYXmDACsAL5UA/DE0LDQpIHJvdGF0ZSgwKSI+PHBhdGggZD0iTTAsLTIuNTYgTDIuMTYsLTAuMTYgTDAuOIgACwUyLjQgTC2KAAqDAB8ALYYANwBahQDIiQE3gQCagwAOhwDFADSFABQUbGluZWpvaW49InJvdW5kIi8+PC9nggAEkwDOATIw/wHKggBsggAO/wHK/wHKsAHKADn/AcqCAGyCAA6NAcoFMjU2M2VihABhlQEFhQATsgHKADn/AcuBATWEABSuAcsBMzj/AcuCAGyCAA7/Acv/AcuwAcsBNDf/AcuCAGyCAA6NAcsFZGMyNjI2hABhlQEFhQATsgHLATE4/wHMgQE2hAAUrgHMATU2/wHMggBsggAO/wHM/wHMsQHMATY1/wHMggBsggAOjQHMBWZhY2MxNYQAYZUBBYUAE7IBzAEyN94BzAQxZTI5M54GLbgBzwE3NP8Bz4IAbIIADv8Bz/8Bz4IAFJcBzxpjaXJjbGUgY3g9IjkxIiBjeT0iNyIgcj0iMy6UAaoFOTRhM2I4hAARhABxAC6FAVuIAToFMSAuNyIvjA8qAzIyLjnFDysAQp4PKwMxNi41/wKdlwKd/w1kggJxhwJ8igKRhgAKgwAfkQKbiQE3gQCagwAOhwDFoQKYkwDOATIw/wHNhQBsggAOjQHN/wucgQGXggHDhwALhgHEhgAKgwAf8gHOADn/Ac6FAGyCAA7/Ac7/Ac6wAc4BMzj/Ac6FAGyCAA7/Ac7/Ac6wAc4BNDf/Ac6FAGyCAA6NAc7/DW+CAZiCAcSHAAuGAcWGAAqDAB/xAc8BNTb/Ac+FAGyCAA6NAc//C6OCAZiCAcSHAAuGAcWGAAqDAB+RAc/IC6OTANMBNjX/AdKFAGyCAA7/AdL/AdKCABSuAdIBNzT/AdKFAGyCAA7/AdL/AdKCABSXAdKPD0cDMjAuNd0PSgEzNscedQBDng9KADOBAZeBAkeDAK7/Ap6HAp7/D0iCAnKHAn2KApKGAAqDAB+RApyJATeBAJqDAA6HAMWhApmTAM4BMjD/AcuDAGyCAA7/Acv/AcuwAcsAOf8By4MAbIIADo0By/8NdYEBlYIBwYcAC4YBwoYACoMAH/EBzAEzOP8BzIMAbIIADv8BzP8BzLABzAE0N/8BzIMAbIIADo0BzP8PP4IBloIBwocAC4YBw4YACoMAH/EBzQE1Nv8BzYMAbIIADo0Bzf8LmYIBloIBwocAC4YBw4YACoMAH5EBzcgLmZMA0wE2Nf8B0IMAbIIADv8B0P8B0IIAFJcB0I8NaQEzNNcNZwE5MYEBvwE0M7ENZgIyLjWFAJQMNjQ3NDhiIj5rYXJlP4QNaoQAZwIxMDSBAGgANosAZwRzdGFydJ4AZoYA+oMClwU+RGVuZTqEAGaEAo6EAGaGAooBOC6HAomBAA2DAEiKAUKDALyDABGEAUIDMC4yNYgC7QMxMTIu2gBhAjIwLoIDT9UAYQI5LjLZAGECMzcugg+61ABhADTaAF8BNTTbAeODAqMAMYEQ2YMAJYEAVcUAYoUCptcAZIUCqdgAZIQCrNcAZIUCr9cAZIMCstcAYoUCtdcAZIMCuAIyNC7UAxqFArjXAGSFArjYAGSEArjXAGSFArjXAGSDArjXAGKFArjXAGSDArgDMzMuMtMAYoUCuNcAZIUCuNgAZIQCuNcAZIUCuNcAZIMCuNcAYoUCuNcAZIMCuIYDFwI1OC6HDcEAM4cY4YgMcIYLI4MAEYYAYQA1hA2FADaBDAKTDT0YMTA4LjIsMzcuNzQpIHNjYWxlKDAuMTcpIosAMoMNYCEwKSI+CiAgCiAgPGxpbmUgeDE9IjAiIHkxPSItMTkiIHgyggAQAzI9Ii2IDe6TAKYBMS6BDl+HDQYAMIINBQItMTmBAMECPSIyhAD3BSNmOTczMYcR35QAVAUiLz4KICCFAVuBAIgDeT0iNYUBWwA3hgFYATExggEmADOFAGYEMzM0MTWgALoAMosAaIIDsdwAZgEtMYIDtYEA1oMAJgAyhwKJATI5ggBrADmGAGsDOGJkZoUOL5cAawA2jABrADmDAGqGAvQAMYcCkwExMoIAaoYOEwRlMGYyZp4Cm4YA1YcB+AEtNIMB+YIrr4YB9oMARIoCJp0ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwAgogIIYQaQ8tMy40LC00IFEwLC0wLjggggAPhAAyoQOzAjEuM4UAEwZsaW5lY2FwhhAyjADRADaCAJ8AOYEAnAAxhgQdjRpokwBtADCBAe+IAFODA3qOAFKMEbqlAFKVAKSMFamZAFICCiAggRErgQAEA3N2Zz4="}}},{"baslik":"Kare Yürüyüşü","emoji":"👣","tur":"ayak izleriyle kare","aciklama":"Yere bantla bir kare yapın; çocuk kenarları adım adım yürüyerek kareyi bedeniyle tanısın.","yas":{"3":{"yonerge":"Ayak izlerini boyayarak karenin etrafında yürü. Her köşedeki yıldızı da boya.","beceri":"kare · beden","veli_notu_ve_cevap":"Yere bantla ya da iple bir kare yapın; ayak izlerine basarak yürüsün. Her köşede durup \"köşe!\" desin.","steps":[{"type":"*","count":2,"make":false,"walls":0,"hint":"Ayak izlerini boyayarak karenin etrafında yürü. Her köşedeki yıldızı da boya."}],"art":"YDxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI0NiIgeT0iNSIgd2lkdGg9IjM0IiBoZWlnaHSCAAwdZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjZTJlOGYwhAARAC2DAD4SLjUiLz48ZyB0cmFuc2Zvcm09IoEAC0tsYXRlKDUxLjY3LDUpIHJvdGF0ZSg5MCkgc2NhbGUoMC43KSI+PGVsbGlwc2UgY3g9IjAiIGN5PSIxIiByeD0iMi40IiByeT0iMy42hgCUAWZmhACACD0iIzBmMTcyYYQAEYUAkQo2IiAvPjxjaXJjbIIAWQMtMS44ggBcAC2BAE0Ecj0iLjeqAFQBNCKLAFMCMC42gwBTADTBAFHMAFDDAPMBL2eVAdwHODAsMTAuNjeFAd0BMTj/Ad62AOuIAFPMAY7MAFDDAPOXAd4HNzQuMzMsMzmFAd4BMjf/Ad62AOuIAFPMAY7MAFDDAPOXAd4HNDYsMzMuMzOFAd7/Ady2AOmIAFPMAYzMAFDDAPOXAdwBNjP/B3HCAOaIAFPMAYnMAFDDAPOXAdkEODAsMjKFAdr/B264AOiIAFPMAYvMAFDDAPOXAdsANv8Ha/8B254AUcwAUMMA85cB2wE0NogDtv8B2bYA5ogAU8wBicwAUMMA85cB2YILIv8Ha8EA6YgAU8wBjMwAUMMA85cB3AE4MIsLIP8HbrgA64gAU8wBjswAUMMA85cB3oISlv8HccMA64gAU8wBjswAUMMA85cB3gE0NosSmP8B3LYA6YgAU8wBjMwAUMMA85oB3AA1hgHOPzMpIj48cGF0aCBkPSJNMCwtOS41IEwyLjgsLTMgTDkuNSwtMi44IEw0LjMsMS42IEw2LDguNSBMMCw0LjYgTC2DAA8ALYUAIAAthgA0AC2CAEcAWqkAwAIxLjGFABMObGluZWpvaW49InJvdW5kmwDZATgw/wDZ0wDZATM5/wDazgDaATQ2/wDaugDaAnRleIEaEwEyMIEaE04yMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiICBmb250LXNpemU9IjE2Ij7wn6eSPC90ZXh0hgBgATEyghp0ATE4kwBhggBFAHeDGoUDODAwIoIAEoIAVwAzhQD4GjQ3NTU2OSI+QXlhayBpemxlcmluaSBib3lhLJQAdAEyNMMAdA1rYXJleWkgecO8csO8IYQAbwQvc3ZnPg=="},"4":{"yonerge":"Eksik kenarda kaç adım olmalı?","beceri":"kare · tamamlama","veli_notu_ve_cevap":"Alttaki kenarın 3 izi eksik. Diğer kenarlara bakıp aynı sayıda iz çizsin: karenin kenarları eşittir.","steps":[{"type":"choose","multi":false,"free":false,"answer":["3"],"options":["1","2","3","4"],"count":1,"hint":"Eksik kenarda kaç adım olmalı?"},{"type":"*","count":3,"make":false,"walls":0,"hint":"Eksik ayak izlerini çiz."}],"art":"YDxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI0MCIgeT0iNSIgd2lkdGg9IjM0IiBoZWlnaHSCAAwdZmlsbD0iI2Y4ZmFmYyIgc3Ryb2tlPSIjZTJlOGYwhAARAC2DAD4SLjUiLz48ZyB0cmFuc2Zvcm09IoEAC0tsYXRlKDQ1LjY3LDUpIHJvdGF0ZSg5MCkgc2NhbGUoMC43KSI+PGVsbGlwc2UgY3g9IjAiIGN5PSIxIiByeD0iMi40IiByeT0iMy42hgCUAWZmhACACD0iIzBmMTcyYYQAEYUAkQo2IiAvPjxjaXJjbIIAWQMtMS44ggBcAC2BAE0Ecj0iLjeqAFQBNCKLAFMCMC42gwBTADTBAFHMAFDDAPMBL2eVAdwHNzQsMTAuNjeFAd0BMTj/Ad62AOuIAFPMAY7MAFDDAPOXAd4HNDAsMzMuMzOFAd7/Ady2AOmIAFPMAYzMAFDDAPOXAdwANf8Fk8MA5ogAU8wBicwAUMMA85cB2QQ3NCwyMoUB2v8FkLgA6IgAU8wBi8wAUMMA85cB2wE0MIgB2/8B2bYA5ogAU8wBicwAUMMA85cB2QQ2OC4zM/8FkMIA6YgAU8wBjMwAUMMA85cB3AE3NIsJRf8Fk7gA64gAU8wBjswAUMMA85cB3gE0MIsNAf8B3LYA6YgAU8wBjMwAUMMA85cB3IIFlgEzOYUB3AEyN7oB3gNub25lhACGCD0iIzk0YTNiOIQAEYUAlwA2hQASDmRhc2hhcnJheT0iMSAuN4sBAZkB9aIAa4EBAogAU5YBpbIAUcwAUMMA85cB9QE1N/8B8v8B8rQAUcwAUMMA85cB8oIUoP8B9f8B9bMAUcwAUMMA85cB9QQxNiwyNIYB5gI0KSKLACuDAgwRMCkiPgogIAogIDxsaW5lIHgxgQICCnkxPSItMTkiIHgyggAQBTI9Ii0xNYQAh5UGdAAxggCZhwDrgwJPBC0xOS41gQDqADKEAOkFI2Y5NzMxhQInlgBUBSIvPgogIIUX3IEAiIkX3QA3hhfcADGDArgAM4UAZgQzMzQxNaAAugAyiwBoADjhAGYCLTEygQBogQDWgwAmADKHGK0BMjmCAGsAOYYAawM4YmRmhQISlwBrADaMAGsAOYMAagAyhQBqATE4hgBqATEyggBqADWFAGoEZTBmMmaIAo2UAGqEANWHAfgBLTSDAfkAN4sB9oMARIoCJp0ALYwAXgIzLjOEADMALoIANQAwhgNDgQkfiwBhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyiwOlgwCngwARhgEYADOFABMNbGluZWNhcD0icm91bmSDAG2HAKAALYMEYQA5gQCcADGGBW0FIzE2YTM0hQBclQBtADCBAe+IAFODA3qOAFIDZmFjY58DzI4AUpUApARkYzI2Mp4DyoIAUgIKICCBBLoGL2c+PHRleIECmwExMIIbsR4xNSIgdGV4dC1hbmNob3I9InN0YXJ0IiAgZm9udC13gwKqAzgwMCKCABIHc2l6ZT0iMi6GAx6DAHogPkJpciBrZW5hcsSxbiBpemxlcmkgZWtzaWshPC90ZXh0jgB8ATIyxAB8BEVrc2lrhAB1BMOnaXoujQB0gwP2ATMziwB0IW1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWyEAJGCAH8GOSI+8J+Ro4QAYAQvc3ZnPg=="},"5":{"yonerge":"Her kenardaki adımları say. Dört sayıyı sırayla seç.","beceri":"sayma · eşitlik","veli_notu_ve_cevap":"Cevap: her kenar 3 adım. Hep aynı sayı: karenin kenarları eşittir. Sırayla İLERİ (yukarı), SAĞ, GERİ (aşağı), SOL.","steps":[{"type":"choose","multi":false,"free":false,"answer":["3","3","3","3"],"options":["2","3","4"],"count":4,"hint":"Her kenardaki adımları say. Dört sayıyı sırayla seç."}],"art":"Xzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI4IiB5PSI1IiB3aWR0aD0iMzQiIGhlaWdodIIADB1maWxsPSIjZjhmYWZjIiBzdHJva2U9IiNlMmU4ZjCEABEALYMAPhIuNSIvPjxnIHRyYW5zZm9ybT0igQALTGxhdGUoMTMuNjcsNSkgcm90YXRlKDkwKSBzY2FsZSgwLjY1KSI+PGVsbGlwc2UgY3g9IjAiIGN5PSIxIiByeD0iMi40IiByeT0iMy42hgCVAWZmhACBCD0iIzBmMTcyYYQAEYUAkgo2IiAvPjxjaXJjbIIAWQMtMS44ggBcAC2BAE0Ecj0iLjeqAFQBNCKLAFMCMC42gwBTADTBAFHMAFDDAPMBL2eVAd0HNDIsMTAuNjeFAd4BMTj/Ad+3AOyIAFPMAY/MAFDDAPOXAd8HMzYuMzMsMzmFAd8BMjf/Ad+3AOyIAFPMAY/MAFDDAPOXAd8GOCwzMy4zM4UB3v8B3LcA6YgAU8wBjMwAUMMA85cB3AEyNf8HdMMA54gAU8wBiswAUMMA85cB2gQ0MiwyMoUB2/8HcYEATbQA6YgAU8wBjMwAUMMA85cB3AEyNf8Hbv8B3J4AUcwAUMMA85cB3AA4iAO3/wHZtwDmiABTzAGJzABQwwDzlwHZggsm/wduwgDqiABTzAGNzABQwwDzlwHdATQyiwsl/wdxgQBNtADsiABTzAGPzABQwwDzlwHfghKe/wd0/wHfhAARlQBRzABQwwDzlwHfADiLEp//Ady3AOmIAFPMAYzMAFDDAPMBL2eJAFaDAFQBMzmBAFIAMoUAUQwxNmEzNGEiLz48dGV4hxbiITQzLjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiICBmb250LXeDFvUDODAwIoIAEgNzaXplgwH+igBdDD5iYcWfbGE8L3RleHSGF0sBNTSBAGoAM4UXTAEyNocXTAA4ggJNADOFAE2KAPuYF1CEAMoBNjeBAGECOC41swDKhgK/gwFqCD4xLiBrZW5hcoQAzJMDPgU2MSwxMSmEGDeDAJ0BMTKGAN8BMTKCAN8CMS45hgGMigDigwBzgwARhADiBTAuMzYiL4MAWYECfgE3MoEA5oIACYMAJgMxMC41hwFNgwAPggBxADSNAaCDAGMFPSJub25lhAAOhwBxhQATCGRhc2hhcnJheYMAK5YYvAI2LDaHBDsjIj48cGF0aCBkPSJNMCwtMy44NCBMMy4yNCwtMC4yNCBMMS4yiAALBTMuNiBMLYoACoMAHwAthgA3AFqFAMiJATmBAJqDAA6HAMUANoUAFA5saW5lam9pbj0icm91bmSEAy0BL2eNAjoBMzCzAjkANYUAmxI2NDc0OGIiPmthw6cgYWTEsW0/hAI8hAHDADaBADADeT0iM4YBwQA5hgG9ADeEAbmGAo6JAPAGIzk0YTNiOIQAEYQA8wEuNYUAEocBtwMxIC43iAI/ADiFAHyFAHvMA4YBOTWDAGPIA4gAMqIDiAM4OS41/wOKhwBuggAPggBxhwOKBTI1NjNlYoQAY5UCxYUAE4cB04EAK6IDigA5/wOLgQE3hAAUnwOLhQI/4gONATkxggBthgHC5AOLATExgwB7hQB6zAOKATEyggdyyAOJADOiA4kCMTE4/wOIhwBuggAPggBxhwOIBGRjMjYyhQKglQLChQAThwHQgQArogOIATE4/wOJgQE4hAAUnwOJhAI+4gOIAjExOYQD+IYBxeUDiwAzhQB9hQB8zQONADWBARLLA48ANKMDjwE0Nv8HGaADkQRmYWNjMYUBtZUCyoUAE4cB1oEAK6IDkQEyN94DkQQxZTI5M54H46oDlIUCReMDlgA0gg4e5wOUBC9zdmc+"},"6":{"yonerge":"Evde iki kare yürü: biri kenarı 2, öbürü 3 adım. Her karede toplam adımı çentikle say.","beceri":"sayma · karşılaştırma","veli_notu_ve_cevap":"Küçük kare 8, büyük kare 12 adım. Çentikleri sayarak bulsun; hangisinin daha çok olduğunu karşılaştırın.","steps":[{"type":"choose","multi":false,"free":false,"answer":["8","12"],"options":["4","8","10","12"],"count":2,"hint":"Evde iki kare yürü: biri kenarı 2, öbürü 3 adım. Her karede toplam adımı çentikle say."}],"art":"STxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48dGV4dCB4PSI2IiB5gQAGJXRleHQtYW5jaG9yPSJzdGFydCIgIGZvbnQtd2VpZ2h0PSI4MDAiggASRXNpemU9IjIuOCIgZmlsbD0iIzBmMTcyYSI+S8O8w6fDvGsga2FyZSAoaGVyIGtlbmFyIDIgYWTEsW0pPC90ZXh0PjxyZWOBAIAAOIEAgBExNC41IiB3aWR0aD0iMTgiIGiDAHQAMYUAYxRub25lIiBzdHJva2U9IiNjYmQ1ZTGEABEALYQAOwEuNoUAExFkYXNoYXJyYXk9IjIgMS40Ii+GAPYBNDKCAHcAOLIA+AA3hACVhQD4ClRvcGxhbSBrYcOnggDpAD+MAOmDAHMBMjGGAOgAMoYA6AQ4IiByeIMAwIMAWwJmZmaEAMwIPSIjOTRhM2I4hAARhADwAS41hQAShwDvAzEgLjePAO4AM7MB5gA1hQCTEjY0NzQ4YiI+w6dlbnRpayBhdDqMAOcANYIB0QEzMYcB0QEyNoYA6QA32ADpADmCAOmzAOiFAmuFAdYDQsO8eZACzQAzggHkjQLNATk0gQCAATEwhgD7ADeGAPsAMoUCN8kCzAExMoIBc+gCzYQAdPACzoQAfOECzwExNIIB0+oC0AQvc3ZnPg=="}}},{"baslik":"Tekrar Eden Parça","emoji":"🔁","tur":"kare kodunda tekrar","aciklama":"Kare kodunda aynı kartlar ikişer ikişer gelir; bazı şekillerde bütün bir parça tekrar eder.","yas":{"3":{"yonerge":"Üst ve alt sıradaki boşluklara hangi boyda kare gelmeli?","beceri":"örüntü · kare","veli_notu_ve_cevap":"Üst sırada hep aynı kare gelir: büyük kare çizilir. Alt sırada büyük–küçük tekrar eder: büyük kare gelir.","steps":[{"type":"choose","multi":false,"free":false,"answer":["Büyük","Büyük"],"options":["Büyük","Küçük"],"count":2,"hint":"Üst ve alt sıradaki boşluklara hangi boyda kare gelmeli?"}],"art":"YDxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIxMSIgeT0iNSIgd2lkdGg9IjE0IiBoZWlnaHSCAAwkcng9IjEiIGZpbGw9IiNiZmRiZmUiIHN0cm9rZT0iIzBmMTcyYYQAEQAtgwBFAy43Ii+GAGQBMzPeAGQBNTXeAGQBNzepAGQCZmZmhABQCD0iIzk0YTNiOIQAEYUAYQA2hQASEGRhc2hhcnJheT0iMS4yIC44iAB7gwGnADKlAHwDZGU2OIUAz6MA4AIzNi6CAUYCMjguhgBpADeGAGgAN8EAZ4MBq9oAzAE4MOEAzAE5OYIAZYYAY5sAzL8CFAxnIHRyYW5zZm9ybT0igQALGGxhdGUoMTQ2LDIyKSBzY2FsZSgwLjQ1KSKLAC0ocm90YXRlKDApIj4KICAKICA8bGluZSB4MT0iMCIgeTE9Ii0xOSIgeDKCABAFMj0iLTE1hACNlQESDzEuNCIvPjxjaXJjbGUgY3iBAD0BY3mBAE0HLjUiIHI9IjKGAQEDOTczMYUA4ZYAVAUiLz4KICCFAWiBAIiJA3yHAcsBMTGCAWcAM4UAZgQzMzQxNaAAugAyiwBoADjhAGYCLTEygQBogQDWgwAmADKHAjgBMjmCAGsAOYYAawM4YmRmhQIqlwBrADaMAGuCAqGBAHKEACUAOIYAagExMoIAagA1hQBqA2UwZjKfBRqGANWHAfgBLTSDAfkAN4sB9oMARIoCJp0ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyAm5vbqABGAAzhQATDWxpbmVjYXA9InJvdW5kgwBthwCgAS02ggCfADmBAJwCMS42hABqBSMxNmEzNIUAXJUAbQAwgQHviABTgwN6jgBSA2ZhY2OfA8yOAFKVAKQEZGMyNjKeA8qCAFIGCiAgPC9nPoIABANzdmc+"},"4":{"yonerge":"Turuncu karenin her kenarında kaç adım var? Sırayla seç.","beceri":"sayma · tekrar","veli_notu_ve_cevap":"Cevap: 2, 2, 2, 2. Her kenarda aynı sayı tekrar eder; kod da tekrar eder: iki İLERİ (yukarı), iki SAĞ, iki GERİ (aşağı), iki SOL.","steps":[{"type":"choose","multi":false,"free":false,"answer":["2","2","2","2"],"options":["1","2","3"],"count":4,"hint":"Turuncu karenin her kenarında kaç adım var? Sırayla seç."}],"art":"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"},"5":{"yonerge":"Yan yana gelen aynı kartları eşleştir. Kaç ikili var?","beceri":"örüntü · kod okuma","veli_notu_ve_cevap":"Cevap: 4 ikili, yani 4 kenar. Her ikili bir kenar çizer. Kodu sağdaki ızgarada çizip kareyi görsün.","steps":[{"type":"choose","multi":false,"free":false,"answer":["4"],"options":["2","3","4","5"],"count":1,"hint":"Yan yana gelen aynı kartları eşleştir. Kaç ikili var?"},{"type":"=","code":"IISSGGLL","map":{"w":3,"h":3,"start":[0,2],"end":[0,2],"walls":[],"icons":{},"via":[]},"hint":"Kartlarla karenin dört kenarını çizdir."}],"art":"dDxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48dGV4dCB4PSI0IiB5PSI3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiICBmb250LXdlaWdodD0iODAwIoIAEjhzaXplPSIyLjkiIGZpbGw9IiMwZjE3MmEiPkthcmUga29kdTo8L3RleHQ+PGcgdHJhbnNmb3JtPSKBAAsfbGF0ZSg0LDEwKSI+PHJlY3Qgd2lkdGg9IjExLjUiIGiDAG+CAA4Hcng9IjEuODSFAGoKZmZmIiBzdHJva2WGAHiDABEALYMASQUwLjM1Ii+DAF0GeD0iMC42OYEA6IIACYMAJgQxMC4xMocAcIIAD4IAcQEzOIUAcQQxNmEzNIUAYwU9Im5vbmWEAA6GAHEBMjmFABQIZGFzaGFycmF5gwAsAC+VAQURNS43NSw1Ljc1KSByb3RhdGUogQEUIXBhdGggZD0iTTAsLTMuNjggTDMuMTEsLTAuMjMgTDEuMTWJAAwGMy40NSBMLY0ADIMAJAAthgA9AFqFANWJAUaBAKaDAA6GANIBMzWFABQUbGluZWpvaW49InJvdW5kIi8+PC9nggAEkwDaAzE3LjP/AeKCAdOFAHCCAA+CAHH/AeL/AeKEABSuAeIDMzAuNv8B4oIB04UAcIIAD4IAcYcB4gUyNTYzZWKEAGOUARDDAeIAOYEBFf8B44IBRIQAFK4B4wM0My45/wHjggHUhQBwggAPggBx/wHj/wHjhQAUrgHjAzU3LjL/AeOCAdSFAHCCAA+CAHGHAeMFZGMyNjI2hABjlAEQwwHjATE4gQEW/wHkggFFhAAUrgHkAzcwLjX/AeSCAdWFAHCCAA+CAHH/AeT/AeS4AeQDODMuOP8B5IIB1YUAcIIAD4IAcYcB5ARmYWNjMYUA7pQBEMMB5AEyN4EBFt8B5AQxZTI5M50GgrkB5wM5Ny4x/wHnggHYhQBwggAPggBx/wHn/wHngQFIhAAUlwHnig+GATMysg+HhgFzgwHWID5BeW7EsSBpa2kga2FydCA9IGJpciBrZW5hci4gS2HDp4IADAcgYnVsZHVuP4QPq4QB9gE5MoEAjwEyN4cB8oYB7wA3hgJeADaFAHmKAl0FOTRhM2I4hAARhAEVAC6GAROHAeoDMSAuN4gCcwExMoIBDQA1hgB9ADGGAH0BMTGTAHMENjQ3NDiFAZaEAHMCMC4yiQLQAjEzNdcAXQE0NtcAXYMBFwExNtEAXoMBGNMAXoMBGdMAXoMBGogCr8cAXoMBGtMAXoMBGtMAXoMBGoYCkQEzM4YAXQEzM4QAXYgEwoYERYMAEYYAXYMD9wMwLjg4lwWbFTEyOS41LDMzKSBzY2FsZSgwLjIyKSKLAC+DBbUhMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAMyPSItiAZKkwCjDzEuNCIvPjxjaXJjbGUgY3iBAD0BY3mBAE2BAL4CPSIyhAD0BSNmOTczMYcKaZQAVAUiLz4KICCFAVSBAIiJAVQAN4YBUwExMYIBI4UBWgUjMzM0MTWgALoAMosAaAA44QBmAS0xggXrgQDWgwAmATI0hgBrATI5ggBrhhXpBDM4YmRmhQXblwBrADaMAGuCCEmBAHKEACUAOIYAaoQIQgA1hQBqBGUwZjJmngKYhgDVhwH4AS00gwH5ADeLAfaDAESKAiadAC2MAF4CMy4zhAAzAC6CADUCMC43hQA3AmZmZowAYQEuN50AMAIKICCGCL4PLTMuNCwtNCBRMCwtMC44IIIAD4QAMqEDsAIxLjOFABMGbGluZWNhcIYIgYwA0QA2ggCfADmBAJyIB9iMFRuTAG0AMIEB74gAU4MDeo4AUowKFqUAUpUApIwOM5kAUgIKICCBCXqBAAQDc3ZnPg=="},"6":{"yonerge":"Tekrar eden parçayı bul. Kaç kez tekrarlanıyor? Kısa kodu dene.","beceri":"döngü · tekrar","veli_notu_ve_cevap":"Cevap: 3 kez [İLERİ (yukarı), SAĞ, GERİ (aşağı), SAĞ]. Çizgi kale burcuna benzer. Döngü uzun kodu kısaltır.","steps":[{"type":"^","code":"ISGSISGSISGS","groups":[["3","ISGS"]],"map":{"w":7,"h":2,"start":[0,1],"end":[6,1],"walls":[],"icons":{},"via":[]},"hint":"Tekrar eden parçayı bul. Kaç kez tekrarlanıyor? Kısa kodu dene."}],"art":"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"}}},{"baslik":"Kareden Ev Yap","emoji":"🏠","tur":"kare + üçgen = ev","aciklama":"Bir kare ve bir üçgen birleşince ev olur; şekilleri birleştirip yeni resimler yaparız.","yas":{"3":{"yonerge":"Ev, bir kare ile bir üçgenden oluşur. Kare duvarı bir renge, üçgen çatıyı başka renge boya.","beceri":"şekil · boyama","veli_notu_ve_cevap":"Boyarken \"Bu kare, bu üçgen\" diye adlandırın. Kapı ve pencere de çizebilir.","steps":[{"type":"*","count":2,"make":false,"walls":0,"hint":"Ev, bir kare ile bir üçgenden oluşur. Kare duvarı bir renge, üçgen çatıyı başka renge boya."}],"art":"dzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMzgsMTUgTDU2LDIgTDc0LDE1IFoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzBmMTcyYYQAEQktd2lkdGg9Ii45hQASJWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjQyIiB5PSIxNSIggwA4CTI4IiBoZWlnaHSCAAyqAHMFLz48dGV4gQBbAjEwNIIAXB00IiB0ZXh0LWFuY2hvcj0ic3RhcnQiICBmb250LXeDAGsDODAwIoIAEghzaXplPSIzLjKFAHyDAG4UPsO8w6dnZW4gw6dhdMSxPC90ZXh0hwEzDjk4LDggbDQsLTMgNCwzeoQAPwNub25lhACqBz0iIzQ3NTU2hgEchAC7ADWQALsBMzLEALsJa2FyZSBkdXZhcoQAt4QBggE5OIEAawEyN4UBggA1hgGBADWEAEmnAMUMZyB0cmFuc2Zvcm09IoEACxdsYXRlKDE1MiwyNSkgc2NhbGUoMC40KSKLACwocm90YXRlKDApIj4KICAKICA8bGluZSB4MT0iMCIgeTE9Ii0xOSIgeDKCABAFMj0iLTE1hACEhgDsgwARhACVDzEuNCIvPjxjaXJjbGUgY3iBAD0BY3mBAE0GLjUiIHI9IoYBLwVmOTczMTaEAEOWAFQFIi8+CiAghQFEgQCIAHmBAS+DACIAN4YBRAgxMSIgcng9IjOFAGYEMzM0MTWgALoAMosAaIIBq9wAZgEtMYIDlYEA1oMAJgEyNIYAawEyOYIAawA5hgBrBDhiZGY4hABalwBrADaMAGsAOYMAagAyhQBqADGHBAABMTKCAGqFAocFI2UwZjJmiAKKlABqhADVhwH4AS00gwH5ADeLAfaDAESKAiadAC2MAF4CMy4zhAAzAC6CADUCMC43hQA3AmZmZowAYQEuN50AMAIKICCGBGAPLTMuNCwtNCBRMCwtMC44IIIAD4QAMosDooMAp4MAEYYBGAAzhQATBmxpbmVjYXCGBZWMANEANoIAnwA5gQCcAjEuNoQAagUjMTZhMzSFAFyVAG0AMIEB74gAU4MDeo4AUgNmYWNjnwPMjgBSlQCkBGRjMjYyngPKggBSBgogIDwvZz6CAAQDc3ZnPg=="},"4":{"yonerge":"Evin üç parçasını doğru yerlerle eşleştir.","beceri":"şekil · kes-yapıştır","veli_notu_ve_cevap":"Makası bir büyük kullansın. Önce yapıştırmadan yerleştirip denesin: \"Çatı nereye gelir?\" Kare pencereyi istediği yere koysun.","steps":[{"type":"−","pairs":[["Çatı","Üst"],["Duvar","Alt"],["Pencere","İç"]],"hint":"Evin üç parçasını doğru yerlerle eşleştir."}],"art":"eDxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNNiwxNyBMMjIsNSBMMzgsMTcgWiIgZmlsbD0iI2ZkZTY4YSIgc3Ryb2tlPSIjMGYxNzKFABELLXdpZHRoPSIuNiIvhwBSBTMsMTguNYEAVAQzIEw0MYIAD4UAVgNub25lhABCCD0iIzY0NzQ4YoQAEYQAUwMwLjQ1hQAUE2Rhc2hhcnJheT0iMC43MiAwLjYzhQAdDWxpbmVjYXA9InJvdW5kiQAXA2pvaW6EABgXLz48cmVjdCB4PSIxMiIgeT0iMjEuNSIggwBwCTIwIiBoZWlnaHSCAAyCAKsFI2JmZGJmiACuoQEBEzEwLDE5LjUgaDI0IHYyNCBoLTI0/wEAhAEAATQ3ggEAADaFAP4AMYcA/gAxhgD+BGZjYTVhhQCHpAD+EDQ1LDI0IGgxNCB2MTQgaC0x/wD8Azx0ZXiBAPwANYIB/E8xNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiICBmb250LXNpemU9IjciPuKcgu+4jzwvdGV4dIcA/xQxMDYsMTYgTDEyMiw0IEwxMzgsMTaVAQIFOTRhM2I4hAARhAECAS43hQAShwEABDEuNiAxiAHJADGDAsoAMYYBypICyMAAdYQBQgExMoIAdQE0MZMBQ4IBJwB3gwCFAzgwMCKCABKCATkCMi41hACWhACIEj5idXJheWEgeWFwxLHFn3TEsXKEAVaEAHUAN4IAdAEyOLEAdAA2jQByAuKGkoQAYwQvc3ZnPg=="},"5":{"yonerge":"Önce kareleri, sonra üçgenleri say.","beceri":"şekil · sayma","veli_notu_ve_cevap":"Cevap: 3 kare (baş, iki ayak), 3 üçgen (iki kulak, burun). Gövde ve kollar dikdörtgendir, kare değil.","steps":[{"type":"choose","multi":false,"free":false,"answer":["3","3"],"options":["1","2","3","4"],"count":2,"hint":"Önce kareleri, sonra üçgenleri say."}],"art":"dzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cGF0aCBkPSJNMjYsNyBMMzAsMS41IEwzNCw3IFoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzBmMTcyYYQAEQstd2lkdGg9Ii42Ii+HAFAAM4EAUAA0gwBQADS0AFARcmVjdCB4PSIyNyIgeT0iNyIggwAfCTE2IiBoZWlnaHSCAAyoAFoAN4kAWgAygQBaATIzhQBbADKIAFsANLcAWwExMIIAWwA1hQBbATEyhgBbADWqAFqJAQ8BNDjUAFoBMjSBAFoAM4YBaocBDqsBaIkAWQA0ggENxgBZhgJrETEsMTYgTDM1LDEyIEwzOSwxNqwCbAc1Ii8+PHRleIEAqgA3ggFdHjEyIiB0ZXh0LWFuY2hvcj0ic3RhcnQiICBmb250LXeDALoDODAwIoIAEgZzaXplPSIzhQB5gwBrED5LYcOnIGthcmU/PC90ZXh0hgEThABphgHGkAETA25vbmWEALGGAFeDABGFAMKBAROEAFkAOIMAWQA0hQBZiALUCDgiIHJ4PSIxLoUAY4sBJQU5NGEzYjiEABGFAGMANYUAEgxkYXNoYXJyYXk9IjEgggL0iwE9ATMwxwE9BsO8w6dnZW6FAUCFAfoSNzgsMzkgTDgxLDMzIEw4NCwzOYYB+rYBOAEzMuYBOAxnIHRyYW5zZm9ybT0igQALF2xhdGUoMTQ2LDI0KSBzY2FsZSgwLjQpIosALChyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAQyPSItMYUAipUBEA8xLjQiLz48Y2lyY2xlIGN4gQA9AWN5gQBNBy41IiByPSIyhgD+BDk3MzE2hABDlgBUBSIvPgogIIUBZoEAiAB5gQSngwAiADeGAWUBMTGCAWaGAgsEMzM0MTWgALoAMosAaIIBzdwAZgEtMYIGQYEA1oMAJgEyNIYAawEyOYIAawA5hgBrAzhiZGaFAieXAGsANowAawA5gwBqhgKgATE4hgBqATEyggBqhgX/BGUwZjJmngMFhgDVhwH4AS00gwH5ADeLAfaDAESKAiadAC2MAF4CMy4zhAAzAC6CADUCMC43hQA3AmZmZowAYQEuN50AMAIKICCGBBwPLTMuNCwtNCBRMCwtMC44IIIAD4QAMqEEHQIxLjOFABMNbGluZWNhcD0icm91bmSDAG2HAKABLTaCAJ8AOYEAnIgEJAQxNmEzNIUAXJUAbQAwgQHviABTgwN6jgBSA2ZhY2OfA8yOAFKVAKQEZGMyNjKeA8qCAFIGCiAgPC9nPoIABANzdmc+"},"6":{"yonerge":"Sekiz kartla evin duvarını kare şeklinde çizdir.","beceri":"kodlama · şekil birleştirme","veli_notu_ve_cevap":"Cevap: İLERİ (yukarı), İLERİ, SAĞ, SAĞ, GERİ (aşağı), GERİ, SOL, SOL, BAŞLAT. Çatı köşeden köşeye elle çizilir.","steps":[{"type":"=","code":"IISSGGLL","map":{"w":5,"h":4,"start":[1,3],"end":[1,3],"walls":[],"icons":{},"via":[]},"hint":"Sekiz kartla evin duvarını kare şeklinde çizdir."},{"type":"*","count":2,"make":false,"walls":0,"hint":"Şimdi çatıyı ve istediğin ayrıntıları ekle."}],"art":"Yjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI0IiB5PSI0LjUiIHdpZHRoPSI4LjYiIGhlaWdodIMADRpmaWxsPSIjZmZmIiBzdHJva2U9IiM2NDc0OGKEABEALYMAPQUwLjI1Ii+GAF8DMTIuNtoAYgMyMS4y2wBiAjkuONoAYgIzOC7bAYiCAF8DMTMuMdIAYIUB6NYAY4UB6dcAY4QB6tYAY4UB69YAY4IAYAMyMS430gBghQHs1gBjhQHs1wBjhAHs1gBjhQHs1gBjggBgAzMwLjPSAGCFAezWAGOFAezXAGOEAezWAGOFAezWAGOCAGCIBiMBNDOGAF4DMzQuNIQAXwNub25lhABOCD0iIzBmMTcyYYQAEYYAXxs1IiByeD0iMC42OSIvPjxnIHRyYW5zZm9ybT0igQALHGxhdGUoMTYuOSwzNC45NCkgc2NhbGUoMC4xOCkiiwAxKHJvdGF0ZSgwKSI+CiAgCiAgPGxpbmUgeDE9IjAiIHkxPSItMTkiIHgyggAQBTI9Ii0xNYQAlJUApQ8xLjQiLz48Y2lyY2xlIGN4gQA9AWN5gQBNgQDAAj0iMoQA9gYjZjk3MzE2hABDlgBUBSIvPgogIIUBWIEAiAJ5PSKGAVgAN4YBVwExMYIBJQAzhQBmBDMzNDE1oAC6ADKLAGiCAoPcAGYBLTGCA06BANaDACYBMjSGAGsBMjmCAGsAOYYAawQ4YmRmOIQAWpcAawA2jABrADmDAGoAMoUAagExOIYAagExMoIAagA1hQBqBGUwZjJmngKahgDVhwH4AS00gwH5ADeLAfaDAESKAiadAC2MAF4CMy4zhAAzAC6CADUCMC43hQA3AmZmZowAYQEuN50AMBwKICA8cGF0aCBkPSJNLTMuNCwtNCBRMCwtMC44IIIAD4QAMqEDsgIxLjOFABMNbGluZWNhcD0icm91bmSDAG2HAKABLTaCAJ8AOYEAnAAxhwR7BDE2YTM0hQBclQBtADCBAe+IAFODA3qOAFIDZmFjY58DzI4AUpUApARkYzI2Mp4DyoIAUgYKICA8L2c+gQAEhQFvgQS2FTE3LjQgTDI1LjUsNi4yMiBMMzQuMDmIAAEANIEAJIQAeIsBhgQ5NGEzYoUDGYQAdQEuN4UAEghkYXNoYXJyYXmBBKkIIDEiLz48dGV4gQMdADWCBa8dNyIgdGV4dC1hbmNob3I9InN0YXJ0IiAgZm9udC13gwMqAzgwMCKCABIHc2l6ZT0iMi6GA56DAPoiPkthcmUgZHV2YXLEsW4ga29kdSAoOCBrYXJ0KTo8L3RleHSLBZGBAAuBBcIFNTQsMTAphA31gwDHATExhwOqgwR/AjEuN4YBhIoGo5IBDAMwLjM5hQAUiQEOBzEgMC43NyIvggGXkwCZAzY2LjX/AJuQAJsBNzn/AJmQAJkBOTH/ATSSAJsBMTD/AmmBAI+NAJoAMf8CapQAnAAy/wJrgQCPjQCaADT/AmyUAJzABNWDBVyDABGHAJoAM4gLeAIwLjaCDQSCAAmDACYCOS42hwjsggAOggBvADOGCG+MCpKIBmGGAG8AMoYBHYcBCYEALAAvhwbTFDMuOTYsMi42NCBMOC4zNiw1LjUgTIEAFQQ4LjM2WoYAdYgA5IEARoMADoYAcgAzighJA2pvaW6GCEqBAXeLBscBMzOyBsiGCRODDOQsPktvZHUgw6dpemluY2Ugw6dhdMSxecSxICjDvMOnZ2VuKSBlbGxlIGVrbGUuhAbYBC9zdmc+"}}},{"baslik":"Kareler Bahçesi","emoji":"🌷","tur":"büyük ve küçük kareler","aciklama":"Bahçedeki kareler farklı büyüklükte olsa da hepsi karedir; büyük kare küçüklerden oluşur.","yas":{"3":{"yonerge":"Büyük kareye çiçek, küçük kareye taş çiz. Sonra kareleri istediğin renge boya.","beceri":"büyük–küçük · kare","veli_notu_ve_cevap":"İkisi de karedir; yalnız büyüklükleri farklı. \"Hangisi büyük, hangisi küçük?\" diye sorun.","steps":[{"type":"*","count":2,"make":false,"walls":0,"hint":"Büyük kareye çiçek, küçük kareye taş çiz. Sonra kareleri istediğin renge boya."}],"art":"YDxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIyMCIgeT0iNCIgd2lkdGg9IjM2IiBoZWlnaHSCAAwhcng9IjEiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzBmMTcyYYQAEQAtgwBCCC45Ii8+PHRleIEAYQEzOIIAYR4zIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiAgZm9udC13gwByAzgwMCKCABIIc2l6ZT0iMi43hQB8GTQ3NTU2OSI+YsO8ecO8ayBrYXJlPC90ZXh0hgDPADeCAG4BMjKFANAAMYcA0AAxvwDQATg2gQBixwDQBGvDvMOnjADRhABvATEzggGhATE4kwBwGWRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFshACMggB6BzEwIj7wn4y3jQBhADSDAGEAOYsAYQRzdGFydIQARJYA0AA4hQDQgwE+Aj49IIMBooQAawxnIHRyYW5zZm9ybT0igQALUGxhdGUoMTMwLDMyKSBzY2FsZSgwLjQ1KSI+PHBhdGggZD0iTS05LDYgQy0xMCwwIC02LC02IDAsLTYgQzYsLTcgMTAsLTEgOSw1IEM2LDggLYEABQM5LDZahQCOBWE4YTI5ZYQBzIYAn4MAEYQB3QQxLjEiL4gAdg4zLC0yIFEwLC00IDMsLTKEAFACbm9ungBNCDAuNyIvPjwvZ44BXwAzjAIwtwFfhAIxhAFgBC9zdmc+"},"4":{"yonerge":"Küçükten büyüğe sırala. Soldan sağa her bahçenin sıra numarasını seç.","beceri":"sıralama · büyüklük","veli_notu_ve_cevap":"Cevap: ortadaki 1, soldaki 2, sağdaki 3. Kutuya yazamıyorsa o kadar nokta koysun.","steps":[{"type":"choose","multi":false,"free":false,"answer":["2","1","3"],"options":["1","2","3"],"count":3,"hint":"Küçükten büyüğe sırala. Soldan sağa her bahçenin sıra numarasını seç."}],"art":"YDxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIxOCIgeT0iOCIgd2lkdGg9IjIwIiBoZWlnaHSCAAwkcng9IjEiIGZpbGw9IiNkY2ZjZTciIHN0cm9rZT0iIzBmMTcyYYQAEQAtgwBFCC44Ii8+PHRleIEAZAAyggBkTTE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgIGZvbnQtc2l6ZT0iOCI+8J+MsTwvdGV4dIYAwwMyMy41gQBhAzM2LjWFAMgAOYYAxwA3gwDGAS42hQDIAmZmZoQAtAg9IiM5NGEzYjiEABGFAMUANYUAEhBkYXNoYXJyYXk9IjEgLjciL4YAfgE3M4EAfAExM4UAegAxhwFCADHCAUIAN8MBQgA0kgFCADf5AUIBMTGCAUOGAUIAM4cBQgAzwgFCADHEAoUBMTKSAUQAMfIChwQvc3ZnPg=="},"5":{"yonerge":"Küçük toprak karelerini say. Bahçelerin sayısını soldan sağa seç.","beceri":"sayma · alan","veli_notu_ve_cevap":"Cevap: 1, 4 ve 9. Kenar büyüdükçe içindeki kareler hızla çoğalır. Parmakla tek tek saydırın.","steps":[{"type":"choose","multi":false,"free":false,"answer":["1","4","9"],"options":["1","2","3","4","6","9"],"count":3,"hint":"Küçük toprak karelerini say. Bahçelerin sayısını soldan sağa seç."}],"art":"Zjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIxNS40IiB5PSIxMS40IiB3aWR0aD0iNy40IiBoZWlnaHSDAA0cZmlsbD0iI2ZlZjNjNyIgc3Ryb2tlPSIjYTE2MjCFABEALYMAQAMuNCIvtABkA25vbmWEAFAIPSIjMGYxNzJhhAARhQBhBzgiLz48dGV4ggBhAjkuMYEAYR8zNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgIGZvbnQtd4MAbgM4MDAiggASCHNpemU9IjIuNYQAfhojNjQ3NDhiIj5rYcOnIHRvcHJhaz88L3RleHSHANEANIQAcAI1LjWFANEBMTCHANAIIiByeD0iMS42hQBZAmZmZoQAxgg9IiM5NGEzYjiEABGFANcANYUAEg5kYXNoYXJyYXk9IjEgLjeIAVADNTUuN4EAfwI3LjeFAH6BAUKFAH+GAU+yAbMBNjODAOLWAGOFAMYEMTUuMTCIAAEAMdMAcoUA1eUAcoUA5IgBRwMxNC44hgBkggAOggBlrwL7hQDU4wL7ATU4hABw8QL7ATk2gQB9ngRGsgGwAjEwM4MEq9UAYgMxMC442QBigwEjoQVssgBihgEm2ABlhQEp1wBlhAEsAjguONMAYocBLNcAZYYBLNYAZYMBLIYBiwMyMi4ygQU+hAABADOGAG6QAByCAH2vBOQCMTA3hAR14gTlAjEwMoQAcekE5oUA8QA0gwHOlADvGWRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFshAELggD5DjEyIj7wn6eR4oCN8J+MvoQA6AxnIHRyYW5zZm9ybT0igQALF2xhdGUoMTUwLDMyKSBzY2FsZSgwLjMpIosALChyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAQyPSItMYUA8pUB7gAxggJpCGNpcmNsZSBjeIEAPQFjeYEATQcuNSIgcj0iMoYBZgQ5NzMxNoQAQ5YAVAUiLz4KICCFAdOBAIgCeT0ihgHOADeGAc0BMTGCAc6FAqUFIzMzNDE1oAC6ADKLAGiCAbncAGYCLTEygQBogQDWgwAmADKHA+0BMjmCAGsAOYYAawM4YmRmhQKPlwBrADaMAGsAOYMAagAyhQBqADGICL8AMoIAaoYDYQRlMGYyZp4D44YA1YcB+AEtNIMB+QA3iwH2gwBEigImnQAtjABeAjMuM4QAMwAuggA1AjAuN4UANwJmZmaMAGEBLjedADAcCiAgPHBhdGggZD0iTS0zLjQsLTQgUTAsLTAuOCCCAA+EADKhBPsCMS4zhQATDWxpbmVjYXA9InJvdW5kgwBthwCgAS02ggCfADmBAJyIBIwEMTZhMzSFAFyVAG0AMIEB74gAU4MDeo4AUgNmYWNjnwPMjgBSlQCkBGRjMjYyngPKggBSBgogIDwvZz6CAAQDc3ZnPg=="},"6":{"yonerge":"Dikkat, gizli kareler var! Her şekilde kaç kare görüyorsun? Büyük kareleri de say.","beceri":"görsel analiz · sayma","veli_notu_ve_cevap":"Cevap: soldaki 5 (4 küçük, 1 büyük), sağdaki 8 (6 küçük, 2 büyük). Büyük kareleri parmakla çerçeveleyin.","steps":[{"type":"choose","multi":false,"free":false,"answer":["5","8"],"options":["4","5","6","7","8"],"count":2,"hint":"Dikkat, gizli kareler var! Her şekilde kaç kare görüyorsun? Büyük kareleri de say."}],"art":"Xzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIxMiIgeT0iOCIgd2lkdGg9IjkiIGhlaWdodIEACxpmaWxsPSIjZmZmIiBzdHJva2U9IiMwZjE3MmGEABEALYMAOQMuNyIvhgBYATIx0gBYgwCwATE3zABZgwCxxgBZAnRleIEAWQE0OIUAWRp0ZXh0LWFuY2hvcj0ic3RhcnQiICBmb250LXeDAGkDODAwIoIAEgdzaXplPSIyLoYAe4MAbRA+S2HDpyBrYXJlPzwvdGV4dIYAxAE1MIEAawEyMIUAxAExMoYAxQk4IiByeD0iMS42hQBTigDOBTk0YTNiOIQAEYUAzgA1hQASDGRhc2hhcnJheT0iMSCCAOaEAHsBODSBAHvNAfABOTPSAFgBMTCCAknNAFmDAQnGAkiEAFmDAQrOAFmEAQvGAFqEAvsCMTE2hQBa3AL8ATExggNo6AL9hQDoggFBATM4sgDnADeFAJMWN2MzYWVkIj7EsHB1Y3U6IGLDvHnDvGuBAPILbGVyaSBkZSBzYXkhhAD9DGcgdHJhbnNmb3JtPSKBAAsYbGF0ZSgxNTYsMjQpIHNjYWxlKDAuMzUpIosALShyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAQyPSItMYUBDIYBkYMAEYQBLw8xLjQiLz48Y2lyY2xlIGN4gQA9AWN5gQBNBy41IiByPSIyhQDtBWY5NzMxNoQAQ5YAVAUiLz4KICCFAemBAIgDeT0iNYUB6AA3hgHnATExggHoADOFAGYEMzM0MTWgALoAMosAaIICT9wAZgAtgwI8gQDWgwAmATI0hgBrATI5ggBrhgMLBDM4YmRmhQKplwBrADaMAGsAOYMAagAyhQBqATE4hgBqATEyggBqADWFAGoFZTBmMmZlhABZlwBqhADVhwH4AS00gwH5ADeLAfaDAESKAiadAC2MAF4CMy4zhAAzAC6CADUAMIcDRwJmZmaMAGEBLjedADAcCiAgPHBhdGggZD0iTS0zLjQsLTQgUTAsLTAuOCCCAA+EADICbm9uoAEYADOFABMNbGluZWNhcD0icm91bmSDAG2HAKABLTaCAJ8AOYEAnIgEpgQxNmEzNIUAXJUAbQAwgQHviABTgwN6jgBSA2ZhY2OfA8yOAFKVAKQEZGMyNjKeA8qCAFIGCiAgPC9nPoIABANzdmc+"}}}],"tabs":[["Köşe","Köşe"],["Yürü","Yürü"],["Parça","Parça"],["Ev","Ev"],["Kare","Kare"]]}</script>
+<script>
+'use strict';
+(()=>{
+
+const $=(q,root=document)=>root.querySelector(q), all=(q,root=document)=>[...root.querySelectorAll(q)];
+const data=JSON.parse($('#lesson-data').textContent), ages=[3,4,5,6], color=['#0d9488','#db2777','#7c3aed','#1e3a8a'],tint=['#ddf7f1','#fce7f2','#efe9ff','#e6edfc'],deep=['#086b65','#a11a59','#6030b7','#152e6b'];
+const icon=(n)=>`<svg aria-hidden="true"><use href="#${n}" width="100%" height="100%"/></svg>`;
+const source=data.sayfalar,navLabels=data.tabs;let age=3,page=2,sec,board,title,task,won=false,epoch=0,popTimer,resizeWork,dragCancel,utter;
+const voice=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance==='function';
+function stopVoice(){
+ if(voice){try{window.speechSynthesis.cancel()}catch(_){}}utter=null;
+ all('.talking').forEach(e=>e.classList.remove('talking'));
+}
+function speak(btn){
+ const was=btn.classList.contains('talking');
+ stopVoice();
+ if(was)return;
+ try{
+  const txt=$('.ask p',sec).textContent;
+  const u=new SpeechSynthesisUtterance(txt);u.lang='tr-TR';u.rate=0.9;
+  const list=speechSynthesis.getVoices().filter(v=>/^tr\b/i.test(v.lang));
+  const local=list.find(v=>v.localService);if(local)u.voice=local;
+  u.onend=u.onerror=()=>{if(utter===u){btn.classList.remove('talking');utter=null}};
+  utter=u;btn.classList.add('talking');speechSynthesis.speak(u);
+ }catch(_){btn.hidden=true}
+}
+function say(s){
+ $('#announce').textContent=s;
+ $('.result',sec).textContent=s;
+}
+function popup(t,good=false){
+ const e=$('#pop');e.textContent=t;e.className=good?'good':'';e.hidden=false;
+ $('#announce').textContent=t;clearTimeout(popTimer);
+ popTimer=setTimeout(()=>e.hidden=true,good?1700:1850);
+}
+function again(hint=''){if(!won)popup('🌱 Bir daha deneyelim'+(hint?'. '+hint:'.'))}
+function note(s){$('#pop').hidden=true;say(s)}
+function win(s=''){
+ if(won)return;
+ won=true;say(s);popup('🎉 Harika!',true);
+ const next=$('.next',sec);next.hidden=false;
+ for(let i=0;i<23;i++){
+  const f=document.createElement('i');f.className='spark';
+  f.style.cssText=`left:${12+76*Math.random()}%;top:${22+39*Math.random()}%;--x:${Math.random()*150-75}px;--y:${90+230*Math.random()}px;background:${['#f8b51d','#36cfbb','#6a6dea','#ea6ca2','#70baff'][i%5]};animation-delay:${Math.random()*.18}s`;
+  document.body.append(f);setTimeout(()=>f.remove(),1550);
+ }
+}
+function currentPage(){return /^#s[2-6]$/.test(location.hash)?Number(location.hash[2]):2}
+function save(){try{localStorage.setItem('robotik-yas',String(age))}catch(_){}}
+function jump(n,shouldScroll=false){
+ if(location.hash!=='#s'+n){
+  try{history.pushState(null,'','#s'+n)}catch(_){location.hash='s'+n}
+ }
+ if(n!==page)render(n);
+ if(shouldScroll||$('#tabs').getBoundingClientRect().top< -10)$('#tabs').scrollIntoView({block:'start'});
+}
+function init(){
+ let q=Number(new URLSearchParams(location.search).get('yas'));
+ if(ages.includes(q)){age=q;save()}else{try{let a=+localStorage.getItem('robotik-yas');if(ages.includes(a))age=a}catch(_){}}
+ $('#tabs').innerHTML=source.map((d,i)=>`<button id="tab${i+2}" role="tab" aria-controls="s${i+2}" aria-label="${d.baslik}"><span>${d.emoji}</span><b>${navLabels[i][0]}</b><i>${navLabels[i][1]}</i></button>`).join('');
+ all('[role=tab]').forEach((b,i)=>{
+  b.onclick=()=>jump(i+2);
+  b.onkeydown=e=>{
+   let k={ArrowLeft:(i+4)%5,ArrowRight:(i+1)%5,Home:0,End:4}[e.key];
+   if(k!==undefined){e.preventDefault();$('#tab'+(k+2)).focus();jump(k+2)}
+  };
+ });
+ function route(){const n=currentPage();if(n!==page)render(n)}
+ window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+ window.addEventListener('pagehide',stopVoice);
+ window.addEventListener('resize',()=>requestAnimationFrame(()=>resizeWork?.()));
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>resizeWork?.()).observe($('main'));
+ render(currentPage());
+}
+function render(n=page){
+ epoch++;document.querySelector("#zoom")?.remove();dragCancel?.();dragCancel=null;resizeWork=null;won=false;stopVoice();$('#pop').hidden=true;all('.spark').forEach(e=>e.remove());
+ page=n;sec=$('#s'+n);title=source[n-2];task=title.yas[age];const i=age-3;
+ for(const [k,v] of Object.entries({'--a':color[i],'--light':tint[i]}))document.documentElement.style.setProperty(k,v);
+ all('section').forEach((s,j)=>{
+  let b=$('#tab'+(j+2));b.setAttribute('aria-selected',s===sec);b.tabIndex=s===sec?0:-1;
+  s.hidden=s!==sec;
+  if(s.hidden)s.replaceChildren();
+ });
+ sec.innerHTML=`<div class="head"><h2>${title.baslik}</h2><div class="ages" role="group" aria-label="Yaş seçimi">${ages.map((a,j)=>`<button data-age="${a}" aria-pressed="${age===a}" style="--c:${color[j]};--tint:${tint[j]};--deep:${deep[j]}">${a} yaş</button>`).join('')}</div></div>
+ <div class="ask"><button class="listen" aria-label="🔊 Yönergeyi dinle" ${voice?'':'hidden'}>${icon('audio')}<span>Dinle</span></button><p>${task.yonerge}</p></div>
+ <div class="play"></div>
+ <div class="actions"><button class="reset">🔄 Baştan</button><div class="result"></div><button class="next primary" hidden>${n===6?'İlk etkinlik':'Sonraki'} →</button></div>
+ <details><summary>👨‍👩‍👧 Veliye not ve cevap</summary>
+ <div class="notes"><p class="answer">${task.veli_notu_ve_cevap}</p><p class="skills">${age} yaş · ${task.beceri}</p>
+ ${data.no===7?'<p>Robi sağa veya sola dönerken aynı karede kalır. İleri komutunda yüzünün baktığı yöne bir kare gider. Diğer konularda yönler ekranın kenarlarına göre sabittir.</p>':''}
+ ${task.steps.some(x=>x.type==='*'||x.free)?'<p>Açık uçlu bölümlerde ekrandaki seçimler ve çizim adımları kontrol edilir. Çizimin ne anlattığını çocuğunuzla konuşun. Çizimler sayfadan çıkınca silinir.</p>':''}
+ <p>${keys().map(tag).join(' ')}</p>
+ <p><strong>Bu etkinlikte</strong>${title.aciklama}</p><p><strong>Neden öğreniyoruz?</strong>${data.neden}</p><p><strong>Kazanım</strong>${data.kazanim}</p><p><strong>Evde birlikte</strong>${data.evde}</p><p><strong>Öğrenme zinciri</strong>${data.ogrenme_zinciri}</p></div></details>`;
+ board=$('.play',sec);
+ all('[data-age]',sec).forEach(b=>b.onclick=()=>{
+  if(+b.dataset.age===age)return;
+  age=+b.dataset.age;save();
+  try{
+   const u=new URL(location.href);if(u.searchParams.has('yas')){u.searchParams.set('yas',age);history.replaceState(null,'',u.href)}
+  }catch(_){}
+  render();if($('#tabs').getBoundingClientRect().bottom<0)$('#tabs').scrollIntoView();
+ });
+ $('.reset',sec).onclick=()=>{render();if($('.ask',sec).getBoundingClientRect().bottom<0)sec.scrollIntoView()};
+ $('.listen',sec).onclick=e=>speak(e.currentTarget);
+ $('.next',sec).onclick=()=>jump(n===6?2:n+1,true);
+ begin();
+}
+function bind(q,fn,root=board){all(q,root).forEach((b,i)=>b.onclick=()=>fn(b,i))}
+function pick(el,yes=true){el.classList.toggle('picked',yes);el.setAttribute('aria-pressed',yes)}
+function mark(el){el.classList.add('done');el.disabled=true;el.classList.remove('picked')}
+function pips(k,len){return `<div class="pips" aria-hidden="true">${Array.from({length:len},(_,i)=>`<span class="${i<=k?'lit':''}"></span>`).join('')}</div>`}
+function point(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function localPoint(root,node){const r=root.getBoundingClientRect(),p=point(node);return [p[0]-r.left-root.clientLeft,p[1]-r.top-root.clientTop]}
+function curve(a,b){const x=(a[0]+b[0])/2;return `M${a} C${x},${a[1]} ${x},${b[1]} ${b}`}
+function pathLine(d,c,guided=false,width=7){
+ return `<path d="${d}" fill="none" stroke="white" stroke-linecap="round" stroke-width="${width+5}"/><path d="${d}" fill="none" stroke="${c}" stroke-linecap="round" stroke-width="${width}" ${guided?'stroke-dasharray="7 12" opacity=".72"':''}/>`;
+}
+function draggable(el,drop,move,onStart){
+ el.style.touchAction='none';let suppress=false;
+ el.addEventListener('click',e=>{if(suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.isPrimary===false||el.disabled||won)return;
+  suppress=false;dragCancel?.();
+  const x=e.clientX,y=e.clientY,id=e.pointerId;let moved=false,ghost=null;
+  function cleanup(){
+   el.removeEventListener('pointermove',motion);el.removeEventListener('pointerup',end);el.removeEventListener('pointercancel',cancel);el.removeEventListener('lostpointercapture',cancel);
+   ghost?.remove();dragCancel=null;
+   if(el.hasPointerCapture(id))el.releasePointerCapture(id);
+  }
+  function motion(v){
+   if(v.pointerId!==id)return;
+   if(!moved&&Math.hypot(v.clientX-x,v.clientY-y)<6)return;
+   if(!moved){
+    moved=true;suppress=true;onStart?.();
+    if(!move&&$('.pic',el)){ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=$('.pic',el).outerHTML;document.body.append(ghost)}
+   }
+   if(ghost){ghost.style.left=v.clientX+'px';ghost.style.top=v.clientY+'px'}
+   move?.(v);
+  }
+  function end(v){if(v.pointerId!==id)return;cleanup();if(moved)drop(document.elementFromPoint(v.clientX,v.clientY),v)}
+  function cancel(){cleanup();if(moved)resizeWork?.()}
+  dragCancel=cancel;
+  el.setPointerCapture(id);el.addEventListener('pointermove',motion);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',cancel);el.addEventListener('lostpointercapture',cancel);
+ });
+}
+
+
+const directions={I:['↑','İLERİ (yukarı)','#16a34a'],G:['↓','GERİ (aşağı)','#dc2626'],S:['→','SAĞ','#2563eb'],L:['←','SOL','#facc15'],T:['▶','BAŞLAT','#f97316']};
+const hues={I:'Yeşil',G:'Kırmızı',L:'Sarı',S:'Mavi',T:'Turuncu',W:'Beyaz',K:'Kahverengi',P:'Mor'};
+const keys=()=>data.komutlar_yasa_gore[age].filter(x=>x!=='B');
+const paint=k=>directions[k]?.[2]||{K:'#a25b36',P:'#874cdb',W:'#ffffff'}[k];
+const tag=k=>directions[k]?`<span class="chip" style="--h:${paint(k)}"><b>${directions[k][0]}</b> ${directions[k][1]}</span>`:show(k);
+const show=v=>{
+ let k=String(v).replaceAll('_',' ');
+ if(k==='Pofi'||k==='Robi'||k==='🤖')return `<span class="pic">${icon(k==='Pofi'?'pofi':'robi')}</span>`;
+ if(k==='Sarı üçgen')return '<span class="coloredShape" style="color:#facc15">▲</span>';
+ if(k==='▲'||k==='🔶')return k==='▲'?'<span class="coloredShape" style="color:#16a34a">▲</span>':'<span class="coloredShape" style="color:#eeb700">◆</span>';
+ if(directions[k])return tag(k);
+ return `<span class="${/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+$/u.test(k)?'emoji':''}">${k}</span>`
+};
+const btn=(k,cls='',v=show(k))=>`<button type="button" class="${cls}" data-v="${k}">${v}</button>`;
+function unpack(encoded){
+ const s=atob(encoded),out=[];let i=0;
+ while(i<s.length){
+  let b=s.charCodeAt(i++);
+  if(b<128){for(let j=0;j<=b;j++)out.push(s.charCodeAt(i++))}
+  else {const back=s.charCodeAt(i++)*256+s.charCodeAt(i++);for(let j=0;j<b-124;j++)out.push(out[out.length-back])}
+ }
+ return new TextDecoder().decode(new Uint8Array(out));
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function later(f,ms){const stamp=epoch,n=phase;setTimeout(()=>{if(epoch===stamp&&n===phase)f()},ms)}
+const slow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let z,zone,phase,locked,art,tid,paper;
+const sel=q=>$(q,zone),els=q=>all(q,zone);
+function currentTip(t){$('.ask p',sec).textContent=t;stopVoice()}
+function fail(s){again(s||'Resme bir daha bak.')}
+function okay(line=''){
+ if(locked||won)return;
+ locked=true;note('');
+ if(phase+1===task.steps.length){
+  win(line||'Görevi tamamladın!');
+  $('.tracker',board).innerHTML=task.steps.map(()=>'<i class="on"></i>').join('');
+  return;
+ }
+ popup(line||'✨ Çok güzel!',true);
+ later(()=>{phase++;stage();if($('.ask',sec).getBoundingClientRect().top<0)sec.scrollIntoView({block:'start'})},690);
+}
+function begin(){
+ phase=0;tid=data.no*100+page*10+age;
+ art=unpack(task.art);
+ board.innerHTML=`<div class="tracker"></div><div class="sample"><div class="diagram">${art}</div><button class="enlarge" aria-label="Resmi büyüt"><svg viewBox="0 0 32 32" width="26" height="26"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 21L29 29M7 13H19M13 7V19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div><div class="zone"></div>`;
+ zone=$('.zone',board);
+ $('.enlarge',board).onclick=()=>{
+  let box=document.createElement('dialog');box.id='zoom';
+  box.innerHTML=`<div class="zoomhead"><strong>${title.baslik}</strong><button>Kapat</button></div><div class="scroller">${$('.diagram',board).innerHTML}</div><p>Resmi yana kaydırabilirsin.</p>`;
+  document.body.append(box);if(box.showModal)box.showModal();else box.open=true;
+  $('button',box).onclick=()=>box.remove();box.oncancel=()=>box.remove();
+ };
+ stage();
+}
+function stage(){
+ $('.sample',board).hidden=false;
+ locked=false;z=task.steps[phase];note('');zone.innerHTML='';zone.dataset.type=z.type;
+ $('.tracker',board).innerHTML=task.steps.length===1?'':task.steps.map((_,i)=>`<i class="${i<=phase?'on':''}"></i>`).join('');
+ let inst=task.yonerge.replace(/(Makası bir büyük kullansın\. |[Kk]artları kesin,? ?|[Bb]üyüğün kessin\.? ?)/g,'').replace(/(yuvarlak içine al|yuvarla\b|işaretle|seçip yapıştır|kesip yapıştır)/gi,'seç').replaceAll('X koy','işaret koy').replaceAll('X yap','seç').replaceAll('✗','olmaz');
+ if(z.hint)inst=z.hint;
+ if(!z.hint&&phase>0)inst=task.yonerge;
+ if(!z.hint&&z.type==='choose'&&z.count>1&&!z.free&&!z.multi&&z.answer.every(k=>/^\d+$/.test(k))&&/yaz|sırala|eşle/.test(inst))inst+=' Sayıları sırayla seç.';
+ currentTip(inst);
+ const run={choose:choose,'!':colorGame,'−':pairs,'*':sketch,'?':estimate,'=':routeGame,'@':routeGame,'+':routeGame,'^':repeatGame,'#':spin}[z.type];
+ run();
+}
+function guide(text){zone.insertAdjacentHTML('afterbegin',`<p class="guide">${text}</p>`)}
+function slots(total,saved=[]){
+ return `<div class="slots">${Array.from({length:total},(_,i)=>`<div class="token ${i<saved.length?'complete':i===saved.length?'here':''}">${i<saved.length?show(saved[i]):i+1}</div>`).join('')}</div>`;
+}
+function enableDrag(selector,onpick,dest='.slots'){
+ els(selector).forEach(b=>{
+  b.onclick=()=>onpick(b);
+  draggable(b,t=>{if(t?.closest(dest))onpick(b)});
+ });
+}
+function choose(){
+ const values=[],many=z.count>1;
+ let arr=z.options;
+ if(arr.every(k=>/^\d+$/.test(k)))arr=arr.slice().sort((a,b)=>a-b);
+ else if(!z.free&&!arr.includes('Sol')&&!arr.includes('Üst')&&!arr.includes('Soldaki')&&!arr.includes('Sağdaki'))arr=shuffle(arr);
+ zone.innerHTML=(many?'<div class="pocket">'+slots(z.count)+'</div>':'')+`<div class="answers">${arr.map(k=>btn(k,'tokenButton')).join('')}</div>`;
+ guide(z.free?(many?'Her kutu için kendi seçimini yap.':'İstediğin kartı seç.'):z.multi?'Uygun olanların hepsine dokun.':many?'Yanıtları sırayla seç.':'Yanıtını seç.');
+ function add(b){
+  if(won||locked||b.disabled)return;
+  const v=b.dataset.v;
+  if(!z.free&&!(z.multi?z.answer.includes(v)&&!values.includes(v):v===z.answer[values.length]))return fail();
+  values.push(v);note('');
+  if(many)sel('.pocket').innerHTML=slots(z.count,values);
+  if(z.multi||!many){mark(b);b.classList.add('right')}
+  else {b.classList.add('bounce');later(()=>b.classList.remove('bounce'),300)}
+  if(values.length===z.count)okay(z.free?'Seçimlerini birlikte anlatın.':'Buldun!');
+ }
+ if(many)enableDrag('.answers button',add);else bind('.answers button',add);
+}
+function colors(cs){
+ return `<div class="swatches">${cs.map(c=>btn(c,'swatch',`<span class="dot" style="background:${paint(c)}"></span>${hues[c]}`)).join('')}</div>`;
+}
+function picker(cb){
+ const bs=els('.swatch');
+ bs.forEach(b=>b.onclick=()=>{if(locked)return;bs.forEach(v=>pick(v,v===b));cb(b.dataset.v)});
+ bs[0].click();
+}
+function colorGame(){
+ let active,remaining=z.colors.length;
+ const cs=[...new Set(z.colors.map(c=>c[0]))];if(cs.length===1)cs.push(cs[0]==='S'?'L':'S');
+ zone.innerHTML=colors(cs)+`<div class="answers">${z.colors.map(([c,label],i)=>btn(i,'patch',`<span>${show(label)}${({'↑':' İLERİ (yukarı)','↓':' GERİ (aşağı)','→':' SAĞ','←':' SOL','▶':' BAŞLAT'})[label]||''}</span>`)).join('')}</div>`;
+ if(tid===235||tid===1634){
+  const area=sel('.answers'),buttons=els('.patch');
+  area.classList.add('mirror');area.style.setProperty('--columns',tid===235?3:2);
+  area.replaceChildren();
+  for(let j=1;j<=(tid===235?12:4);j++){
+   let i=z.colors.findIndex(t=>+t[1]===j);
+   if(i<0){let item=document.createElement('span');item.textContent=j;item.className='blank';if(tid===1634&&j===1)item.style.background='#2563eb',item.style.color='white';area.append(item)}
+   else area.append(buttons[i]);
+  }
+ }
+ guide('Renge, sonra boyayacağın yere dokun.');
+ picker(c=>active=c);
+ bind('.patch',(b,i)=>{
+  if(locked||b.disabled)return;
+  if(z.colors[i][0]!==active)return fail('Başka bir renk dene.');
+  note('');applyPaint(i,active);b.style.background=paint(active);b.style.color=['G','S','P'].includes(active)?'white':'#13294b';mark(b);
+  if(!--remaining)okay('Renkler tamam!');
+ });
+}
+function pairs(){
+ const data=z.pairs;
+ const right=shuffle(data.map((_,i)=>i));
+ if(right.every((v,i)=>v===i))right.reverse(),right.push(right.shift());
+ if(right.length===2&&right[0]===0)right.reverse();
+ let first=null,total=0;
+ zone.innerHTML=`<div class="pairs"><div>${data.map(([l],i)=>btn(i,'pairbtn left',show(l))).join('')}</div><div>${right.map(i=>btn(i,'pairbtn target',show(data[i][1]))).join('')}</div><svg class="wires" aria-hidden="true"></svg></div>`;
+ guide('Eşleri birbirine sürükle ya da iki karta dokun.');
+ const parent=sel('.pairs'),lines=sel('.wires');
+ let links=[];
+ function draw(e,b){
+  lines.innerHTML=links.map(([x,y,c])=>pathLine(curve(localPoint(parent,x),localPoint(parent,y)),c,false,5)).join('');
+  if(e){let r=parent.getBoundingClientRect();lines.innerHTML+=pathLine(curve(localPoint(parent,b),[e.clientX-r.left,e.clientY-r.top]),'#656ed7',false,5)}
+ }
+ resizeWork=()=>draw();
+ function pair(x,y){
+  if(locked||!y||x.disabled||y.disabled)return;
+  if(first){pick(first,false);first=null}
+  if(x===y)return;
+  if(x.classList.contains('left')===y.classList.contains('left')||x.dataset.v!==y.dataset.v)return fail('Eşini bulalım.');
+  note('');mark(x);mark(y);links.push([x,y,['#089685','#d55d98','#5961cc','#ed9435','#408cc7'][total%5]]);draw();
+  if(++total===data.length)okay('Bütün eşler yan yana!');
+ }
+ els('.pairbtn').forEach(b=>{
+  b.onclick=()=>{if(locked)return;if(!first){first=b;pick(first);note('')}else pair(first,b)};
+  draggable(b,t=>{draw();pair(b,t?.closest('.pairbtn'))},e=>draw(e,b));
+ });
+}
+function estimate(){
+ let i=0,guess=null,check=false;
+ const nums=z.numbers;
+ function next(){
+  const options=check?['Çok','Az','Eşit']:Array.from({length:Math.max(...nums)+1},(_,j)=>j+1);
+  zone.innerHTML=`<div class="answers">${options.map(k=>btn(k,'tokenButton')).join('')}</div>`;
+  guide((nums.length>1?`${i+1}. resim · `:'')+(check?`Tahminin (${guess}) saydığından (${nums[i]}) çok mu, az mı, eşit mi?`:guess===null?'Önce tahmin et.':'Şimdi say. Kaç tane var?'));
+  bind('.answers button',b=>{
+   if(locked)return;
+   let v=b.dataset.v;
+   if(guess===null){guess=+v;next();return}
+   if(check?v!==(guess===nums[i]?'Eşit':guess>nums[i]?'Çok':'Az'):+v!==nums[i])return fail('Bir daha sayalım.');
+   note('');if(tid===545&&!check){check=true;next();return}
+   i++;guess=null;check=false;if(i===nums.length){mark(b);okay('Tahminini sayarak kontrol ettin.')}else next();
+  });
+ }
+ next();
+}
+function sketch(){
+ let ink='I',tool='pen',drawing=null,pid=null,last=[],history=[];
+ const target=z.count;
+ zone.innerHTML=colors(['I','S','G','L','P','K'])+`<div class="line tools"><button data-tool="pen">✏️ Çiz</button><button data-tool="fill">🎨 Boya</button><button data-tool="stamp">⭐ Damga</button></div>
+ <div class="pad">${art}</div><button class="fit">Resmi küçült</button><div class="line"><button class="stepback">↶ Geri al</button><button class="checkInk primary">Bitti</button></div>`;
+ guide('Çiz, boya ya da yıldız koy. Resmini bitirince “Bitti”ye dokun.');
+ const pad=sel('.pad'),canvas=sel('.pad svg');
+ $('.sample',board).hidden=true;
+ canvas.setAttribute('viewBox','-2 -9 176 62');canvas.classList.add('paper');
+ const pos=e=>{let p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(canvas.getScreenCTM().inverse());return [Math.round(q.x*10)/10,Math.round(q.y*10)/10]};
+ sel('.fit').onclick=e=>{const small=pad.classList.toggle('mini');e.currentTarget.textContent=small?'Resmi büyüt':'Resmi küçült'};
+ picker(v=>ink=v);
+ bind('[data-tool]',b=>{tool=b.dataset.tool;els('[data-tool]').forEach(t=>pick(t,t===b))});sel('[data-tool]').click();
+ function save(el){history.push(()=>el.remove())}
+ canvas.onpointerdown=e=>{
+  if(locked||pid!==null||e.button!==0)return;
+  const p=pos(e);e.preventDefault();canvas.setPointerCapture(e.pointerId);pid=e.pointerId;note('');
+  if(tool==='fill'&&e.target!==canvas&&e.target.matches('rect,circle,path,ellipse,polygon')&&e.target.getAttribute('fill')!=='none'){
+   const item=e.target,prev=item.getAttribute('fill');
+   if(prev!==paint(ink)){history.push(()=>prev===null?item.removeAttribute('fill'):item.setAttribute('fill',prev));item.setAttribute('fill',paint(ink))}
+   return
+  }
+  if(tool==='stamp'){canvas.insertAdjacentHTML('beforeend',`<use href="#star" transform="translate(${p.join(' ')}) scale(.35)" stroke="#fff" stroke-width="2" fill="${paint(ink)}"/>`);save(canvas.lastElementChild);return}
+  canvas.insertAdjacentHTML('beforeend',`<path stroke="${paint(ink)}" d="M${p}l.01 .01" stroke-linejoin="round" stroke-width="1.65" stroke-linecap="round" fill="none"/>`);
+  drawing=canvas.lastElementChild;last=p;save(drawing)
+ };
+ canvas.onpointermove=e=>{
+  if(pid!==e.pointerId||!drawing)return;const p=pos(e);if(Math.hypot(p[0]-last[0],p[1]-last[1])<.3)return;
+  last=p;drawing.setAttribute('d',drawing.getAttribute('d')+'L'+p)
+ };
+ canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(e.pointerId===pid){pid=null;drawing=null}};
+ sel('.stepback').onclick=()=>{if(!locked)history.pop()?.()};
+ sel('.checkInk').onclick=()=>{
+  const length=all('path[stroke-width="1.65"]',canvas).reduce((sum,p)=>sum+p.getTotalLength(),0);
+  if(!history.length||history.length<target&&length<target*6)return fail(`Birkaç ayrıntı daha ekle. En az ${target} iz ya da uzun bir çizgi bırak.`);
+  $('.diagram',board).innerHTML=canvas.outerHTML;okay('Resmini birlikte anlatın.');
+ };
+}
+
+
+function applyPaint(i,c){
+ const pict=$('.diagram svg',board);
+ const fill=(e)=>{if(!e)return;e.style.transition='fill .28s';e.setAttribute('fill',paint(c))};
+ const g=all(':scope >g',pict),rects=all(':scope >rect',pict);
+ const position=({123:[0,1],124:[1,2,4,5],125:[1,3],134:[0,1,2,3,4,5],223:[0,1],224:[0,1,2,3],225:[0,1,2,3,4],226:[0,1,2,3],255:[0,1,2,3,4,5],1944:[4,5,6,7,8,9]})[tid];
+ if(position){
+   let group=g[position[i]];
+   if(group){
+    const a=all('[fill="#fff"],[fill="white"]',group);
+    if([123,125,1944].includes(tid))fill(a[0]);else if(tid>=223&&tid<=255)fill(a.at(-1));else a.forEach(fill);
+    group.style.filter='drop-shadow(0 0 1px '+paint(c)+')';
+   }
+ }
+ if(tid===235){
+  let v=+z.colors[i][1]-1;
+  fill(rects[2*(3*Math.floor(v/3)+2-v%3)+1]);
+ }
+ if(tid===1634){const patches=rects.filter(t=>t.getAttribute('width')==='8.6');if(i===1)patches.forEach((r,j)=>{if(j>=24&&j%2===0)fill(r)})}
+ if(tid===1633)fill(rects[4]);
+ if(tid===1945&&i===0)all('rect[stroke="#0f172a"]',pict).forEach(fill);
+ if(tid===1723)rects.filter(r=>r.getAttribute('width')==='8'&&r.getAttribute('height')==='8'&&(+r.getAttribute('y')>=18)===(i===0)).forEach(fill);
+ const hidden={363:'..I../.III./IIIII/..I..',364:'I.S.SS../I.SSSSS./I.S.SS.I/I......I',365:'...GGG.../...GLG.../...GGG.../..III..../....III../...SSS...',1743:'.G.G./GGGGG/GGGGG/.GGG./..G..',1744:'..I../.III./IIIII/.III./..K../..K..'}[tid];
+ if(hidden){
+  [...hidden.replaceAll('/','')].forEach((l,j)=>{if(l===c)fill(rects[j])});
+  const grid=hidden.split('/'),count=grid[0].length;
+  let reveal=sel('.reveal');
+  if(!reveal){zone.insertAdjacentHTML('beforeend',`<div aria-label="Gizli resim" class="reveal" style="--n:${count}">${'<i></i>'.repeat(count*grid.length)}</div>`);reveal=sel('.reveal')}
+  [...grid.join('')].forEach((l,j)=>{if(l===c)reveal.children[j].style.background=paint(c)});
+  if(els('.patch:disabled').length===z.colors.length-1)$('.diagram',board).innerHTML=reveal.outerHTML;
+ }
+}
+
+
+
+const vector={I:[0,-1],G:[0,1],S:[1,0],L:[-1,0]};
+const same=(a,b)=>String(a)===String(b);
+const agent=()=>`<span class="pic actor">${icon([36,37].includes(data.no)?'pofi':'robi')}</span>`;
+function project(m,code){
+ let p=m.start.slice(),d=0,k=0,steps=[{p,d}],error='';
+ for(const c of code){
+  let direction=c;
+  if(data.no===7){
+   if('SL'.includes(c)){d=(d+(c==='S'?1:3))%4;steps.push({p,d});continue}
+   direction='ISGL'[(d+(c==='G'?2:0))%4];
+  }
+  let [dx,dy]=vector[direction];let next=[p[0]+dx,p[1]+dy];
+  if(next[0]<0||next[1]<0||next[0]>=m.w||next[1]>=m.h){error='Bu kart matın dışına çıkıyor.';break}
+  if(m.walls.some(t=>same(t,next))){error=m.terrain==='water'?'Köprüyü kullanalım.':m.terrain==='night'?'Aydınlık bir kare seç.':'Yolda bir engel var.';break}
+  p=next;
+  if(k<m.via.length&&same(p,m.via[k]))k++;
+  steps.push({p,d});
+ }
+ return {steps,error,last:p,through:k===m.via.length};
+}
+function routeGame(compact=null){
+ const open=z.type==='+',design=open&&z.make,turn=data.no===7,limit=open?z.count:z.code.length;
+ let m=open?{w:5,h:5,start:design?[0,4]:[2,2],end:null,walls:[],icons:{},via:[]}:z.map;
+ if(open&&!design&&data.no===1){m.w=1;m.h=7;m.start=[0,3]}
+ if(open&&!design&&age===3)m.start=[1,3];
+ let planning=design,code=[],busy=false;
+ const dirs=keys();
+ const pane=`<div class="world"><div class="map" style="--w:${m.w};--h:${m.h}"></div></div>`;
+ const startLabel=data.no===37?'⚑ Bayrak':data.no>=9?'▶ BAŞLAT':'▶ Çalıştır';
+ zone.innerHTML=`<div class="route">${pane}<div class="console"><p class="gtitle"></p><div class="sequence"></div><div class="keys">${dirs.map(k=>btn(k,'key',tag(k))).join('')}</div><div class="line ops"><button class="erase">↶ Geri al</button><button class="go primary ${data.no>=9&&data.no!==37?'orange':''}">${startLabel}</button></div></div></div>`;
+ const map=sel('.map'),go=sel('.go'),erase=sel('.erase'),sequence=sel('.sequence'),message=sel('.gtitle');
+ const world=sel('.world');
+ if(design)world.insertAdjacentHTML('beforeend','<button class="redesign">Matı değiştir</button>');
+ if(compact){code=[...compact];sel('.keys').hidden=true;erase.hidden=true}
+ function draw(){
+  let content='';
+  for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){
+   let a=[x,y],end=!m.hiddenEnd&&same(a,m.end),wall=m.walls.some(k=>same(k,a)),j=m.via.findIndex(k=>same(k,a)),start=same(a,m.start);
+   const dark=m.dark?.some(k=>same(a,k)),terrain=m.terrain||'rock';
+   let v=wall?({door:'🔴',water:'🌊',night:'🌑',tree:'🌳',crab:'🦀',closet:'🗄️'}[terrain]||'🪨'):m.icons[a]||(end&&!m.noStar?'⭐':j>=0?'💎':'');
+   if('rail' in m)v=String(x+Number(m.rail));
+   if(tid===366&&start)v='→';
+   const el=planning?'button':'div';
+   content+=`<${el} class="cell ${end?'finish':''} ${dark?'night':wall?terrain:''} ${start?'first':''}" data-xy="${a}" ${planning?`aria-label="Soldan ${x+1}, üstten ${y+1}"`:''}>${start&&tid!==366?'':v}${m.floors?'<small>'+(m.h-y)+'</small>':m.coords?'<small>'+String.fromCharCode(65+x)+(4-y)+'</small>':''}${j>=0&&!m.coords?`<small>${j+1}</small>`:''}</${el}>`;
+  }
+  map.innerHTML=content+`<svg class="trail" viewBox="0 0 ${m.w*100} ${m.h*100}"></svg><div class="bot">${m.animal?show(m.animal):agent()}<i></i></div>`;
+  if(planning)bind('button.cell',b=>{
+   const a=b.dataset.xy.split(',').map(Number);
+   if(same(a,m.start)||same(a,m.end)||m.walls.some(v=>same(a,v)))return fail('Boş bir kare seç.');
+   if(!m.end)m.end=a;else if(m.walls.length<z.walls)m.walls.push(a);
+   if(m.end&&m.walls.length===z.walls){
+    if(!possible()){fail('Bu hedefe ulaşan kısa bir yol bulalım.');m.walls=[];m.end=null}
+    else planning=false;
+   }
+   draw();refresh();
+  });
+  home();
+ }
+ function possible(){
+  let todo=[[m.start,0]],seen=new Set();
+  while(todo.length){
+   let [cur,n]=todo.shift();if(same(cur,m.end))return true;if(n===limit||seen.has(String(cur)))continue;seen.add(String(cur));
+   for(let k of dirs){let r=project({...m,start:cur},k);if(!r.error)todo.push([r.last,n+1])}
+  }return false
+ }
+ function position(step,past){
+  const [x,y]=step.p,b=sel('.bot');
+  b.style.left=(100*x/m.w)+'%';b.style.top=(100*y/m.h)+'%';b.style.transform='rotate('+step.d*90+'deg)';
+  const trace=sel('.trail');
+  if(m.confetti){
+   els('.cell').forEach(t=>{let j=past.findIndex(k=>String(k.p)===t.dataset.xy);t.style.background=j>0?paint(code[j-1]):''});
+  }
+  if(m.ink||m.dark||tid===3526||tid===3525||tid===336){
+   const visited=new Set(past.map(t=>String(t.p)));
+   els('.cell').forEach(t=>{const seen=visited.has(t.dataset.xy);t.classList.toggle('touched',seen&&!!m.ink);t.classList.toggle('litup',seen&&(t.classList.contains('night')||t.textContent.includes('💨')||t.textContent.includes('🪙')))});
+   b.classList.toggle('beaming',!!m.dark?.some(t=>same(t,step.p)))
+  }
+  trace.innerHTML=past.length<2?'':`<polyline points="${past.map(v=>v.p.map(q=>q*100+50).join(',')).join(' ')}" fill="none" stroke="#0d9488" opacity=".72" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+ }
+ function home(){position({p:m.start,d:0},[])}
+ function refresh(){
+  message.textContent=planning?(!m.end?'Bir kareye dokun, hedefi koy.':`Boş karelere ${z.walls} taş yerleştir.`):open?`En fazla ${limit} kart seç.`:compact?'Kısa kodu dene.':m.via.length?'Numaralı duraklara sırayla uğra.':turn?'Sağ ve sol, yerinde dönüş yapar.':m.debug?'Önce resimdeki kodu dene.':m.distance?'Üç kare uzaktaki bir yere git.':z.type==='='?'Resimdeki yolu kodla.':'Hedefe giden yolu bul.';
+  sequence.innerHTML=slots(limit,code);
+  if(data.no>=9&&data.no!==37)go.setAttribute('aria-label',go.textContent);
+  if([21,22].includes(data.no))sequence.insertAdjacentHTML('afterbegin','<div class="startChip">'+tag('T')+'</div>');
+  els('.key').forEach(b=>b.disabled=locked||planning||busy);
+  go.disabled=busy||planning;erase.disabled=locked||busy||!code.length;
+  if(design)sel('.redesign').disabled=locked||busy;
+ }
+ if(design)sel('.redesign').onclick=()=>{if(!busy&&!locked){m.end=null;m.walls=[];planning=true;code=[];draw();refresh()}};
+ function insert(b){
+  if(busy||locked||planning)return;
+  if(code.length===limit)return fail('Geri alarak bir kartı değiştir.');
+  note('');home();code.push(b.dataset.v);refresh()
+ }
+ enableDrag('.key',insert,'.sequence,.map');
+ erase.onclick=()=>{if(!busy&&!locked){code.pop();note('');home();refresh()}};
+ go.onclick=()=>{
+  if(busy||planning)return;
+  if(!code.length)return fail('Önce bir ok seç.');
+  if(open&&!design&&[1934,1765,2644,2665,1934,3644].includes(tid)&&code.length<limit)return fail(limit+' ok seç.');
+  const r=project(m,code);
+  busy=true;home();refresh();
+  const correctPath=z.type!=='='||code.join('')===z.code;
+  const bends=c=>[...c].filter((v,i)=>i&&v!==c[i-1]).length;
+  const turns=tid===1446?bends(code)===3:tid===1436&&phase===1?bends(code)===2:true;
+  const test=()=>{
+   busy=false;refresh();
+   if(won)return;
+   const err=r.error||(!r.through?'Durakların sırasını kontrol et.':!open&&code.length!==limit?'Kart dizisini tamamla.':m.distance?Math.abs(m.start[0]-r.last[0])+Math.abs(m.start[1]-r.last[1])!==m.distance?'Üç kare uzakta bir yer seç.':'':m.end&&!same(m.end,r.last)?'Son kareye dikkat et.':!correctPath?'Okların sırasını kontrol et.':!turns?'Köşeleri bir daha say.':'');
+   if(err){fail(err);message.textContent=err;return}
+   go.textContent='▶ Yeniden';okay(turn?'Robi yeni yönüne baktı!':data.no===36||data.no===37?'Pofi kodunu uyguladı!':m.debug?'Kodun nerede durduğunu gördün!':'Kodun çalıştı!');refresh();
+  };
+  let i=0;
+  function tick(){
+   if(i>=r.steps.length-1)return later(test,slow()?45:370);
+   const k=els('.sequence .token');k.forEach((v,j)=>v.classList.toggle('now',i===j));
+   i++;position(r.steps[i],r.steps.slice(0,i+1));later(tick,slow()?55:400)
+  }
+  later(tick,slow()?20:230);
+ };
+ if(open)currentTip(z.hint||(design?'Matta hedefi seç.'+(z.walls?` ${z.walls} taş koy.`:'')+' Okları diz ve yolunu dene.':'Kendi oklarını sıraya koy. Yolunu dene.'));
+ if(tid===2834)currentTip('Şehirde üç kare uzakta bir yer seç. Üç kartla oraya git.');
+ draw();refresh();
+}
+function repeatGame(){
+ const groups=z.groups;let cursor=0,counts=[];
+ function step(){
+  const [n,part]=groups[cursor];
+  const values=Array.isArray(part)?part:[...part];
+  const ns=Array.from({length:Math.max(4,+n)},(_,j)=>j+1);
+  zone.innerHTML=`<div class="repeatbox"><b>↻</b>${values.map(tag).join(' ')}<strong>?</strong></div><div class="answers">${ns.map(k=>btn(k,'rep',k+' kez')).join('')}</div>`;
+  guide(`${cursor+1}. parçayı kaç kez yapalım?`);
+  bind('.rep',b=>{
+   if(locked)return;
+   if(+b.dataset.v!==+n)return fail('Aynı parçaları say.');
+   counts.push(+n);note('');cursor++;
+   if(cursor<groups.length)return step();
+   if(z.code){routeGame(z.code);zone.insertAdjacentHTML('afterbegin',`<div class="miniGroups">${groups.map(([n,p])=>`<div class="repeatbox">${n} kez ${[...p].map(tag).join('')}</div>`).join('')}</div>`);return}
+   zone.innerHTML=`<div class="answers">${Array.from({length:+n},()=>values.map(show).join(' ')).join(' ')}</div>`;okay('Tekrar eden parçayı buldun.');
+  });
+ }
+ step()
+}
+function spin(){
+ let d=tid===756&&phase===2?1:0,n=0;
+ const imgs=['🍎','⚽','🐈','🌷'];
+ zone.innerHTML=`<div class="dial">${imgs.map((x,j)=>`<span class="d${j}">${x}</span>`).join('')}<div class="needle">${agent()}<i></i></div></div><div class="answers">${(z.code==='X'?['X']:keys().filter(x=>'SL'.includes(x))).map(c=>btn(c,'spin',c==='X'?'Çevir':tag(c))).join('')}</div>`;
+ const turnsel=sel('.needle');
+ const rotate=()=>{turnsel.style.transform=`rotate(${d*90}deg)`};rotate();
+ const free=tid===755;
+ guide(tid===756?`${imgs[d]} işaretinden ${imgs[[1,3,2,2][phase]]} işaretine dön.`:free?'Dört dönüş seç. Robi hangi resme bakacak?':z.code==='X'?'Çarkı çevir, Robi’nin baktığı resmi söyle.':'Robi’yi sağa döndür.');
+ let prev;
+ bind('.spin',b=>{
+  if(locked)return;
+  let v=b.dataset.v;
+  if(tid===756&&phase===3){if(n&&v!==prev)return fail('Aynı yöne bir daha dön.')}
+  else if(!free&&v!==z.code[n])return fail('Diğer yöne de bak.');
+  prev=v;d+=v==='L'?-1:1;rotate();n++;if(n===z.code.length)okay('Robi şimdi buraya bakıyor. '+imgs[(d+40)%4]);
+ });
+}
+
+
+
+
+init();
+})();
+</script>
+</body>
+</html>

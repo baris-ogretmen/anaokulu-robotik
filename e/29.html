@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Konu 29 · Niçin Robotik ve Kodlama? · Dijital Etkinlik · Barış Öğretmen</title>
+<meta name="konu" content="29">
+<meta name="etkinlik-surum" content="1">
+<meta name="theme-color" content="#f5f9ff">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#192f50;--muted:#4d6481;--line:#dae5f1;--blue:#4b50c9;--a:#0d9488;--light:#daf7f2;--up:#16a34a;--down:#dc2626;--bg:#f5f9ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(#dce7f5 .95px,transparent 1.15px) 0 0/23px 23px,var(--bg);color:var(--ink);font:600 18px/1.4 "Nunito",ui-rounded,"Avenir Next","Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,a,summary{min-width:56px;min-height:56px;color:inherit;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--line);border-radius:18px;background:white;padding:7px 16px;box-shadow:0 3px 0 #dfe9f4;transition:transform .15s,border-color .2s,background-color .2s;line-height:1.2}
+button:enabled:active{transform:translateY(3px);box-shadow:none}
+@media(hover:hover){button:enabled:hover{border-color:var(--blue);transform:translateY(-2px)}}
+button:disabled{cursor:default;opacity:1}
+:focus-visible{outline:4px solid #2e74d6;outline-offset:3px}
+button svg,button span{pointer-events:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b{font-weight:900}
+svg{display:block;max-width:100%;max-height:100%;overflow:visible}
+.shell{width:min(1100px,calc(100% - 40px));margin:20px auto 12px}
+header,section{border-radius:30px;border:1px solid var(--line);box-shadow:0 6px 24px #435c8810,0 2px 2px #40629608;background:white}
+header{position:relative;isolation:isolate;overflow:hidden;padding:22px 30px;background:linear-gradient(110deg,#ecfaff 6%,#e5f8ff 57%,#aee5ff);border-color:#c8e7f6}
+.scene{position:absolute;z-index:-1;inset:0 0 0 auto;width:39%;mask-image:linear-gradient(90deg,transparent,#000 26%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.scene svg{width:100%;height:100%;max-width:none}
+.wave{animation:tilt 5.4s ease-in-out infinite;transform-origin:220px 221px}
+@keyframes tilt{0%,70%,100%{transform:rotate(0deg)}83%{transform:rotate(2.8deg)}93%{transform:rotate(-1.4deg)}}
+.eyebrow,.chain,.head,.ages,.ask,.actions,.flex,.line,footer,footer div,.choice,.paint,.split,.toolbox,.opts,.designer,.maptitle{display:flex;align-items:center}
+.eyebrow{gap:13px;color:#375c79;font-weight:800}
+.badge{background:#244568;color:white;border-radius:12px;padding:4px 14px;letter-spacing:.25px}
+h1{font-size:clamp(30px,4.05vw,46px);letter-spacing:-1.35px;line-height:1.15;margin:10px 0 9px;white-space:nowrap}
+h1 span{color:#087f86;position:relative;display:inline-block}
+h1 span:after{content:"";position:absolute;bottom:-2px;left:2%;right:0;height:8px;z-index:-1;background:#ffda60;border-radius:60% 80% 30% 90%;transform:rotate(-1deg)}
+.lesson{max-width:65%;color:#33516c;line-height:1.38}
+.lesson strong{color:#162f51;margin-right:.3em}
+.lesson strong:after{content:"";display:inline-block;height:15px;border-right:2px solid #89bbce;margin-left:.55em;vertical-align:-1px}
+.chain{gap:10px;margin-top:11px;color:#135d71;font-weight:850;white-space:nowrap}
+.chain i{font:900 24px/1 Arial,sans-serif;color:#2296a4}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+nav button{background:#fff;color:#354865;border-radius:19px;border:1.6px solid #d8e4f1;min-height:64px;padding:6px 4px;font-size:20px;gap:10px;box-shadow:0 4px #e0eaf6}
+nav button[aria-selected=true],.primary{color:white;background:var(--blue);border-color:var(--blue);box-shadow:0 4px #353997}
+nav button span{font-size:29px;line-height:1.2}
+nav button b{font-weight:850}
+nav button i{display:none;font-style:normal}
+section{padding:20px 24px 8px;scroll-margin-top:105px}
+.head{justify-content:space-between;gap:12px}
+h2{font-size:clamp(24px,2.55vw,30px);letter-spacing:-.5px;line-height:1.2}
+.ages{gap:8px;flex-shrink:0}
+.ages button{font-size:19px;line-height:1.1;padding:0 14px;border:2px solid var(--tint);color:var(--deep);background:var(--tint);border-radius:16px;box-shadow:none}
+.ages button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.ages button:hover{border-color:var(--c)}
+.ask{margin:14px 0;gap:15px;line-height:1.33;font-size:clamp(19px,1.84vw,22px);color:#354866;font-weight:700}
+.listen{flex:none;background:#f0efff;border:0;color:#4746b2;border-radius:17px;font-size:18px;box-shadow:none}
+.listen svg{width:26px;height:26px}
+.listen.talking{background:#4846b8;color:white}
+.play{border-radius:24px;position:relative;padding:18px;background:#f3f8fe radial-gradient(#dce6f4 1px,transparent 1px) 0 0/19px 19px;border:1px solid #e0ebf6;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.actions{justify-content:space-between;gap:11px;margin:16px 0;flex-wrap:wrap}
+.reset{box-shadow:none;color:#465a72}
+.result{flex:1;font-size:20px;color:#146257;font-weight:850}
+details{border-top:1.5px solid #e4ebf5}
+summary{display:flex;align-items:center;gap:9px;list-style:none;padding:5px 0;color:#445c78}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:auto;line-height:1;font-size:26px;color:#586fc2}
+details[open] summary:after{content:"−"}
+.notes{padding:4px 4px 15px;font-weight:600}
+.notes p{margin:0 0 10px}
+.notes .answer{padding:14px 18px;background:#ecf9f6;border-radius:14px}
+.notes strong{display:block;margin-bottom:3px}
+.notes .skills{color:var(--muted);font-weight:800}
+footer{font-size:18px;font-weight:650;justify-content:space-between;gap:8px;color:#4d6480;padding:14px 6px;flex-wrap:wrap}
+footer div{gap:15px;flex-wrap:wrap}
+a{color:#384898;text-decoration:none;display:inline-flex;align-items:center}
+a:hover{text-decoration:underline}
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pop{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff2c4;border:2px solid #f3cd6b;border-radius:25px;box-shadow:0 9px 38px #13284627;max-width:calc(100% - 20px);width:max-content;padding:14px 24px;text-align:center;pointer-events:none;z-index:20;font-weight:900;font-size:21px}
+#pop.good{font-size:27px;background:#e0fff2;border-color:#79d5b3;color:#116554}
+.spark{position:fixed;z-index:30;width:14px;height:14px;border-radius:40% 10% 30% 0;pointer-events:none;animation:party 1.25s ease-out forwards}
+@keyframes party{to{transform:translate(var(--x),var(--y)) rotate(290deg);opacity:0}}
+.pic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--size,80px);height:var(--size,80px);max-width:100%;color:#23c5b6}
+.pic svg{width:100%;height:100%}
+.pic em{font-size:calc(var(--size,80px)*.8);font-style:normal;line-height:1}
+.pic.dim{filter:grayscale(1);opacity:.6}
+.choice{flex-direction:column;justify-content:center;text-align:center;position:relative;gap:5px;line-height:1.14;min-width:0;padding:10px 8px;font-size:20px}
+button.picked,.picked{border-color:var(--a);background:var(--light);box-shadow:0 3px 0 var(--a)}
+button.done{border-color:#31aa94;background:#eefff9;box-shadow:0 3px #b7e9d8}
+.done:after,.marked:after{content:"✓";position:absolute;display:grid;place-items:center;top:5px;right:5px;color:white;background:#128471;width:27px;height:27px;font-size:19px;font-weight:900;border:2px solid white;border-radius:50%;line-height:1}
+.flex,.line,.split,.paint,.opts,.designer,.toolbox{justify-content:center;gap:14px;flex-wrap:wrap}
+.stack{display:grid;align-content:center;justify-items:center;gap:12px}
+h3{font-size:21px}
+.smalltip{font-size:18px;color:#475d7c;margin:10px 0 0;font-weight:700}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(70px,31%,350px);row-gap:12px;position:relative;max-width:880px;margin:auto}
+.match .choice{flex-direction:row;gap:12px;justify-content:flex-start;text-align:left;--size:72px;padding:7px 18px;font-size:19px}
+.match .choice[data-side="0"]{touch-action:none}
+.port{border-radius:50%;width:24px;height:24px;border:4px solid white;box-shadow:0 0 0 2px var(--wire);background:var(--wire);position:absolute;top:50%;right:0;transform:translate(50%,-50%);pointer-events:none}
+[data-side="1"] .port{left:0;transform:translate(-50%,-50%)}
+.wires{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.match.baby{max-width:874px;column-gap:40%;row-gap:17px}
+.match.baby .choice{--size:clamp(88px,8.6vw,105px);font-size:21px;justify-content:center;gap:12px;min-height:128px;border-radius:24px}
+.baby .choice .pic{width:calc(var(--size)*1.12)}
+.match .choice.picktarget{border-color:var(--a);background:#f3fffb}
+.match .choice .pic{transition:transform .3s}
+.match .choice.done .pic{transform:scale(1.06) rotate(-5deg)}
+.ghost{position:fixed;z-index:11;pointer-events:none;transform:translate(-50%,-76%) rotate(-6deg);filter:drop-shadow(0 5px 3px #18335230);--size:75px}
+.double{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.focuspic{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 14px;font-weight:900;font-size:24px;--size:85px}
+.group .choice{--size:64px;font-size:18px}
+.pips{display:flex;gap:9px;justify-content:center;margin:0 auto 10px}
+.pips span{width:30px;height:9px;border-radius:7px;background:#d1dfef}
+.pips .lit{background:var(--a)}
+.bars{display:grid;gap:10px;max-width:760px;margin:auto}
+.bar{display:flex;gap:10px;align-items:center;text-align:left;font-size:20px}
+.bar strong{flex:1}
+.bar button{min-width:100px}
+.cards{display:grid;gap:15px;grid-template-columns:repeat(3,minmax(0,1fr));max-width:790px;margin:auto}
+.cards .choice{--size:clamp(98px,15vw,165px)}
+.paint{gap:10px}
+.paint button{width:60px;height:58px;padding:5px;border-radius:50%;box-shadow:none}
+.paint button span{display:block;border-radius:50%;background:var(--dye);width:100%;height:100%;box-shadow:inset 0 -4px #0d345825,inset 0 3px #ffffff44}
+.paint button[aria-pressed=true]{border:3px solid #213b5f}
+.paint button[aria-pressed=true] span:before{content:"✓";color:white;font-size:27px;line-height:39px;text-shadow:0 2px 2px #0004}
+.cards+.paint,.stack+.paint,.match+.paint,.selection+.paint{margin-top:16px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;max-width:800px;margin:auto}
+.kinds article,.object{display:grid;justify-items:center;gap:6px;border-radius:18px;background:#fffd;padding:8px 5px 12px;border:1.5px solid var(--line)}
+.kinds .opts{gap:10px}
+.kinds button{padding:4px 9px;min-width:67px;font-size:29px}
+.kinds .opts button:not(.picked) span{filter:grayscale(1);opacity:.55}
+.kinds button.picked{background:#dcf8f3;border-color:#44cda7;box-shadow:none}
+.kinds article{--size:76px}
+.guess{--size:145px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap}
+.guess button,.bar button{font-size:20px}
+.guess button{min-height:72px;min-width:136px}
+.bigtile{min-width:200px;--size:165px}
+.command{border:none;color:white;background:var(--clr);box-shadow:inset 0 -4px #0002,0 2px #1d2e4d26;display:inline-flex;justify-content:center;align-items:center;border-radius:16px;gap:9px;min-height:60px;font-size:19px;font-weight:900;text-shadow:0 1px 3px #213a5370;line-height:1.15}
+.command.up{--clr:var(--up)}
+.command.down{--clr:var(--down)}
+.command .arrow{font:bold 33px/1 Arial,sans-serif}
+.command.blank{background:#fff;color:var(--ink);border:2px dashed #a5bbd4;text-shadow:none;box-shadow:none}
+.command.blank .arrow{color:var(--clr)}
+.pass{max-width:660px;background:white;padding:18px;border:2px solid var(--a);margin:auto;display:grid;gap:14px;border-radius:20px}
+.pass h3{background:var(--light);border-radius:13px;padding:6px 8px}
+.pass .split{gap:26px}
+.pass .choice{--size:130px}
+.pass .command{width:100%}
+.cubes{display:flex;gap:4px;flex-direction:column-reverse}
+.cubes button{height:65px;width:65px;border-color:#d48b28;background:linear-gradient(145deg,#ffe888,#ffbf38);box-shadow:inset 3px 3px #fff7be,inset -4px -4px #f89c26;border-radius:12px;font-size:26px;color:#693716}
+.cubes .picked{background:var(--a);color:#fff;border-color:#553491;box-shadow:inset -4px -4px #0001}
+.measure{display:flex;align-items:center;gap:0;border-top:2px dashed #89a3be;border-bottom:2px dashed #89a3be;--size:203px}
+.measure .pic{transform:scale(1.035)}
+.dots{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap}
+.dots i{height:11px;width:11px;background:#4b50c9;border-radius:50%}
+.count button{flex-direction:column;gap:4px;font-size:22px;min-width:62px;padding:5px 9px;min-height:66px}
+.gridrun{display:flex;gap:clamp(13px,4vw,62px);justify-content:center;align-items:center;--step:94px}
+.pathgrid{display:grid;position:relative;grid-template-rows:repeat(3,var(--step));width:var(--step);outline:3px solid #85a0c3;border-radius:14px;background:white}
+.cell{font-size:calc(var(--step)*.62);line-height:1;display:grid;place-items:center}
+.cell+.cell{border-top:2px dashed #adbfdb}
+.cell.here{background:#ffefa2;border-radius:12px}
+.walker{width:100%;height:var(--step);position:absolute;top:0;left:0;transition:transform .48s ease-in-out;display:grid;place-items:center;--size:calc(var(--step)*.95);filter:drop-shadow(0 2px 2px #15233d40)}
+.walker:before{content:"";position:absolute;top:1px;border:8px solid transparent;border-top:0;border-bottom:9px solid #38539d;left:50%;transform:translateX(-50%)}
+.walker.carry:after{content:"🍎";font-size:calc(var(--step)*.36);position:absolute;right:-12%;bottom:5%}
+.slots,.cmdpad{display:flex;gap:10px;align-items:stretch;justify-content:center}
+.slots button{position:relative;flex:1;min-width:94px;min-height:80px;padding:4px 7px;flex-direction:column;gap:1px}
+.slots .command{font-size:18px}
+.slots .empty{border-style:dashed;box-shadow:none;color:#687896;font-size:21px}
+.slots .live,.stepcard.live{outline:4px solid #ffbc27;outline-offset:2px}
+.slots .arrow{font-size:26px}
+.sketch{width:215px;height:223px;max-width:100%;touch-action:none;position:relative;padding:4px}
+.sketch svg{width:100%;height:100%}
+.handpick{position:relative;--size:220px;width:265px;max-width:100%;padding-right:45px}
+.handpick .palm{position:absolute;right:0;top:13%;width:85px;height:85px;border-radius:50%;padding:2px;border-style:dashed;border-color:#7885d9;font-size:33px;color:#5157bf;--size:72px}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:350px;width:100%}
+.toolgrid .choice{--size:67px;touch-action:none}
+.drawing{width:min(320px,100%);min-width:0}
+.paper{display:block;width:100%;aspect-ratio:1.42;position:relative;background:#fff;border:2px dashed #8f9fc1;border-radius:20px;touch-action:none;overflow:hidden}
+.paper svg{width:100%;height:100%;touch-action:none;cursor:crosshair}
+.drawing .line{justify-content:center;gap:7px;margin-top:8px}
+.drawing button{padding:6px 12px}
+.drawing .paint{gap:4px}
+.drawing .paint button{width:56px;height:56px;padding:6px}
+.steps{min-width:0;width:min(478px,100%);display:grid;gap:12px}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.story button{font-size:18px;--size:58px;touch-action:none;min-height:113px}
+.story .empty{font-size:25px;color:#5d7098;border-style:dashed;box-shadow:none;background:#fbfdff}
+.story button.used{filter:grayscale(.95);opacity:.48}
+.designer{align-items:center;gap:22px}
+.maker{width:min(475px,100%);display:grid;gap:10px}
+.maker .bar{gap:8px}
+.maker .bar button{padding:7px;min-width:100px;font-size:18px}
+.maker .bar strong{font-size:18px}
+.maker .opts{gap:7px}
+.designview{--size:220px;position:relative;display:inline-flex}
+.designview .handitem{position:absolute;right:-8%;top:35%;font-size:46px}
+.designview .botname{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);background:#fff;padding:1px 15px;border-radius:12px;font-size:20px;font-weight:900;color:#35486b}
+.designview .parts{width:235px;max-width:100%}
+.trail{max-width:890px;height:275px;margin:auto;position:relative;background:linear-gradient(180deg,#c1edff,#e4faff 58%,#dbf7ce 58%);overflow:hidden;border:2px solid #bae2ea;border-radius:21px;isolation:isolate}
+.hills{position:absolute;left:0;bottom:0;z-index:-2;width:100%;height:100%}
+.stop{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:3px solid #cadaed;--size:52px;min-height:95px;width:144px;text-align:center;padding:5px;line-height:1.06;font-size:18px;flex-direction:column;border-radius:20px;box-shadow:0 5px #bccee2}
+.stop:enabled:hover,.stop:enabled:active{transform:translate(-50%,-50%) scale(1.035)}
+.stop .num{position:absolute;top:-11px;left:-5px;background:#253d66;color:white;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:20px;border:2px solid white}
+.stop.arrive{background:#fff3b5;border-color:#efae26;box-shadow:0 4px #deb34a}
+.stop.arrive .num{background:#136f60}
+.stop .pic{height:46px}
+.startbot{position:absolute;top:50%;left:3%;transform:translateY(-50%);--size:clamp(70px,16vw,144px);touch-action:none;cursor:grab}
+@media(max-width:980px){
+ .shell{width:calc(100% - 26px);margin:13px auto}
+ header{padding:18px 23px}
+ .lesson{max-width:68%}
+ .scene{width:36%}
+ section{padding:18px 18px 6px}
+ .ages button{padding:4px 11px;font-size:18px}
+ nav button{font-size:18px;gap:6px}
+ .match.baby{column-gap:32%}
+ .match .choice{--size:65px;font-size:18px;gap:7px}
+ .match.baby .choice{font-size:19px;--size:81px}
+ .match:not(.baby){column-gap:26%}
+ .stop{width:124px}
+ footer{justify-content:center;text-align:center}
+}
+@media(max-width:800px){
+ .head{flex-wrap:wrap}
+ .match .choice,.match.baby .choice{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:6px 12px}
+ .match:not(.baby) .choice{--size:58px}
+ .ages{gap:6px}
+ nav{gap:7px}
+ nav button{flex-direction:column;padding:7px 2px;gap:3px}
+ .scene{width:35%;height:100%;display:flex;align-items:center}
+ .scene svg{height:auto}
+ .chain{gap:6px}
+ .chain span{font-size:18px}
+ .double{gap:10px}
+ .group{gap:7px}
+ .gridrun{--step:88px}
+ .designer{gap:16px}
+ .match:not(.baby) .port{width:19px;height:19px}
+}
+@media(max-width:720px){
+ .lesson{max-width:none}
+ .intro{min-height:119px;display:flex;flex-direction:column;justify-content:center}
+ .scene{height:auto;top:0;width:248px;bottom:auto;right:0;mask-image:linear-gradient(90deg,transparent,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)}
+ .scene svg{mask-image:linear-gradient(0deg,transparent,black 17%);-webkit-mask-image:linear-gradient(0deg,transparent,black 17%)}
+ h1{white-space:normal;width:59%;font-size:32px;margin:7px 0 11px;letter-spacing:-.8px}
+ .eyebrow{gap:9px}
+ .eyebrow>span+span{display:none}
+ .double{grid-template-columns:1fr}
+ .ask{gap:10px}
+ .listen{padding:6px 12px}
+ .listen span{display:none}
+ .cards{gap:9px}
+ .cards .choice{font-size:18px;--size:clamp(68px,19vw,121px)}
+ .stop{width:104px}
+ .trail[data-count="5"]{height:365px}
+ .trail[data-count="5"] .stop{left:var(--mx);top:var(--my);width:31%;max-width:125px}
+ .trail[data-count="5"] .stop:nth-of-type(4),.trail[data-count="5"] .stop:nth-of-type(5){width:44%;max-width:148px}
+ .toolgrid{max-width:300px}
+ .pass .split{gap:12px}
+ .kinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kinds article{--size:59px}
+ .kinds button{min-width:56px;padding:4px}
+ .kinds .opts{gap:6px}
+ .gridrun{--step:75px;gap:12px;align-items:flex-start}
+ .cmdpad{flex-direction:column;gap:8px;width:100%}
+ .slots{flex-direction:column;width:100%;gap:7px}
+ .slots button{width:100%;min-height:56px;flex-direction:row;gap:8px;font-size:18px;min-width:56px}
+ .command{font-size:18px;padding:5px 6px}
+ .program{display:grid;grid-template-columns:84px 1fr;gap:10px;justify-items:center;align-items:center}
+ .program .pathgrid{grid-column:1;grid-row:1/span 2}
+ .program .pad{display:contents}
+ .program .slots{flex-direction:row;grid-column:1/-1}
+ .program .slots .command{flex-direction:column;gap:3px}
+ .program .opts{grid-column:1/-1}
+ .program .smalltip{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .shell{width:calc(100% - 16px);margin-top:8px}
+ header,section{border-radius:22px}
+ header{padding:12px 15px 14px}
+ h1{font-size:clamp(26px,6.9vw,31px);width:64%;line-height:1.09}
+ .scene{width:48%;top:1px}
+ .intro{min-height:109px}
+ .lesson{font-size:18px;line-height:1.27}
+ .chain{gap:6px;justify-content:space-between}
+ .chain span:first-child,.chain span:nth-child(3){font-size:0}
+ .chain span:first-child:after{content:"Robotlar";font-size:18px}
+ .chain span:nth-child(3):after{content:"Robi";font-size:18px}
+ .chain i{font-size:20px}
+ .badge{padding:3px 10px}
+ nav{gap:5px;margin:12px 0 14px}
+ nav button{border-radius:15px;gap:3px;min-height:70px;padding:5px 0;min-width:56px}
+ nav button b{display:none}
+ nav button i{display:block;font-size:18px;letter-spacing:-.45px}
+ nav button span{font-size:25px}
+ section{padding:15px 11px 5px;scroll-margin-top:94px}
+ .head{gap:12px}
+ .ages{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ages button{padding:4px 2px}
+ .ask{line-height:1.26;margin:13px 0 11px;font-size:18px}
+ .listen{padding:5px 8px}
+ .play{padding:12px 9px;border-radius:18px}
+ .match.baby,.match:not(.baby){column-gap:25%;row-gap:12px}
+ .match .choice,.match.baby .choice{font-size:18px;padding:6px 5px;line-height:1.06;gap:4px;border-radius:17px}
+ .match:not(.baby) .choice{--size:47px;min-height:85px}
+ .match.baby .choice{--size:clamp(61px,18vw,92px);min-height:123px}
+ .port{height:19px;width:19px;border-width:3px}
+ .match .choice:after{width:22px;height:22px;top:0;right:0}
+ .choice{font-size:18px}
+ .actions{gap:8px;margin:13px 0}
+ .actions button{padding:5px 10px}
+ .result{font-size:18px;line-height:1.2}
+ .result:empty{display:none}
+ .actions:has(.next:not([hidden])) .result{order:-1;flex-basis:100%;text-align:center}
+ .group .choice{padding:7px 2px;--size:51px}
+ .focuspic{font-size:22px;--size:68px}
+ .bar{gap:6px;font-size:18px}
+ .bar button{min-width:65px;font-size:18px;padding:6px}
+ .kinds{gap:8px}
+ .kinds article{padding-inline:2px}
+ .guess{gap:14px}
+ .guess button{min-width:105px;min-height:63px}
+ .bigtile{--size:134px}
+ .cards .choice{padding:9px 3px}
+ .pass{padding:9px 5px}
+ .pass .choice{--size:105px}
+ .pass .command{padding:5px 8px}
+ .measure{--size:174px}
+ .cubes button{width:57px;height:56px}
+ .count{gap:6px}
+ .count button{min-width:56px;padding:4px}
+ .stop{width:28%;--size:45px;min-height:86px}
+ .trail[data-count="2"] .stop{width:32%}
+ .stop .num{left:0;top:-15px}
+ .stop .pic{height:39px}
+ .maker .bar{flex-wrap:wrap;justify-content:center}
+ .maker .bar strong{flex-basis:100%;text-align:center}
+ .maker .opts button,.maker .bar button{min-width:74px;padding:6px}
+ .story button{font-size:18px;line-height:1.08;padding:5px 2px;--size:50px}
+ .story{gap:6px}
+ .drawing .line{gap:4px}
+ .drawing button{padding:5px 6px}
+ footer{margin:0 auto;line-height:1.3}
+ footer div{flex-direction:column;gap:0}
+ .sketch{height:190px}
+ .handpick{--size:185px}
+ .toolgrid .choice{--size:51px}
+ .split{gap:10px}
+}
+@media(max-width:380px){
+ .shell{width:calc(100% - 10px)}
+ header{padding:11px}
+ section{padding:13px 7px 4px}
+ .play{padding:9px 5px 12px}
+ .chain{gap:2px}
+ .match.baby,.match:not(.baby){column-gap:21%}
+ .kinds{gap:6px}
+ .choice,.match .choice{letter-spacing:-.35px}
+ .pass .choice{--size:99px}
+ .pass .split{gap:7px}
+ .program{grid-template-columns:70px 1fr;--step:65px;gap:8px}
+ .program .slots{gap:5px}
+ .program .slots button{padding:4px 1px}
+ .drawing .paint{gap:2px}
+ .drawing .line>button{width:56px}
+ .drawing .line>button span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.spark{display:none}}
+@media (min-width:721px) and (max-width:800px){.scene{align-items:flex-end}}
+@media (max-width:720px){.scene{width:min(47%,214px)}}
+@media (max-width:355px){h1{font-size:25px;width:67%}.scene{width:43%;top:7px}}
+@media (max-width:600px){.maker .bar{gap:6px}.maker .opts{gap:5px}.maker .opts button{min-width:72px;padding:6px 5px}.maker .bar strong{line-height:1.2}}
+.scriptnav{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.scriptnav button{padding:6px 9px;min-width:62px}
+.scriptnav button[data-filled="true"]:after{content:"✓";color:inherit}
+.personal{display:grid;justify-items:center;row-gap:10px}
+.animateFrame{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.animateFrame svg{width:100%;background:white;border-radius:12px;border:2px solid #b6cce4;min-height:60px}
+.animateFrame .live{border-color:#0d9488;background:#e6fcfa}
+.picked:enabled:hover{border-color:var(--a)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="shell" x1=".35" y1="0" x2=".62" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#f6fcff"/><stop offset="1" stop-color="#b5d9ed"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#376182"/><stop offset=".62" stop-color="#173353"/><stop offset="1" stop-color="#102840"/></linearGradient>
+<linearGradient id="mint" x1=".4" y1=".05" x2=".7" y2="1"><stop stop-color="#75f3e0"/><stop offset=".36" stop-color="#2bd2c2"/><stop offset="1" stop-color="#008e98"/></linearGradient>
+<linearGradient id="gold" x1=".25" y1="0" x2=".64" y2=".96"><stop stop-color="#fff386"/><stop offset=".42" stop-color="#ffcc45"/><stop offset="1" stop-color="#ff8c23"/></linearGradient>
+<linearGradient id="coral" x1=".37" y1="0" x2=".57" y2="1"><stop stop-color="#FFAD7B"/><stop offset=".55" stop-color="#ff6c5d"/><stop offset="1" stop-color="#d74458"/></linearGradient>
+<linearGradient id="sea" x1=".1" y1=".1" x2=".4" y2=".9"><stop stop-color="#8de7ff"/><stop offset="1" stop-color="#3683ef"/></linearGradient>
+<linearGradient id="leaf" x1=".25" y1="0" x2=".8" y2="1"><stop stop-color="#c4ef77"/><stop offset=".56" stop-color="#6dd47d"/><stop offset="1" stop-color="#24a991"/></linearGradient>
+<linearGradient id="lilac" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#c1b5ff"/><stop offset="1" stop-color="#7455dd"/></linearGradient>
+<path id="shine" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12"/>
+<path id="star" d="M0-14Q2-14 5-6L13-5Q16-4 9 3L10 12Q9 14 0 9Q-9 14-10 12L-9 3Q-16-4-13-5L-5-6Q-2-14 0-14"/>
+<g id="robieye"><ellipse rx="8" ry="11.5" fill="#65fff0"/><ellipse cx="-1" cy="-5" rx="4.7" ry="4" fill="#fff"/></g>
+<g id="foot" stroke="#194363" stroke-width="3"><rect x="-8" y="-12" width="16" height="23" rx="6" fill="#325279"/><path d="M-17 7Q-17-3-7-4H5Q15-4 15 8Q15 13 11 13H-12Q-17 13-17 7Z" fill="var(--coat,currentColor)"/><path d="M-11 2h7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
+<g id="hand" stroke="#194363" stroke-width="3" stroke-linejoin="round">
+ <path d="M-8 0C-12-5-17-19-12-20Q-7-22-4-10Q-5-28 1-27Q6-27 5-11Q10-24 15-20Q19-18 12-5Q22-13 23-6Q23-3 16 5Q14 14 3 15Q-11 17-14 6Z" fill="url(#shell)"/>
+ <rect x="-12" y="10" width="25" height="12" rx="5" fill="var(--coat,currentColor)"/></g>
+<g id="body" stroke="#194363" stroke-width="3.3" stroke-linejoin="round">
+ <rect x="81" y="105" width="38" height="24" rx="9" fill="#295472"/>
+ <path d="M65 129Q70 113 100 115Q134 114 137 136L134 156Q131 175 103 175Q71 175 66 159Z" fill="url(#shell)"/>
+ <path d="M78 132Q100 127 121 132L120 150Q117 164 100 164Q80 164 78 150Z" stroke="none" fill="var(--coat,currentColor)"/>
+ <use href="#star" transform="translate(100 146) scale(.89)" fill="url(#gold)" stroke="#fff" stroke-width="2.4"/>
+</g>
+<g id="head" stroke="#194363" stroke-width="3.3" stroke-linejoin="round">
+ <path d="M99 43L100 16" stroke-width="5"/>
+ <circle cx="100" cy="13" r="10.1" fill="url(#coral)"/><circle cx="97" cy="9" r="3.1" stroke="none" fill="#fff8dc"/>
+ <rect x="25" y="59" width="150" height="39" rx="15" fill="var(--coat,currentColor)"/>
+ <path d="M38 75C38 38 55 31 100 31S162 39 162 76Q162 114 130 118Q100 122 70 118Q38 115 38 75Z" fill="url(#shell)"/>
+ <path d="M39 66Q41 30 101 31Q160 30 161 66Q148 40 99 41Q50 40 39 66Z" stroke="none" fill="var(--coat,currentColor)"/>
+ <path d="M50 79Q49 49 78 49Q102 47 124 49Q151 51 150 80Q150 106 125 108Q101 111 76 108Q50 107 50 79Z" fill="url(#glass)" stroke="#397392" stroke-width="3"/>
+ <path d="M59 67Q64 54 80 55H94" stroke="#92ccee" opacity=".45" fill="none" stroke-linecap="round"/>
+ <g stroke="none"><use href="#robieye" x="76" y="76"/><use href="#robieye" x="124" y="76"/>
+ <ellipse cx="64" cy="91" rx="7" ry="3.8" fill="#ff9394"/><ellipse cx="136" cy="91" rx="7" ry="3.8" fill="#ff9394"/></g>
+ <path d="M90 88Q100 101 110 88" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</g>
+<symbol id="robi" viewBox="0 0 200 200">
+ <use href="#foot" transform="translate(80 182) rotate(-5)"/><use href="#foot" transform="translate(120 182) rotate(5)"/>
+ <path d="M72 132Q53 137 49 153 M131 134Q145 143 168 118" fill="none" stroke="#214565" stroke-width="18" stroke-linecap="round"/>
+ <path d="M69 130Q52 139 51 149M131 132Q145 142 165 117" stroke="#b0cfe5" stroke-width="7" fill="none"/>
+ <g stroke="#194363" stroke-width="3"><rect x="37" y="144" width="26" height="26" rx="12" fill="url(#shell)"/><rect x="39" y="140" width="25" height="12" rx="5" fill="currentColor" transform="rotate(13 51 146)"/></g>
+ <use href="#body"/><use href="#hand" transform="translate(181 108) rotate(24) scale(.89)"/>
+ <use href="#head" transform="rotate(-6 100 88)"/>
+</symbol>
+<g id="fir"><rect x="-3.5" y="-23" width="7" height="25" rx="3" fill="#53988e"/><path d="M-5-60Q0-73 5-60L19-29Q22-24 13-25L24-8Q26-2 16-2H-16Q-26-2-24-8L-13-25Q-22-24-19-29Z" fill="currentColor"/><path d="M1-60L18-30H8L20-7H1Z" fill="#176677" opacity=".13"/></g>
+<path id="cloud" d="M4 0Q-5-12 14-14C15-42 53-43 58-21Q76-25 79-10Q92-11 92 0Z" fill="white"/>
+<g id="shade"><ellipse cx="60" cy="95" rx="50" ry="6" fill="#113b61" opacity=".11"/></g>
+<symbol id="vac" viewBox="0 0 120 106">
+ <use href="#shade"/>
+ <g fill="none" stroke="#456486" stroke-width="4.5" stroke-linecap="round"><path d="M24 80L9 87M29 81L20 95M90 81L102 95M93 81L112 85"/></g>
+ <g stroke="#193c5e" stroke-width="2.7"><path d="M7 52V68C7 104 113 104 113 68V52Z" fill="url(#glass)"/>
+ <path d="M7 50V58C7 94 113 94 113 58V50Z" fill="url(#mint)"/>
+ <ellipse cx="60" cy="49" rx="53" ry="28" fill="url(#shell)"/></g>
+ <ellipse cx="60" cy="47" rx="45" ry="22" fill="none" stroke="#8ac9d6" stroke-width="2"/>
+ <path d="M23 36Q59 16 94 35" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+ <path d="M42 33V42A18 9 0 0 0 78 42V33" fill="url(#glass)" stroke="#244568" stroke-width="2"/>
+ <ellipse cx="60" cy="33" rx="18" ry="9" fill="url(#mint)" stroke="#225370" stroke-width="2"/><ellipse cx="60" cy="33" rx="7" ry="3.3" fill="#d0fff4"/>
+ <rect x="39" y="73" width="42" height="19" rx="9" fill="#102c47"/>
+ <g fill="#72fff3"><rect x="48" y="78" width="5" height="8" rx="2.5"/><rect x="67" y="78" width="5" height="8" rx="2.5"/></g>
+ <rect x="50" y="57" width="20" height="6" rx="3" fill="#92b8cf"/><circle cx="55" cy="60" r="2.4" fill="#1aa7a0"/><circle cx="64" cy="60" r="2.4" fill="#fff"/>
+ <use href="#shine" x="96" y="18" fill="#ffd24f"/>
+</symbol>
+<g id="joint"><circle r="12" stroke="#283d60" stroke-width="3" fill="url(#gold)"/><circle r="6.4" fill="#31496c"/><circle r="3.6" fill="#9ec4d6"/></g>
+<symbol id="arm" viewBox="0 0 120 106">
+ <use href="#shade"/>
+ <g stroke="#233b5a" stroke-width="3.6" stroke-linejoin="round">
+ <path d="M24 80L14 89V96H79V89L68 80Z" fill="url(#glass)"/>
+ <rect x="22" y="74" width="47" height="13" rx="5" fill="url(#gold)"/>
+ <path d="M37 71L14 39L33 29L57 65Z" fill="url(#gold)"/><path d="M22 28L68 9L75 26L31 46Z" fill="url(#gold)"/>
+ <path d="M73 16L99 41" stroke-width="16"/><path d="M73 16L99 41" stroke="#f89926" stroke-width="10"/>
+ <path d="M38 28L55 21M30 48L39 61" stroke="#fff4af" stroke-linecap="round" stroke-width="4"/>
+ <rect x="87" y="39" width="21" height="11" rx="5" fill="#ef8a29"/>
+ <path d="M93 50L83 61L89 72M102 50L112 61L107 72" fill="none" stroke-width="6" stroke-linecap="round"/></g>
+ <use href="#joint" x="47" y="66"/><use href="#joint" transform="translate(25 35) scale(1.16)"/><use href="#joint" transform="translate(70 17) scale(.87)"/>
+ <circle cx="63" cy="91" r="2.8" fill="#66f1d7"/>
+</symbol>
+<g id="wheel"><circle r="13" fill="#1f3551"/><circle r="7.4" fill="url(#shell)"/><circle r="3.9" fill="#687f99"/></g>
+<symbol id="car" viewBox="0 0 120 106">
+ <use href="#shade"/>
+ <g stroke="#49344e" stroke-width="3.2" stroke-linejoin="round">
+ <path d="M9 79V60Q9 54 19 51L32 29Q36 22 50 22H67Q74 22 80 31L93 50Q111 51 112 68V77Q111 85 98 85H19Q9 85 9 79Z" fill="url(#coral)"/>
+ <path d="M31 50L40 33Q42 30 49 30H54V50ZM61 30H67Q71 30 74 35L84 50H61Z" fill="url(#sea)" stroke-width="2.6"/>
+ <path d="M45 35L39 46M69 34L64 43" fill="none" stroke="white" opacity=".8" stroke-linecap="round"/>
+ <path d="M103 60Q92 59 97 68H111L109 61Z" fill="#ffe68a" stroke-width="2"/>
+ <path d="M9 59H17L16 67H9" fill="#fff2cb" stroke-width="2"/>
+ <path d="M49 58H55M21 54H29" stroke-linecap="round" stroke-width="3" stroke="#fff2d5"/></g>
+ <path d="M45 77H75" stroke="#b82d45" stroke-width="4" stroke-linecap="round"/>
+ <use href="#wheel" x="31" y="82"/><use href="#wheel" x="88" y="82"/>
+</symbol>
+<symbol id="broom" viewBox="0 0 120 106">
+ <use href="#shade"/>
+ <g transform="rotate(37 58 55)" stroke="#4a3951" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="52" y="-3" width="11" height="65" rx="5.5" fill="#db9251"/><path d="M56 3V42" stroke="#ffce89" stroke-width="3"/>
+ <path d="M46 52H69Q73 78 89 93Q63 112 27 97Q45 81 46 52Z" fill="url(#gold)"/>
+ <path d="M53 72Q48 89 40 99M61 73L59 102M69 75Q71 90 78 99" fill="none" stroke="#ce731d" stroke-width="2.8"/>
+ <rect x="42" y="49" width="31" height="13" rx="5" fill="url(#mint)"/></g>
+ <use href="#shine" x="23" y="40" fill="#ffbe2b"/><use href="#shine" x="91" y="71" fill="#30bed2"/><circle cx="78" cy="84" r="3" fill="#7ec6f5"/>
+</symbol>
+<symbol id="door" viewBox="0 0 120 106">
+ <use href="#shade"/><g stroke="#2b5170" stroke-width="3" stroke-linejoin="round"><rect x="13" y="10" width="94" height="82" rx="5" fill="url(#shell)"/><path d="M20 26H100V92H20Z" fill="#36587a"/><path d="M20 26H44V92H20ZM76 26H100V92H76Z" fill="url(#sea)"/><path d="M29 50L39 38M28 62L39 49M82 50L93 37" stroke="white" opacity=".7" stroke-linecap="round"/><rect x="47" y="14" width="26" height="8" rx="4" fill="#48eec6"/></g>
+</symbol>
+<symbol id="parcel" viewBox="0 0 120 106">
+ <use href="#shade"/><g stroke="#203954" stroke-width="3"><path d="M84 38L91 8" stroke-width="4"/><path d="M91 8L110 16L87 24Z" fill="url(#coral)"/><rect x="32" y="12" width="50" height="33" rx="5" fill="url(#gold)"/><rect x="19" y="35" width="81" height="46" rx="17" fill="url(#gold)"/><rect x="29" y="44" width="61" height="25" rx="11" fill="url(#glass)"/></g><path d="M56 14V31" stroke="white" stroke-width="9"/><path d="M45 54V59M74 54V59" stroke="#78fff6" stroke-width="6" stroke-linecap="round"/><use href="#wheel" x="36" y="83"/><use href="#wheel" x="83" y="83"/>
+</symbol>
+<symbol id="med" viewBox="0 0 120 106">
+ <use href="#parcel" width="120" height="106"/><rect x="34" y="12" width="46" height="25" rx="5" fill="#fff"/><path d="M57 15V33M48 24H66" stroke="#ed596c" stroke-width="6"/>
+</symbol>
+<symbol id="cat" viewBox="0 0 120 106">
+ <use href="#shade"/><path d="M17 43L16 12Q16 5 24 10L43 24Q60 18 77 24L96 10Q104 5 104 13L102 45Q117 94 60 96Q3 94 17 43Z" stroke="#38445a" stroke-width="3.6" fill="url(#gold)" stroke-linejoin="round"/>
+ <path d="M24 23L34 31L24 37ZM96 23L86 31L96 37Z" fill="#ed7771"/>
+ <path d="M39 49V55M81 49V55" stroke="#213053" stroke-width="8" stroke-linecap="round"/><path d="M55 60H65L60 65Z" fill="#262c48"/><path d="M45 69Q53 79 60 65Q67 79 75 69M25 64L4 61M95 64L116 61M24 70L6 75M96 70L114 75" stroke="#46374a" stroke-width="3" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="tree" viewBox="0 0 120 106">
+ <use href="#shade"/><path d="M52 94H69L66 46H54Z" fill="#c38052" stroke="#46374a" stroke-width="3"/>
+ <path d="M33 77Q1 70 19 42Q13 18 39 19Q63-8 84 20Q104 19 103 43Q120 70 87 78Q65 87 33 77Z" fill="url(#leaf)" stroke="#274b57" stroke-width="3.7"/><path d="M31 43Q25 30 44 31Q50 19 62 20" stroke="#ebffc2" stroke-width="6" stroke-linecap="round" fill="none"/>
+</symbol>
+<symbol id="cell" viewBox="0 0 120 106">
+ <use href="#shade"/><g stroke="#244666" stroke-width="3.5"><rect x="49" y="5" width="22" height="14" rx="5" fill="url(#glass)"/><rect x="31" y="14" width="58" height="81" rx="11" fill="url(#shell)"/></g><rect x="38" y="21" width="44" height="67" rx="6" fill="url(#leaf)"/><path d="M67 26L44 56H58L52 81L76 48H62Z" fill="#fff" stroke="#268874" stroke-width="2"/>
+</symbol>
+<symbol id="qr" viewBox="0 0 120 106">
+ <g stroke="#33496d" stroke-width="6" stroke-linejoin="round" fill="none"><path d="M16 10h31v31H16zM16 65h31v31H16zM72 10h31v31H72z"/><path d="M26 20h11v11H26zM82 20h11v11H82zM26 75h11v11H26zM60 9v20m0 9v16H40m-25 0h14m43 0h28v20M60 73V64h24v21h17v12M60 85v9h14" stroke-linecap="round"/></g>
+</symbol>
+<symbol id="blocks" viewBox="0 0 120 106">
+ <g stroke-width="3" stroke-linejoin="round"><path d="M14 20H44Q57 37 69 20H106V53H72Q56 77 40 53H14Z" stroke="#674ab1" fill="url(#lilac)"/><path d="M14 56H40Q56 80 72 56H106V88H14Z" fill="url(#gold)" stroke="#ac552c"/></g><g stroke="white" stroke-width="5" stroke-linecap="round"><path d="M33 37H54M34 75H57"/></g>
+</symbol>
+<symbol id="square" viewBox="0 0 120 106">
+ <rect x="17" y="16" width="72" height="76" rx="5" fill="#e4dcfb" stroke="#7756d6" stroke-width="6"/><use href="#robi" x="60" y="43" width="55" height="55" color="#28c7bf"/>
+</symbol>
+<symbol id="audio" viewBox="0 0 32 32"><path d="M4 11h6l8-7v24l-8-7H4z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><path d="M22 11q4 5 0 10m4-15q8 10 0 20" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round"/></symbol>
+
+</defs></svg>
+<div class="shell">
+<header>
+ <div class="scene" aria-hidden="true"><svg viewBox="0 0 410 250" preserveAspectRatio="xMaxYMax meet">
+ <circle cx="338" cy="57" r="42" fill="#ffed9d" opacity=".53"/><circle cx="338" cy="57" r="33" fill="url(#gold)"/>
+ <use href="#cloud" transform="translate(313 89) scale(1.14)"/><use href="#cloud" transform="translate(40 72) scale(.81)" opacity=".88"/>
+ <path d="M4 170C105 212 264 30 425 152V260H4" fill="#abdfec"/>
+ <path d="M-5 240Q83 108 206 190Q347 108 432 132V269H-5" fill="#7ed9bb"/>
+ <g color="#49bca5"><use href="#fir" transform="translate(349 168) scale(.84)"/><use href="#fir" transform="translate(388 174) scale(1.28)"/><use href="#fir" transform="translate(87 204) scale(.88)"/></g>
+ <path d="M0 250Q83 170 199 204Q364 232 422 158V261H0" fill="#b5e990"/>
+ <path d="M129 193Q129 201 195 207C331 220 234 224 179 253H317Q372 220 224 205Q155 198 129 193Z" fill="#fff5c4"/>
+ <path d="M282 257Q354 202 417 201V259Z" fill="#66cb96"/>
+ <g fill="#fff"><circle cx="332" cy="219" r="4"/><circle cx="110" cy="226" r="3.5"/><circle cx="369" cy="235" r="4"/></g>
+ <g fill="#f8cc48"><use href="#shine" x="138" y="48"/><use href="#shine" transform="translate(318 114) scale(.78)"/></g>
+ <use href="#shine" x="310" y="152" fill="white"/><use href="#shine" x="113" y="100" fill="#56b9e4"/>
+ <path d="M12 145C46 89 92 146 58 148S20 98 95 110" fill="none" stroke="#629eba" stroke-dasharray="4 7" stroke-linecap="round" stroke-width="2.5"/>
+ <g transform="translate(72 99) rotate(-21)"><path d="M-12-12L38 1L-2 19L1 4Z" fill="#fb8964"/><path d="M1 4L38 1L-2 19Z" fill="#fa6755"/><path d="M1 4L38 1L-5 10Z" fill="#ce4956"/></g>
+ <ellipse cx="221" cy="225" rx="72" ry="10.5" fill="#35617c" opacity=".14"/>
+ <g class="wave"><use href="#robi" x="112" y="9" width="214" height="214" color="#23c8bd" style="--coat:url(#mint)"/></g>
+ <g transform="translate(46 246) rotate(-12)"><use href="#fir" color="#58c891" transform="scale(.65)"/></g>
+ <use href="#star" fill="url(#gold)" transform="translate(357 188) rotate(10) scale(1.2)" stroke="white" stroke-width="2"/>
+</svg>
+</div>
+ <div class="intro">
+  <div class="eyebrow"><span class="badge">Konu 29</span><span>Robotik ve Kodlama</span></div>
+  <h1>Niçin Robotik ve <span>Kodlama?</span></h1>
+ </div>
+ <p class="lesson"><strong>Bu derste</strong> Robotlar bize nerede yardım eder? Kodlama, robota ne yapacağını adım adım söylemektir. Bu yıl neler öğreneceğimizi konuşuyor, robotumuzla tanışıyoruz.</p>
+ <div class="chain" aria-label="Öğrenme zinciri"><span>Robotları tanı</span><i>→</i><span>Robi ile tanış</span><i>→</i><span>Komut ver</span></div>
+</header>
+<nav id="tabs" aria-label="Etkinlikler" role="tablist"></nav>
+<main>
+ <section id="s2" role="tabpanel" aria-labelledby="tab2" hidden></section>
+ <section id="s3" role="tabpanel" aria-labelledby="tab3" hidden></section>
+ <section id="s4" role="tabpanel" aria-labelledby="tab4" hidden></section>
+ <section id="s5" role="tabpanel" aria-labelledby="tab5" hidden></section>
+ <section id="s6" role="tabpanel" aria-labelledby="tab6" hidden></section>
+</main>
+<footer><strong>Barış Öğretmen · Anaokulu Robotik ve Kodlama</strong><div><a href="../o/29.html">🎮 Bu haftanın oyunu</a><a href="./">📚 Bütün dijital etkinlikler</a></div></footer>
+</div>
+<div id="announce" aria-live="polite" aria-atomic="true" class="visually"></div>
+<div id="pop" hidden aria-hidden="true"></div>
+<script type="application/json" id="lesson-data">{"no":29,"ad":"Niçin Robotik ve Kodlama?","neden":"Adım adım düşünmeyi, plan yapmayı ve hatamızı vazgeçmeden düzeltmeyi öğrenmek için.","derste":"Robotlar bize nerede yardım eder? Kodlama, robota ne yapacağını adım adım söylemektir. Bu yıl neler öğreneceğimizi konuşuyor, robotumuzla tanışıyoruz.","kazanim":"Robotun komutla çalıştığını ve kodlamanın “adım adım talimat” olduğunu söyler.","evde":"Evdeki makinelerin (asansör, çamaşır makinesi) düğmeyle nasıl çalıştığını birlikte konuşun: “Ona kim ne söylüyor?”","ogrenme_zinciri":"Robot, söyleneni yapan yardımcı bir makinedir → bu hafta robotları ve Robi'yi tanıyoruz → yıl boyunca robota adım adım komut vereceğiz.","komutlar_yasa_gore":{"3":["I","G"],"4":["I","G"],"5":["I","G"],"6":["I","G"]},"sayfalar":[{"baslik":"Robotlar Nerede Yardımcı?","emoji":"🧹","tur":"robot ↔ iş eşleştir","aciklama":"Her robotun bir işi var: robotu yaptığı işle buluştur.","yas":{"3":{"yonerge":"Her robot kendi işine gidiyor! Robottan işine giden kesik yolun üzerinden geç.","beceri":"robot · ince motor","veli_notu_ve_cevap":"Süpürge robotu yeri süpürür, robot kol fabrikada araba yapar. \"Robotlar insanlara yardım eden makinelerdir\" diye konuşun."},"4":{"yonerge":"Bu robot ne iş yapar? Her robottan yaptığı işe bir çizgi çek.","beceri":"eşleştirme · gözlem","veli_notu_ve_cevap":"Cevap: süpürge robotu–yeri süpürür, otomatik kapı–kendi açılır, kargo robotu–paketi getirir. Çarşıda otomatik kapı arayın."},"5":{"yonerge":"Robotlar nerede çalışır? Her robotu çalıştığı yere çizgiyle bağla.","beceri":"eşleştirme · çevre","veli_notu_ve_cevap":"Cevap: süpürge robotu–ev, robot kol–fabrika, uydu–uzay, ilaç taşıyan robot–hastane. Uydular Dünya'yı uzaydan izler."},"6":{"yonerge":"Robot kartı: her satırda robotun çalıştığı yeri ve yaptığı işi yuvarlak içine al.","beceri":"sınıflandırma · akıl yürütme","veli_notu_ve_cevap":"Süpürge: ev, süpürür · Robot kol: fabrika, araba yapar · Uydu: uzay, Dünya'yı izler. Neden öyle düşündüğünü anlattırın."}}},{"baslik":"Robot mu, Değil mi?","emoji":"🤔","tur":"evet–hayır işaretle","aciklama":"Robot bir makinedir: algılar ve komutla kendi hareket eder.","yas":{"3":{"yonerge":"Bunlardan hangisi robot? Yalnız robotu boya.","beceri":"ayırt etme · boyama","veli_notu_ve_cevap":"Cevap: ortadaki Robi. Kedi canlıdır, ağaç bitkidir. \"Robot bir makinedir; pil ya da elektrikle çalışır\" deyin."},"4":{"yonerge":"Canlı mı, makine mi? Canlıysa kalbi, makineyse dişliyi boya.","beceri":"sınıflandırma · canlı-makine","veli_notu_ve_cevap":"Canlı: kuş, köpek, çiçek. Makine: araba, robot, saat. Canlılar büyür, beslenir; makineler çalışmak için enerji ister."},"5":{"yonerge":"Her resme bak: EVET ya da HAYIR kutusuna işaret koy. EVET olanlar robottur!","beceri":"evet–hayır · karar","veli_notu_ve_cevap":"EVET: süpürge robotu, Robi, robot kol (bunlar robot). HAYIR: top (birisi iterse gider), sandalye. Evdeki eşyalarla da sorun."},"6":{"yonerge":"Robot olmak için üç şart var! Şartları ✓ ya da ✗ ile işaretle, sonra karar ver.","beceri":"ölçüt · mantık","veli_notu_ve_cevap":"Süpürge robotu ✓✓✓ → robot. Bisiklet ✓✗✗ → robot değil. Kedi ✗✓✗ → canlı, robot değil. Üç şart birden gerekir."}}},{"baslik":"Robi ile Tanış","emoji":"🤖","tur":"Robi'nin kimlik kartı","aciklama":"Robi bu yıl sınıf arkadaşımız: onu tanıyalım, kimlik kartını dolduralım.","yas":{"3":{"yonerge":"Bu Robi! Robi'yi boya, sonra Robi'den pile giden yolun üzerinden geç.","beceri":"tanışma · boyama","veli_notu_ve_cevap":"Robi pil ile çalışır; pili bitince durur. Sınıftaki Tale-Bot'un adı Robi; evde ona selam verip tanıştırın."},"4":{"yonerge":"Kimlik kartı: Robi'yi boya; İLERİ (yukarı) okunu yeşile, GERİ (aşağı) okunu kırmızıya boya.","beceri":"renk · sembol","veli_notu_ve_cevap":"İLERİ (yukarı) yeşil, GERİ (aşağı) kırmızıdır. Çocuk Robi'ye bir lakap da bulsun, siz \"Adı\" satırına yazın."},"5":{"yonerge":"Robi kaç küp boyunda? Küpleri say, sayıyı kutuya yaz ya da o kadar nokta koy.","beceri":"ölçme · sayma","veli_notu_ve_cevap":"Cevap: Robi 3 küp boyunda. Evde bloklar ya da kitaplarla çocuğun boyunu \"kaç blok?\" diye ölçün; sayıyı karşılaştırın."},"6":{"yonerge":"Robi elmayı alıp sepete bıraksın. Ona 3 komut yaz: her kutuya bir ok çiz.","beceri":"ilk kod · planlama","veli_notu_ve_cevap":"Cevap: İLERİ (yukarı), İLERİ, GERİ (aşağı). Robi önce sepetin üstünden geçer, elmayı alır, bir kare geri döner."}}},{"baslik":"Robotuma Bir Görev","emoji":"🛠️","tur":"kendi robotunu tasarla","aciklama":"Robotlar bir iş için yapılır. Sen de bir robot tasarla ve ona görev ver.","yas":{"3":{"yonerge":"Kesik çizgilerin üzerinden geçip robotunu tamamla. Robotun ne yapsın? Birini yuvarla.","beceri":"ince motor · seçim","veli_notu_ve_cevap":"Yeşil noktadan başlasın. Hangi işi seçerse doğrudur; \"Robotun oyuncakları nereye toplayacak?\" diye sohbeti uzatın."},"4":{"yonerge":"Robotunun eline ne verelim? Bir eşya seç, yuvarla ve robotun eline çiz.","beceri":"tasarım · araç seçimi","veli_notu_ve_cevap":"Kova seçerse \"Robotun ne sular?\", süpürge seçerse \"Neresi temizlenecek?\" diye sorun. Her seçimin bir görevi var."},"5":{"yonerge":"Kendi robotunu çiz. Görevini 3 adımda anlat: kutulara sırayla çiz.","beceri":"tasarım · adım adım","veli_notu_ve_cevap":"Örnek: 1. çiçeği bul, 2. kovayı doldur, 3. çiçeği sula. Siz adımların altına kısa not yazın; sırayla okuyun."},"6":{"yonerge":"Robot mühendisisin! Parçaları seç, robotunu çiz; adını ve görevini söyle.","beceri":"mühendislik · planlama","veli_notu_ve_cevap":"Seçimleri gerekçelendirsin: \"Neden tekerlek?\" Görev satırına siz yazın. Mühendisler önce ihtiyacı, sonra parçayı düşünür."}}},{"baslik":"Bu Yılki Yolculuğumuz","emoji":"🗺️","tur":"yıl haritası, 5 durak","aciklama":"Robotik ve Kodlama yolculuğumuzun 5 durağı: sırayla gezeceğiz.","yas":{"3":{"yonerge":"Robi yolculuğa çıkıyor! Yolun üzerinden geç, durakların yuvarlağını boya.","beceri":"ince motor · tanışma","veli_notu_ve_cevap":"İlk durak \"Yön\": önümüzü, arkamızı, sağımızı, solumuzu öğreneceğiz. İkinci durakta robotu tanıyacağız."},"4":{"yonerge":"Durakları sırayla birleştir: 1'den 2'ye, 2'den 3'e çizgi çek.","beceri":"sıra · sayı","veli_notu_ve_cevap":"Önce Yön, sonra Robot, sonra Çizim durağı. Sayıları parmağıyla göstererek \"bir, iki, üç\" diye sayın."},"5":{"yonerge":"Bu yılın haritası: durakları 1'den 5'e kadar sırayla birleştir, ilk durağı boya.","beceri":"sıra · harita","veli_notu_ve_cevap":"Sıra: 1 Yön, 2 Robot, 3 Çizim, 4 Hikâye ve Blok, 5 Minik Robotçular. Şu an 1. duraktayız; çocuk onu boyasın."},"6":{"yonerge":"Hangi durakta ne yapacağız? Her durağı, alttaki etkinlik resmine çizgiyle bağla.","beceri":"eşleştirme · öngörü","veli_notu_ve_cevap":"Yön–ok kartları, Robot–Tale-Bot, Çizim–robotla kare, Hikâye ve Blok–blok kodu, Minik Robotçular–QR ve mat. Hangisini merak ediyor?"}}}]}</script>
+<script>
+'use strict';
+(()=>{
+
+const $=(q,root=document)=>root.querySelector(q), all=(q,root=document)=>[...root.querySelectorAll(q)];
+const data=JSON.parse($('#lesson-data').textContent), ages=[3,4,5,6], color=['#0d9488','#db2777','#7c3aed','#1e3a8a'],tint=['#ddf7f1','#fce7f2','#efe9ff','#e6edfc'],deep=['#086b65','#a11a59','#6030b7','#152e6b'];
+const navLabels=[['Yardımcılar','İşler'],['Robot mu?','Bul'],['Robi ile Tanış','Robi'],['Tasarla','Yap'],['Yolculuk','Gezi']];
+const source=data.sayfalar;
+const artNames={
+ vac:'Süpürge robotu',arm:'Robot kol',car:'Araba yapar',broom:'Yeri süpürür',door:'Otomatik kapı',parcel:'Kargo robotu',med:'İlaç taşıyan robot',sat:'Uydu',box:'Paketi getirir',walk:'Kendi açılır',home:'Ev',factory:'Fabrika',space:'Uzay',hospital:'Hastane',earth:"Dünya’yı izler",robi:'Robi',cat:'Kedi',tree:'Ağaç',bird:'Kuş',dog:'Köpek',flower:'Çiçek',clock:'Saat',ball:'Top',chair:'Sandalye',bike:'Bisiklet',cell:'Pil',bear:'Oyuncak toplar',plant:'Çiçek sular',bucket:'Kova',torch:'Fener',compass:'Yön',bot:'Robot',pen:'Çizim',book:'Hikâye ve Blok',medal:'Minik Robotçular',arrows:'Ok kartları',tale:'Tale-Bot',square:'Robotla kare',blocks:'Blok kodu',qr:'QR ve mat',water:'Kovayı doldur',look:'Çiçeği bul',sprout:'Çiçeği sula'};
+const emoji={sat:'🛰️',box:'📦',walk:'🚶',home:'🏡',factory:'🏭',space:'🌌',hospital:'🏥',earth:'🌍',bird:'🐦',dog:'🐶',flower:'🌻',clock:'⏰',ball:'⚽',chair:'🪑',bike:'🚲',bear:'🧸',plant:'🪴',bucket:'🪣',torch:'🔦',compass:'🧭',bot:'🤖',pen:'✏️',book:'📖',medal:'🏅',water:'🪣',look:'🌻',sprout:'💦'};
+const icon=(n)=>`<svg aria-hidden="true"><use href="#${n}" width="100%" height="100%"/></svg>`;
+function pic(n,coat='',extra=''){
+ const a=n==='tale'?'robi':n;
+ return `<span class="pic ${extra}" aria-hidden="true" style="--coat:${coat||'url(#mint)'}">${emoji[a]?`<em>${emoji[a]}</em>`:icon(a)}</span>`;
+}
+function choice(n,at='',label=artNames[n],coat='',extra=''){
+ return `<button class="choice" ${at}>${pic(n,coat,extra)}<span>${label}</span></button>`;
+}
+const instructions=[
+ ['Her robotu işine götür. Kesik yolu izle ya da önce robota, sonra işine dokun.','Her robotu yaptığı işe sürükle. İstersen iki karta sırayla dokun.','Her robotu çalıştığı yere bağla. Sürükle ya da iki karta sırayla dokun.','Her robot için önce çalıştığı yeri, sonra yaptığı işi seç.'],
+ ['Hangisi robot? Bir renk seç ve yalnızca robotu boya.','Canlıysa kalbe, makineyse dişliye dokun.','Komutla kendi kendine hareket eder mi? Her resim için evet ya da hayır de.','Her resim için üç soruyu yanıtla. Sonra karar ver. Bu bir robot mu?'],
+ ["Robi’ye dokunup onu boya. Sonra kesik yolu izleyerek Robi’yi pile götür.","Robi’yi boya. İLERİ (yukarı) okunu yeşile, GERİ (aşağı) okunu kırmızıya boya.","Robi kaç küp boyunda? Küplere dokunarak say. Sonra aynı sayıda noktası olan kartı seç.","Robi elmayı alıp sepete bıraksın. Üç ok seç, sonra “Çalıştır” düğmesine dokun."],
+ ['Yeşil noktadan başlayıp robotu tamamla. Sonra bir iş seç.','Bir eşya seçip robotun eline taşı. İstersen önce eşyaya, sonra eline dokun.','Robotunu çiz ya da seç. Sonra üç görev kartını sırala veya kendi adımlarını çiz.','Önce bir görev seç. Robotun nasıl göreceğini, gideceğini ve tutacağını seç. Ona bir ad ver ve görevini anlat.'],
+ ['Robi ile önce Yön, sonra Robot durağına git. Duraklara dokunup onları boya.','Duraklara sırayla dokun. Önce bir, sonra iki, sonra üç.','Birden beşe kadar durakları sırayla birleştir. İlk durağa dokunduğunda onu boyayacaksın.','Her durağı etkinliğiyle eşleştir. Sürükle ya da iki karta sırayla dokun.']
+];
+let age=3,page=2,sec,board,title,task,won=false,epoch=0,popTimer,resizeWork,dragCancel,utter;
+const voice=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance==='function';
+function stopVoice(){
+ if(voice){try{window.speechSynthesis.cancel()}catch(_){}}utter=null;
+ all('.talking').forEach(e=>e.classList.remove('talking'));
+}
+function speak(btn){
+ const was=btn.classList.contains('talking');
+ stopVoice();
+ if(was)return;
+ try{
+  const txt=$('.ask p',sec).textContent;
+  const u=new SpeechSynthesisUtterance(txt);u.lang='tr-TR';u.rate=0.9;
+  const list=speechSynthesis.getVoices().filter(v=>/^tr\b/i.test(v.lang));
+  const local=list.find(v=>v.localService);if(local)u.voice=local;
+  u.onend=u.onerror=()=>{if(utter===u){btn.classList.remove('talking');utter=null}};
+  utter=u;btn.classList.add('talking');speechSynthesis.speak(u);
+ }catch(_){btn.hidden=true}
+}
+function say(s){
+ $('#announce').textContent=s;
+ $('.result',sec).textContent=s;
+}
+function popup(t,good=false){
+ const e=$('#pop');e.textContent=t;e.className=good?'good':'';e.hidden=false;
+ $('#announce').textContent=t;clearTimeout(popTimer);
+ popTimer=setTimeout(()=>e.hidden=true,good?1700:1850);
+}
+function again(hint=''){if(!won)popup('🌱 Bir daha deneyelim'+(hint?'. '+hint:'.'))}
+function note(s){$('#pop').hidden=true;say(s)}
+function win(s=''){
+ if(won)return;
+ won=true;say(s);popup('🎉 Harika!',true);
+ const next=$('.next',sec);next.hidden=false;
+ for(let i=0;i<23;i++){
+  const f=document.createElement('i');f.className='spark';
+  f.style.cssText=`left:${12+76*Math.random()}%;top:${22+39*Math.random()}%;--x:${Math.random()*150-75}px;--y:${90+230*Math.random()}px;background:${['#f8b51d','#36cfbb','#6a6dea','#ea6ca2','#70baff'][i%5]};animation-delay:${Math.random()*.18}s`;
+  document.body.append(f);setTimeout(()=>f.remove(),1550);
+ }
+}
+function currentPage(){return /^#s[2-6]$/.test(location.hash)?Number(location.hash[2]):2}
+function save(){try{localStorage.setItem('robotik-yas',String(age))}catch(_){}}
+function jump(n,shouldScroll=false){
+ if(location.hash!=='#s'+n){
+  try{history.pushState(null,'','#s'+n)}catch(_){location.hash='s'+n}
+ }
+ if(n!==page)render(n);
+ if(shouldScroll||$('#tabs').getBoundingClientRect().top< -10)$('#tabs').scrollIntoView({block:'start'});
+}
+function init(){
+ let q=Number(new URLSearchParams(location.search).get('yas'));
+ if(ages.includes(q)){age=q;save()}else{try{let a=+localStorage.getItem('robotik-yas');if(ages.includes(a))age=a}catch(_){}}
+ $('#tabs').innerHTML=source.map((d,i)=>`<button id="tab${i+2}" role="tab" aria-controls="s${i+2}" aria-label="${d.baslik}"><span>${d.emoji}</span><b>${navLabels[i][0]}</b><i>${navLabels[i][1]}</i></button>`).join('');
+ all('[role=tab]').forEach((b,i)=>{
+  b.onclick=()=>jump(i+2);
+  b.onkeydown=e=>{
+   let k={ArrowLeft:(i+4)%5,ArrowRight:(i+1)%5,Home:0,End:4}[e.key];
+   if(k!==undefined){e.preventDefault();$('#tab'+(k+2)).focus();jump(k+2)}
+  };
+ });
+ function route(){const n=currentPage();if(n!==page)render(n)}
+ window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+ window.addEventListener('pagehide',stopVoice);
+ window.addEventListener('resize',()=>requestAnimationFrame(()=>resizeWork?.()));
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>resizeWork?.()).observe($('main'));
+ render(currentPage());
+}
+function render(n=page){
+ epoch++;dragCancel?.();dragCancel=null;resizeWork=null;won=false;stopVoice();$('#pop').hidden=true;all('.spark').forEach(e=>e.remove());
+ page=n;sec=$('#s'+n);title=source[n-2];task=title.yas[age];const i=age-3;
+ for(const [k,v] of Object.entries({'--a':color[i],'--light':tint[i]}))document.documentElement.style.setProperty(k,v);
+ all('section').forEach((s,j)=>{
+  let b=$('#tab'+(j+2));b.setAttribute('aria-selected',s===sec);b.tabIndex=s===sec?0:-1;
+  s.hidden=s!==sec;
+  if(s.hidden)s.replaceChildren();
+ });
+ sec.innerHTML=`<div class="head"><h2>${title.baslik}</h2><div class="ages" role="group" aria-label="Yaş seçimi">${ages.map((a,j)=>`<button data-age="${a}" aria-pressed="${age===a}" style="--c:${color[j]};--tint:${tint[j]};--deep:${deep[j]}">${a} yaş</button>`).join('')}</div></div>
+ <div class="ask"><button class="listen" aria-label="🔊 Yönergeyi dinle" ${voice?'':'hidden'}>${icon('audio')}<span>Dinle</span></button><p>${instructions[n-2][i]}</p></div>
+ <div class="play"></div>
+ <div class="actions"><button class="reset">🔄 Baştan</button><div class="result"></div><button class="next primary" hidden>${n===6?'İlk etkinlik':'Sonraki'} →</button></div>
+ <details><summary>👨‍👩‍👧 Veliye not ve cevap</summary>
+ <div class="notes"><p class="answer">${task.veli_notu_ve_cevap}</p><p class="skills">${age} yaş · ${task.beceri}</p>
+ ${n===3&&age===6?'<p>Burada üç özelliği birlikte arıyoruz. Komutla hareket etmek, bir makinenin programlanan hareketi kendisinin yapması anlamına gelir.</p>':''}
+ ${n===4&&age===4?'<p>Lakabı kitapçığa yazabilir ya da birlikte söyleyebilirsiniz.</p>':''}
+ ${n===5&&age>=5?'<p>Çizimi ve sözlü anlatımı birlikte değerlendirin. Burada yalnızca seçimler ve adımların tamamlanması kontrol edilir.</p>':''}
+ <p><strong>Bu etkinlikte</strong>${title.aciklama}</p><p><strong>Neden öğreniyoruz?</strong>${data.neden}</p><p><strong>Kazanım</strong>${data.kazanim}</p><p><strong>Evde birlikte</strong>${data.evde}</p><p><strong>Öğrenme zinciri</strong>${data.ogrenme_zinciri}</p></div></details>`;
+ board=$('.play',sec);
+ all('[data-age]',sec).forEach(b=>b.onclick=()=>{
+  if(+b.dataset.age===age)return;
+  age=+b.dataset.age;save();
+  try{
+   const u=new URL(location.href);if(u.searchParams.has('yas')){u.searchParams.set('yas',age);history.replaceState(null,'',u.href)}
+  }catch(_){}
+  render();if($('#tabs').getBoundingClientRect().bottom<0)$('#tabs').scrollIntoView();
+ });
+ $('.reset',sec).onclick=()=>{render();if($('.ask',sec).getBoundingClientRect().bottom<0)sec.scrollIntoView()};
+ $('.listen',sec).onclick=e=>speak(e.currentTarget);
+ $('.next',sec).onclick=()=>jump(n===6?2:n+1,true);
+ activities[n-2][i]();
+}
+function bind(q,fn,root=board){all(q,root).forEach((b,i)=>b.onclick=()=>fn(b,i))}
+function pick(el,yes=true){el.classList.toggle('picked',yes);el.setAttribute('aria-pressed',yes)}
+function mark(el){el.classList.add('done');el.disabled=true;el.classList.remove('picked')}
+function pips(k,len){return `<div class="pips" aria-hidden="true">${Array.from({length:len},(_,i)=>`<span class="${i<=k?'lit':''}"></span>`).join('')}</div>`}
+function point(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function localPoint(root,node){const r=root.getBoundingClientRect(),p=point(node);return [p[0]-r.left-root.clientLeft,p[1]-r.top-root.clientTop]}
+function curve(a,b){const x=(a[0]+b[0])/2;return `M${a} C${x},${a[1]} ${x},${b[1]} ${b}`}
+function pathLine(d,c,guided=false,width=7){
+ return `<path d="${d}" fill="none" stroke="white" stroke-linecap="round" stroke-width="${width+5}"/><path d="${d}" fill="none" stroke="${c}" stroke-linecap="round" stroke-width="${width}" ${guided?'stroke-dasharray="7 12" opacity=".72"':''}/>`;
+}
+function draggable(el,drop,move,onStart){
+ el.style.touchAction='none';let suppress=false;
+ el.addEventListener('click',e=>{if(suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.isPrimary===false||el.disabled||won)return;
+  suppress=false;dragCancel?.();
+  const x=e.clientX,y=e.clientY,id=e.pointerId;let moved=false,ghost=null;
+  function cleanup(){
+   el.removeEventListener('pointermove',motion);el.removeEventListener('pointerup',end);el.removeEventListener('pointercancel',cancel);el.removeEventListener('lostpointercapture',cancel);
+   ghost?.remove();dragCancel=null;
+   if(el.hasPointerCapture(id))el.releasePointerCapture(id);
+  }
+  function motion(v){
+   if(v.pointerId!==id)return;
+   if(!moved&&Math.hypot(v.clientX-x,v.clientY-y)<6)return;
+   if(!moved){
+    moved=true;suppress=true;onStart?.();
+    if(!move&&$('.pic',el)){ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=$('.pic',el).outerHTML;document.body.append(ghost)}
+   }
+   if(ghost){ghost.style.left=v.clientX+'px';ghost.style.top=v.clientY+'px'}
+   move?.(v);
+  }
+  function end(v){if(v.pointerId!==id)return;cleanup();if(moved)drop(document.elementFromPoint(v.clientX,v.clientY),v)}
+  function cancel(){cleanup();if(moved)resizeWork?.()}
+  dragCancel=cancel;
+  el.setPointerCapture(id);el.addEventListener('pointermove',motion);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',cancel);el.addEventListener('lostpointercapture',cancel);
+ });
+}
+const inks=['#15b3a2','#f3973e','#7386ed','#e373a3','#398aba'];
+function matching(left,right,map,guided=false,endText='Bütün eşleri buldun!',locked=false){
+ let links=[],active=null;
+ const tile=(side,k,i)=>`<button class="choice" data-side="${side}" data-i="${i}" style="--wire:${side&&!guided?'#9cb0c9':inks[side?map.indexOf(i):i]}">${k==='arrows'?'<span class="command up" style="padding:6px;flex-direction:column;gap:0"><span class="arrow">↑</span>İLERİ (yukarı)</span>':pic(k)}<span>${artNames[k]}</span><span class="port"></span></button>`;
+ board.innerHTML=`<div class="match ${guided?'baby':''}"><svg class="wires" aria-hidden="true"></svg>${left.map((n,i)=>tile(0,n,i)+tile(1,right[i],i)).join('')}</div>`;
+ const wrap=$('.match',board),w=$('.wires',wrap),l=all('[data-side="0"]',wrap),r=all('[data-side="1"]',wrap);
+ const coord=b=>localPoint(wrap,$('.port',b));
+ function draw(pos){
+  let svg='';
+  l.forEach((b,i)=>{
+   if(!guided&&!links.includes(i))return;
+   svg+=pathLine(curve(coord(b),coord(r[map[i]])),inks[i],!links.includes(i),wrap.clientWidth<470?5:7);
+  });
+  if(pos&&active)svg+=pathLine(curve(coord(active),pos),inks[active.dataset.i],false,6);
+  w.innerHTML=svg;
+ }
+ resizeWork=()=>draw();draw();
+ function select(b){
+  if(active)pick(active,false);
+  active=b;
+  if(b)pick(b);
+  draw();
+ }
+ function pair(a,b){
+  if(a.dataset.side===b.dataset.side){select(b);return}
+  const src=a.dataset.side==='0'?a:b,dest=src===a?b:a,i=+src.dataset.i;
+  if(src.disabled||dest.disabled)return;
+  if(map[i]!==+dest.dataset.i){select(src);again('Yolun sonuna bak.');return}
+  links.push(i);select(null);mark(src);mark(dest);dest.style.setProperty('--wire',inks[i]);draw();
+  if(links.length===map.length)win(endText);else note('Doğru eşleştirdin!');
+ }
+ for(const b of [...l,...r]){
+  b.onclick=()=>{
+   if(won)return;
+   if(!active||active===b||active.dataset.side===b.dataset.side)select(b);
+   else pair(active,b);
+  };
+  if(b.dataset.side==='0')draggable(b,(target,e)=>{
+   const dest=target?.closest('[data-side="1"]')||r.find(z=>Math.hypot(coordScreen(z)[0]-e.clientX,coordScreen(z)[1]-e.clientY)<25);
+   if(dest&&!dest.disabled)pair(b,dest);else{select(b);again('İki karta sırayla da dokunabilirsin.')}
+  },e=>{const p=wrap.getBoundingClientRect();draw([e.clientX-p.left,e.clientY-p.top])},()=>select(b));
+ }
+ function coordScreen(b){return point($('.port',b))}
+}
+const colors=['#16a34a','#dc2626','#7c3aed','#179dcc'],names=['Yeşil','Kırmızı','Mor','Gök mavisi'];
+function palette(ids=[0,1,2,3],selected=ids[0]){
+ return `<div class="paint" role="group" aria-label="Renk seç">${ids.map(k=>`<button aria-label="${names[k]}" title="${names[k]}" data-ink="${k}" aria-pressed="${selected===k}" style="--dye:${colors[k]}"><span></span></button>`).join('')}</div>`;
+}
+function paints(fn,root=board){
+ bind('[data-ink]',b=>{all('[data-ink]',root).forEach(t=>t.setAttribute('aria-pressed',t===b));fn(+b.dataset.ink)},root);
+}
+function cmd(k,body='button',att='',blank=false){
+ const up=k==='I';return `<${body} class="command ${up?'up':'down'} ${blank?'blank':''}" ${att}><span class="arrow">${up?'↑':'↓'}</span><span>${up?'İLERİ (yukarı)':'GERİ (aşağı)'}</span></${body}>`;
+}
+
+
+
+function robotCards(){
+ const rows=[
+  ['vac',['home','factory','space'],['car','broom','box'],0,1],
+  ['arm',['space','home','factory'],['broom','earth','car'],2,2],
+  ['sat',['factory','space','home'],['earth','box','broom'],1,0]
+ ];
+ function draw(i){
+  const [n,place,job,x,y]=rows[i],filled=[false,false];
+  board.innerHTML=pips(i,3)+`<div class="focuspic">${pic(n)}${artNames[n]}</div><div class="double">${[place,job].map((a,j)=>`<div class="stack"><h3>${j?'Ne yapar?':'Nerede çalışır?'}</h3><div class="group">${a.map((k,t)=>choice(k,`data-set="${j}" data-id="${t}"`)).join('')}</div></div>`).join('')}</div>`;
+  bind('[data-set]',b=>{
+   let j=+b.dataset.set;if(filled[j])return;
+   if(+b.dataset.id!==[x,y][j])return again();
+   filled[j]=true;mark(b);all('button',b.parentElement).forEach(t=>t.disabled=true);
+   if(filled.every(Boolean)){
+    if(i===2)return win('Üç robotu da tanıdın!');
+    note('İkisini de buldun!');later(()=>draw(i+1),650);
+   }else note(j?'Şimdi yerini seç.':'Şimdi işini seç.');
+  });
+ }draw(0);
+}
+function later(f,time){const e=epoch;setTimeout(()=>{if(e===epoch)f()},time)}
+function findRobot(){
+ let dye=3;
+ board.innerHTML=`<div class="cards">${['cat','robi','tree'].map(n=>choice(n,'',artNames[n],'#c0cfdb','dim')).join('')}</div>${palette([3,2,0])}`;
+ paints(k=>{dye=k;if(won)paint()});
+ function paint(){$('.cards button:nth-child(2) .pic',board).outerHTML=pic('robi',colors[dye])}
+ bind('.choice',(b,i)=>{
+  if(won)return;if(i!==1)return again(i===0?'Kedi bir canlı.':'Ağaç bir bitki.');
+  paint();mark(b);win('Ortadaki robot Robi!');
+ });
+}
+function living(){
+ let count=0;
+ const list=['bird','car','dog','robi','flower','clock'];
+ function draw(k){
+  board.innerHTML=pips(k,2)+`<div class="kinds">${list.slice(k*3,k*3+3).map((n,i)=>`<article>${pic(n)}<b>${n==='car'?'Araba':n==='robi'?'Robot':artNames[n]}</b><div class="opts">${['❤️','⚙️'].map((m,j)=>`<button data-v="${j}" data-id="${i+k*3}" aria-label="${n==='car'?'Araba':artNames[n]} ${j?'makine':'canlı'}"><span>${m}</span></button>`).join('')}</div></article>`).join('')}</div><p class="smalltip">❤️ Canlı　 ⚙️ Makine</p>`;
+  bind('[data-v]',b=>{
+   if(+b.dataset.v!==+b.dataset.id%2)return again();
+   pick(b);all('button',b.parentElement).forEach(x=>x.disabled=true);
+   count++;note(+b.dataset.v?'Bu bir makine.':'Bu bir canlı.');
+   if(count===3)later(()=>{note('Diğer üçüne bakalım.');draw(1)},650);
+   if(count===6)win('Canlıları ve makineleri ayırdın!');
+  });
+ }draw(0);
+}
+function yesno(){
+ const seq=['ball','vac','robi','chair','arm'],ans=[0,1,1,0,1];
+ function draw(k){
+  const n=seq[k];
+  board.innerHTML=pips(k,5)+`<div class="guess"><div class="object bigtile">${pic(n)}<h3>${artNames[n]}</h3></div><div class="stack"><h3>Komutla hareket eder mi?</h3><div class="opts"><button data-b="1">Evet</button><button data-b="0">Hayır</button></div></div></div>`;
+  bind('[data-b]',b=>{
+   if(+b.dataset.b!==ans[k])return again();
+   all('button',board).forEach(t=>t.disabled=true);pick(b);
+   if(k===4)return win('Robotları buldun!');
+   note(ans[k]?'Evet, bu bir robot.':'Kendi kendine gitmez.');later(()=>draw(k+1),520);
+  });
+ }draw(0);
+}
+function testRobot(){
+ const seq=['vac','bike','cat'],ans=[[1,1,1,1],[1,0,0,0],[0,1,0,0]];
+ function draw(k){
+  const n=seq[k];let count=0;
+  board.innerHTML=pips(k,3)+`<div class="focuspic">${pic(n)}${artNames[n]}</div><div class="bars">${['Makine mi?','Çevresini algılar mı?','Komutla kendi kendine hareket eder mi?','Robot mu?'].map((s,i)=>`<div class="bar" ${i===3?'hidden':''}><strong>${s}</strong><button data-q="${i}" data-answer="1">Evet</button><button data-q="${i}" data-answer="0">Hayır</button></div>`).join('')}</div>`;
+  bind('[data-answer]',b=>{
+   const i=+b.dataset.q;
+   if(ans[k][i]!==+b.dataset.answer)return again(i===3?'Üç yanıtı birlikte düşün.':'');
+   pick(b);all('button',b.parentElement).forEach(t=>t.disabled=true);count++;
+   if(count===3){$('.bar[hidden]',board).hidden=false;note('Karar verme zamanı.')}
+   else if(count===4){if(k===2)return win('Kedi canlıdır.');note(k?'Bisiklet robot değildir.':'Süpürge robotu üçüne de uyuyor.');later(()=>{note('');draw(k+1)},730)}
+   else note('Doğru!');
+  });
+ }draw(0);
+}
+function power(){
+ let painted=false,ink=3;
+ board.innerHTML=`<div class="match baby power"><svg class="wires"></svg>${choice('robi','data-side="0"','Robi','#b5cbd7','dim')}${choice('cell','data-side="1"')}</div>${palette([3,2,0])}`;
+ const m=$('.match',board),[a,b]=all('button',m);a.insertAdjacentHTML('beforeend','<span class="port" style="--wire:#13ac96"></span>');b.insertAdjacentHTML('beforeend','<span class="port" style="--wire:#13ac96"></span>');
+ function draw(pos){
+  const p=localPoint(m,$('.port',a)),q=localPoint(m,$('.port',b));
+  const d=`M${p} C${p[0]+(q[0]-p[0])*.32},${p[1]+55} ${q[0]-(q[0]-p[0])*.32},${q[1]-55} ${q}`;
+  $('.wires',m).innerHTML=pathLine(d,'#14b39d',!won,6)+(pos?pathLine(curve(p,pos),'#14b39d',false,5):'');
+ }
+ resizeWork=()=>draw();draw();
+ function paint(){painted=true;$('.pic',a).outerHTML=pic('robi',colors[ink]);pick(a);note('Şimdi pile dokun.')}
+ paints(k=>{ink=k;if(painted&&!won)paint()});
+ function finish(){if(won)return;if(!painted)return again('Önce Robi’yi boya.');mark(b);mark(a);win('Robi pille çalışır!');draw()}
+ a.onclick=paint;b.onclick=finish;
+ draggable(a,t=>{draw();if(b.contains(t))finish();else note('Şimdi pile dokun.')},e=>{const r=m.getBoundingClientRect();draw([e.clientX-r.left,e.clientY-r.top])},paint);
+}
+function idCard(){
+ let ink=2,steps=new Set();
+ board.innerHTML=`<div class="pass"><h3>Robi’nin kimlik kartı</h3><div class="split">${choice('robi','data-body','Adı · Robi','#bdcad7','dim')}<div class="stack">${['I','G'].map((v,i)=>cmd(v,'button',`data-arrow="${i}"`,true)).join('')}</div></div>${palette([2,0,1])}</div>`;
+ paints(k=>ink=k);
+ function check(){if(steps.size===3)win('Robi’nin kartı hazır!');else note('Bir renk seç ve boya.')}
+ $('[data-body]',board).onclick=e=>{if(won)return;let b=e.currentTarget;$('.pic',b).outerHTML=pic('robi',colors[ink]);steps.add(2);pick(b);check()};
+ bind('[data-arrow]',(b,i)=>{
+  if(ink!==i)return again(i?'Aşağı ok için kırmızıyı seç.':'Yukarı ok için yeşili seç.');
+  b.classList.remove('blank');b.disabled=true;steps.add(i);check();
+ });
+}
+function height(){
+ let count=0;
+ board.innerHTML=`<div class="pass"><h3>Adı · Robi</h3><div class="split"><div class="measure"><div class="cubes">${[1,2,3].map(v=>`<button aria-label="${v}. küp"></button>`).join('')}</div>${pic('robi')}</div><div class="stack"><h3>Kaç küp?</h3><div class="opts count">${[2,4,3,1].map(v=>`<button data-n="${v}">${v}<span class="dots">${'<i></i>'.repeat(v)}</span></button>`).join('')}</div></div></div></div>`;
+ bind('.cubes button',b=>{pick(b);b.textContent=++count;b.disabled=true;note(count<3?'Saymaya devam et.':'Şimdi noktalı kartı seç.')});
+ bind('[data-n]',b=>{
+  if(won)return;
+  if(count<3)return again('Önce her küpe dokun.');
+  if(+b.dataset.n!==3)return again('Her küp için bir nokta.');
+  pick(b);win('Robi 3 küp boyunda!');
+ });
+}
+function apple(){
+ let queue=[],running=false,row=2,has=false,put=false;
+ const allowed=data.komutlar_yasa_gore[age];
+ board.innerHTML=`<div class="gridrun program"><div class="pathgrid" role="img" aria-label="Robi alt karede, sepet ortada, elma üst karede."><div class="cell">🍎</div><div class="cell">🧺</div><div class="cell"></div><div class="walker" style="transform:translateY(200%)">${pic('robi')}</div></div>
+ <div class="stack pad"><h3>Önce elma, sonra sepet</h3><div class="cmdpad">${allowed.map(k=>cmd(k,'button',`data-cmd="${k}"`)).join('')}</div>
+ <div class="slots"></div><div class="opts"><button data-undo>↶ Geri al</button><button class="primary" data-run>Çalıştır</button></div><p class="smalltip">Değiştirmek için karta dokun.</p></div></div>`;
+ const actor=$('.walker',board),cells=all('.cell',board),slots=$('.slots',board),undo=$('[data-undo]',board),run=$('[data-run]',board);
+ function refresh(){
+  slots.innerHTML=[0,1,2].map((_,i)=>queue[i]?cmd(queue[i],'button',`data-slot="${i}" aria-label="${i+1}. komutu çıkar"`):`<button class="empty" disabled>${i+1}</button>`).join('');
+  bind('[data-slot]',b=>{if(!running&&!won){queue.splice(+b.dataset.slot,1);refresh();note('')}});
+ }
+ function resetRobot(){row=2;has=false;put=false;actor.classList.remove('carry');actor.style.transform='translateY(200%)';cells[0].textContent='🍎';cells[1].textContent='🧺';cells.forEach(c=>c.classList.remove('here'))}
+ function release(error){
+  again(error);noteStep(error);
+  later(()=>{resetRobot();running=false;refresh()},820);
+ }
+ function noteStep(s){say(s)}
+ function step(i){
+  if(i===queue.length){
+   if(put&&row===1){running=false;actor.style.transform='translate(24%,100%) scale(.68)';cells[1].style.textAlign='left';cells[1].style.justifyItems='start';cells[1].innerHTML='<span style="position:relative;font-size:calc(var(--step)*.47)">🧺<i style="position:absolute;font-size:.62em;left:15%;top:-28%;font-style:normal">🍎</i></span>';return win('Elma sepette!')}
+   return release('Elmayı alıp sepete dönelim.');
+  }
+  all('button',slots).forEach((b,k)=>b.classList.toggle('live',k===i));
+  const next=row+(queue[i]==='I'?-1:1);
+  if(next<0||next>2)return release('Burada bir kare daha yok. Okunu değiştir.');
+  row=next;actor.style.transform=`translateY(${row*100}%)`;
+  cells.forEach((c,j)=>c.classList.toggle('here',row===j));
+  later(()=>{
+   if(row===0&&!has){has=true;cells[0].textContent='';actor.classList.add('carry');noteStep('Elmayı aldın.')}
+   else if(row===1&&has){put=true;has=false;actor.classList.remove('carry');noteStep('Elma sepette!')}
+   else noteStep(row===1?'Sepetin yanındasın.':'Robi aşağı indi.');
+   later(()=>step(i+1),280);
+  },510);
+ }
+ bind('[data-cmd]',b=>{
+  if(running||won)return;
+  if(queue.length===3)return popup('Üç kart hazır. Çalıştır’a dokun.');
+  queue.push(b.dataset.cmd);refresh();note(queue.length===3?'Hazırsan çalıştır.':'');
+ });
+ undo.onclick=()=>{if(!running&&!won){queue.pop();refresh();note('')}};
+ run.onclick=()=>{if(running||won)return;if(queue.length!==3)return again('Üç ok seçelim.');running=true;note('');resetRobot();step(0)};
+ refresh();
+}
+
+
+function traceBot(){
+ const d="M43 36 Q43 26 53 26 H87 V12 Q95 0 103 12 V26 H137 Q147 26 147 36 V80 Q147 90 137 90 H118 V99 H138 Q148 99 148 109 V118 L170 142 L148 132 V166 H126 V188 H105 V166 H84 V188 H63 V166 H42 V132 L20 142 L42 118 V109 Q42 99 52 99 H72 V90 H53 Q43 90 43 80Z";
+ board.innerHTML=`<div class="split"><button class="sketch" aria-label="Yeşil noktadan robotu tamamla"><svg viewBox="0 0 190 196"><path d="${d}" stroke="#6a829e" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="5 8" fill="white"/>
+ <g fill="#273c5e"><circle cx="73" cy="53" r="7"/><circle cx="117" cy="53" r="7"/></g><path d="M85 69Q95 80 105 69" fill="none" stroke="#273c5e" stroke-width="4.5" stroke-linecap="round"/>
+ <path class="stroke" d="${d}" fill="none" stroke="#099983" stroke-width="5" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+ <circle cx="43" cy="36" r="12" fill="#13ab78" stroke="white" stroke-width="4"/></svg></button><div class="line">${choice('bear','data-do="0"')}${choice('plant','data-do="1"')}</div></div>`;
+ const tile=$('.sketch',board),s=$('.stroke',tile);let complete=false;
+ const finish=()=>{
+  if(complete)return;complete=true;s.style.transition='stroke-dashoffset .65s';s.style.strokeDashoffset='0';
+  later(()=>{tile.innerHTML=pic('robi');tile.style.setProperty('--size','186px');mark(tile)},620);
+  note('Şimdi bir iş seç.');
+ };
+ tile.onclick=finish;
+ let start=false;
+ tile.addEventListener('pointerdown',e=>{
+  const p=point($('svg>circle',tile)||tile);start=Math.hypot(p[0]-e.clientX,p[1]-e.clientY)<40;
+ });
+ draggable(tile,()=>{if(start)finish();else if(!complete){again('Yeşil noktaya dokun.');s.style.strokeDashoffset=1}},e=>{
+  if(!start||complete)return;
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());
+  let best=30,k=0,L=s.getTotalLength();
+  for(let i=0;i<=80;i++){const q=s.getPointAtLength(L*i/80),dist=Math.hypot(p.x-q.x,p.y-q.y);if(dist<best){best=dist;k=i/80}}
+  if(best<30&&k>0)s.style.strokeDashoffset=String(Math.min(+getComputedStyle(s).strokeDashoffset.replace('px',''),1-k));
+ });
+ bind('[data-do]',(b,i)=>{if(won)return;if(!complete)return again('Önce yeşil noktaya dokun.');mark(b);win(i?'Robotun çiçek suluyor!':'Robotun oyuncak topluyor!')});
+}
+function giveTool(){
+ const items=['broom','bucket','box','torch'],labs=['Süpürge','Kova','Kutu','Fener'];
+ let sel=-1;
+ board.innerHTML=`<div class="split"><div class="handpick">${pic('robi')}<button class="palm" aria-label="Robi’nin eline yerleştir">＋</button></div><div class="toolgrid">${items.map((k,i)=>choice(k,`data-tool="${i}"`,labs[i])).join('')}</div></div>`;
+ const palm=$('.palm',board);
+ function choose(i){sel=i;all('[data-tool]',board).forEach((e,j)=>pick(e,j===i));note('Şimdi Robi’nin eline dokun.')}
+ function give(){
+  if(won)return;if(sel<0)return again('Bir eşya seç.');
+  palm.innerHTML=pic(items[sel]);mark(palm);win(['Robi yeri süpürebilir!','Robi çiçek sulayabilir!','Robi kutuyu taşıyabilir!','Robi yolu aydınlatabilir!'][sel]);
+ }
+ palm.onclick=give;
+ bind('[data-tool]',(b,i)=>{if(!won)choose(i)});
+ all('[data-tool]',board).forEach((b,i)=>draggable(b,(target,e)=>{
+  const [x,y]=point(palm);
+  if(palm.contains(target)||Math.hypot(e.clientX-x,e.clientY-y)<70)give();
+  else note('Eldeki yuvarlağa dokun.');
+ },null,()=>choose(i)));
+}
+function drawArea(label){
+ return `<div class="drawing"><div class="paper"><svg viewBox="0 0 320 225" aria-label="${label}" role="img"><g class="behind"></g><g class="strokes" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></g></svg></div>
+ <div class="line">${palette([3,2,0],3)}<button class="rub" aria-label="Son çizgiyi sil">↶ <span>Sil</span></button></div></div>`;
+}
+function usePen(onChange,scope=board){
+ const root=$('.drawing',scope),paper=$('.paper svg',root),lines=$('.strokes',root);let pen=3,active=null,ptr=null,length=0,last;
+ paints(k=>pen=k,root);
+ function pos(e){const t=new DOMPoint(e.clientX,e.clientY).matrixTransform(paper.getScreenCTM().inverse());return [Math.round(t.x),Math.round(t.y)]}
+ function change(){onChange([...lines.children].reduce((s,p)=>s+p.getTotalLength(),0)>18)}
+ paper.onpointerdown=e=>{
+  if(e.button||!e.isPrimary||won||root.getAttribute('aria-disabled')==='true')return;
+  e.preventDefault();ptr=e.pointerId;paper.setPointerCapture(ptr);last=pos(e);
+  active=document.createElementNS(document.querySelector('svg').namespaceURI,'path');active.setAttribute('stroke',colors[pen]);active.setAttribute('d','M'+last+'l0.1,0');lines.append(active);length=0;
+ };
+ paper.onpointermove=e=>{
+  if(!active||ptr!==e.pointerId)return;const p=pos(e);if(Math.hypot(p[0]-last[0],p[1]-last[1])<1.6||length>2200)return;
+  active.setAttribute('d',active.getAttribute('d')+'L'+p);last=p;length++;
+ };
+ paper.onpointerup=paper.onpointercancel=paper.onlostpointercapture=e=>{if(ptr===e.pointerId&&active){active=null;ptr=null;change()}};
+ $('.rub',root).onclick=()=>{if(!won){lines.lastChild?.remove();change()}};
+}
+function story(){
+ const stories=[
+ [['look','Çiçeği bul'],['water','Kovayı doldur'],['sprout','Çiçeği sula']],
+ [['bear','Oyuncağı bul'],['arm','Oyuncağı al'],['box','Kutuya koy']]
+ ];
+ let mode=0,stamp=0,drawn=false,seq=[],busy=false;
+ board.innerHTML=`<div class="designer"><div class="stack">${drawArea('Robotunu buraya çiz')}<button class="stamp">🤖 Hazır robot seç</button></div>
+ <div class="steps"><div class="opts"><button data-story="0" aria-pressed="true" class="picked">Çiçek sula</button><button data-story="1" aria-pressed="false">Oyuncak topla</button><button data-story="2" aria-pressed="false">✏️ Kendi görevim</button></div>
+ <div class="personal" hidden><div class="scriptnav">${[1,2,3].map(n=>`<button data-frame="${n-1}" aria-label="${n}. adım">${n}</button>`).join('')}</div><h3 class="stepLabel"></h3>${drawArea('Adımın resmini çiz')}<div class="animateFrame"></div><button class="primary" data-playback>Çizimlerimi izle</button></div>
+ <div class="story bank"></div><div class="story order"></div>
+ <div class="opts"><button data-back>↶ Geri al</button><button class="primary" data-check>Çalıştır</button></div></div></div>
+ <p class="smalltip">Kartlara sırayla dokun ya da kartları kutulara sürükle.</p>`;
+ function preview(){
+  $('.behind',board).innerHTML=`<use href="#robi" x="51" y="5" width="216" height="214" style="--coat:${['#8cafd2','url(#mint)','url(#gold)','url(#lilac)'][stamp]};opacity:${stamp?1:.12}"/>`;
+ }
+ preview();usePen(ok=>drawn=ok);
+ $('.stamp',board).onclick=()=>{if(won||busy)return;stamp=(stamp+1)%4;preview();note(stamp?'Robotun hazır.':'Çizim sırası sende.')};
+
+ const free=$('.personal',board),matrix=$('.animateFrame',free),panels=all('[data-frame]',free),lines=$('.strokes',free);
+ let index=0,pages=['','',''],filled=[false,false,false];
+ const replay=$('[data-playback]',free);
+ function frame(k){
+  index=k;
+  panels.forEach((b,i)=>pick(b,i===k));lines.innerHTML=pages[k];
+  $('.stepLabel',free).textContent=['Önce ne yapar?','Sonra ne yapar?','En son ne yapar?'][k];
+ }
+ function redraw(){
+  panels.forEach((b,i)=>b.dataset.filled=filled[i]);
+  matrix.innerHTML=pages.map((s,i)=>`<svg viewBox="0 0 320 225" aria-label="${i+1}. çizim"><g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${s}</g></svg>`).join('');
+ }
+ usePen(ok=>{pages[index]=lines.innerHTML;filled[index]=ok;redraw()},free);
+ bind('[data-frame]',(_,i)=>{if(!busy&&!won)frame(i)},free);
+ frame(0);redraw();
+ replay.onclick=()=>{
+  if(won||busy)return;
+  if(!stamp&&!drawn)return again('Önce robotunu çiz ya da seç.');
+  const empty=filled.indexOf(false);
+  if(empty!==-1){frame(empty);return again((empty+1)+'. adımın resmini çiz.')}
+  busy=true;$('.drawing',free).setAttribute('aria-disabled','true');$('.rub',free).disabled=true;
+  function play(i){
+   if(i===3){busy=false;win('Üç adımını da çizdin!');return}
+   frame(i);all('svg',matrix).forEach((s,k)=>s.classList.toggle('live',i===k));
+   later(()=>play(i+1),800);
+  }
+  play(0);
+ };
+
+ const bank=$('.bank',board),order=$('.order',board);
+ function sync(){
+  const plan=stories[mode];
+  bank.innerHTML=(mode?[1,2,0]:[2,0,1]).map(id=>choice(plan[id][0],`data-card="${id}" ${seq.includes(id)?'disabled':''}`,plan[id][1])).join('');
+  all('.choice',bank).forEach(b=>b.classList.toggle('used',b.disabled));
+  order.innerHTML=[0,1,2].map(j=>seq[j]===undefined?`<button class="empty" data-place="${j}" aria-label="${j+1}. adım">${j+1}</button>`:choice(plan[seq[j]][0],`data-place="${j}"`,plan[seq[j]][1])).join('');
+  all('[data-card]',bank).forEach(b=>{
+   function add(dest){
+    if(won||busy||b.disabled)return;
+    let target=dest===undefined?[0,1,2].find(j=>seq[j]===undefined):dest;
+    if(target===undefined)return;seq[target]=+b.dataset.card;sync();note('');
+   }
+   b.onclick=()=>add();
+   draggable(b,t=>{let slot=t?.closest('[data-place]');if(slot)add(+slot.dataset.place);else again('Kartı bir kutuya bırak.')});
+  });
+  all('[data-place]',order).forEach((b,i)=>{
+   b.onclick=()=>{if(busy||won)return;if(seq[i]!==undefined){seq.splice(i,1);sync();note('')}else popup('Bir görev kartına dokun.')};
+   if(seq[i]!==undefined)draggable(b,t=>{if(won||busy)return;let slot=t?.closest('[data-place]');if(slot){let j=+slot.dataset.place;[seq[i],seq[j]]=[seq[j],seq[i]];sync()}});
+  });
+ }
+ bind('[data-story]',(b,i)=>{if(won||busy||i===mode)return;mode=i;seq=[];all('[data-story]',board).forEach(t=>pick(t,t===b));
+  free.hidden=i!==2;
+  [bank,order,$('[data-check]',board).parentElement].forEach(e=>e.hidden=i===2);
+  $('.smalltip',board).textContent=i===2?'Her adım için numarasına dokun. Resmini çiz ve sırayla anlat.':'Kartlara sırayla dokun ya da kartları kutulara sürükle.';
+  if(i!==2)sync();note('')});
+ $('[data-back]',board).onclick=()=>{if(busy||won)return;while(seq.length&&seq[seq.length-1]===undefined)seq.pop();seq.pop();sync();note('')};
+ $('[data-check]',board).onclick=()=>{
+  if(won||busy)return;if(!stamp&&!drawn)return again('Önce robotunu çiz ya da seç.');
+  if([0,1,2].some(i=>seq[i]===undefined))return again('Üç adımı doldur.');
+  busy=true;let i=0;
+  function run(){
+   all('button',order).forEach((b,j)=>b.classList.toggle('live',j===i));
+   if(i===3){busy=false;win(mode?'Oyuncak kutuda!':'Çiçeği suladın!');return}
+   if(seq[i]!==i){busy=false;again('Bu adımı yeniden düşün.');say((i+1)+'. kartın yerini değiştirebilirsin.');return}
+   note(stories[mode][i][1]);i++;later(run,620);
+  }run();
+ };sync();
+}
+function buildBot(){
+ const steps=[['Görevi',['🧹 Temizlik','🪴 Sulama','📦 Taşıma']],['Ne ile görür?',['👀 Göz','📷 Kamera']],['Nasıl gider?',['🛞 Tekerlek','🦵 Bacak']],['Ne ile tutar?',['🦾 Kol','🧲 Mıknatıs']],['Robotun adı',['Pırıltı','Çark','Kıvılcım']]];
+ let selected=Array(5).fill(-1);
+ board.innerHTML=`<div class="designer"><div class="stack">${drawArea('Tasarladığın robotu süsle')}<h3 class="robotname">Robotum</h3></div>
+ <div class="maker">${steps.map(([q,opts],i)=>`<div class="bar"><strong>${q}</strong><div class="opts">${opts.map((o,k)=>`<button data-part="${i}" data-option="${k}" aria-pressed="false">${o}</button>`).join('')}</div></div>`).join('')}<button data-share class="primary">Robotumu tanıttım</button></div></div><p class="smalltip">Robotunu parmağınla süsleyebilirsin. Seçtiğin parçaları ve görevini anlat.</p>`;
+ usePen(()=>{});
+ function show(){
+  let [job,eye,go,hold,name]=selected;
+  $('.robotname',board).textContent=name===-1?'Robotum':steps[4][1][name];
+  $('.behind',board).innerHTML=`<g transform="translate(60 7)" style="--coat:${job===-1?'#a9bdd1':['url(#mint)','url(#lilac)','url(#gold)'][job]}">
+  <path d="M72 135L42 148M132 135L171 143" fill="none" stroke="#304665" stroke-linecap="round" stroke-width="16"/>
+  <g opacity="${go===-1?.22:1}">${go===0?'<use href="#wheel" transform="translate(77 181) scale(1.44)"/><use href="#wheel" transform="translate(123 181) scale(1.44)"/>':'<use href="#foot" x="79" y="184"/><use href="#foot" x="121" y="184"/>'}</g>
+  <use href="#body"/>
+  <g opacity="${eye===-1?.35:1}"><use href="#head"/>
+  ${eye===1?'<rect x="59" y="52" width="82" height="54" rx="19" fill="#1d3250"/><circle cx="100" cy="78" r="24" stroke="#f6f7ff" stroke-width="4" fill="url(#sea)"/><circle cx="100" cy="78" r="16" fill="url(#glass)"/><circle cx="95" cy="72" r="6" fill="white"/>':''}</g>
+  <use href="#hand" transform="translate(33 153) rotate(-128) scale(.8)"/>
+  <g opacity="${hold===-1?.25:1}">${hold===1?'<path d="M207 123h-18a20 20 0 0 0 0 40h18" fill="none" stroke="#de4355" stroke-width="14"/><path d="M207 123h9M207 163h9" stroke="#75a0ca" stroke-width="14"/>':'<use href="#hand" transform="translate(187 142) rotate(75)"/>'}</g>
+  ${job>=0?`<text x="17" y="152" text-anchor="middle" font-size="40">${['🧹','🪣','📦'][job]}</text>`:''}</g>`;
+ }
+ bind('[data-part]',b=>{
+  if(won)return;const i=+b.dataset.part;selected[i]=+b.dataset.option;
+  all('button',b.parentElement).forEach(t=>pick(t,t===b));show();note(selected.every(k=>k!==-1)?'Robotunun işini anlat.':'');
+ });
+ $('[data-share]',board).onclick=()=>{
+  if(won)return;
+  const missing=selected.indexOf(-1);
+  if(missing>=0)return again(['Robotuna bir iş seç.','Görme parçasını seç.','Hareket parçasını seç.','Tutma parçasını seç.','Robotuna bir ad seç.'][missing]);
+  win(steps[4][1][selected[4]]+' göreve hazır!');
+ };show();
+}
+function journey(){
+ const n={3:2,4:3,5:5}[age],arr=['compass','bot','pen','book','medal'];
+ const xy=n===2?[[45,31],[81,64]]:n===3?[[17,63],[83,29],[50,73]]:[[10,62],[51,68],[30,27],[89,71],[70,27]];
+ const mobile=[[18,46],[82,46],[50,18],[74,81],[26,81]];
+ let index=0;
+ board.innerHTML=`<div class="trail" data-count="${n}"><svg class="hills" viewBox="0 0 760 260" preserveAspectRatio="none" aria-hidden="true">
+ <circle cx="85" cy="46" r="29" fill="#ffdf79"/><use href="#cloud" x="20" y="74"/><use href="#cloud" transform="translate(370 42) scale(.9)"/><use href="#cloud" x="606" y="68"/>
+ <path d="M0 121Q160 46 325 143T760 104V260H0Z" fill="#a2e4b7"/>
+ <path d="M0 188Q178 225 499 142Q600 110 765 197V260H0Z" fill="#c4ee9d"/>
+ <use href="#fir" x="44" y="188" color="#4ab992"/><use href="#fir" x="726" y="167" color="#56cb95"/><use href="#fir" x="306" y="185" color="#69c68c"/>
+ </svg><svg class="wires"></svg>
+ ${n===2?`<div class="startbot">${pic('robi')}</div>`:''}
+ ${xy.map(([x,y],i)=>`<button class="stop" data-stop="${i}" style="--x:${x}%;--y:${y}%;--mx:${mobile[i][0]}%;--my:${mobile[i][1]}%">${n!==2?`<span class="num">${i+1}</span>`:''}${pic(arr[i])}<span>${artNames[arr[i]]}</span></button>`).join('')}</div>`;
+ const trail=$('.trail',board),stops=all('.stop',board),bot=$('.startbot',trail);
+ function draw(){
+  let html='';
+  const path=bot?[bot,...stops]:stops;
+  for(let i=1;i<path.length;i++){
+   const filled=bot?i<=index:i<index;
+   if(!filled&&!bot)continue;
+   const p=localPoint(trail,path[i-1]),q=localPoint(trail,path[i]);
+   const d=n===5?`M${p} L${q}`:curve(p,q);
+   html+=pathLine(d,filled?'#117e83':'#db9526',!filled,7);
+  }
+  $('.wires',trail).innerHTML=html;
+ }
+ function visit(i){
+  if(won)return;
+  if(index!==i)return again(n===2?'Önce Yön durağına gidelim.':(index+1)+'. durağı bul.');
+  stops[i].classList.add('arrive');stops[i].setAttribute('aria-pressed','true');
+  index++;draw();
+  if(index===n)win('Durakları sırayla gezdin!');else note(artNames[arr[i]]+' durağındasın.');
+ }
+ stops.forEach((b,i)=>{
+  b.onclick=()=>visit(i);
+  draggable(b,t=>{const a=t?.closest('.stop');if(!a)return;if(i===index)visit(i);if(i===index-1&&+a.dataset.stop!==i)visit(+a.dataset.stop)});
+ });
+ if(bot)draggable(bot,t=>{const b=t?.closest('.stop');if(b)visit(+b.dataset.stop)});
+ resizeWork=draw;draw();
+}
+
+
+const activities=[
+ [()=>matching(['vac','arm'],['car','broom'],[1,0],true),()=>matching(['vac','door','parcel'],['box','broom','walk'],[1,2,0]),()=>matching(['vac','arm','sat','med'],['factory','space','hospital','home'],[3,0,1,2]),robotCards],
+ [findRobot,living,yesno,testRobot],
+ [power,idCard,height,apple],
+ [traceBot,giveTool,story,buildBot],
+ [journey,journey,journey,()=>matching(['compass','bot','pen','book','medal'],['blocks','arrows','qr','tale','square'],[1,3,4,0,2],false,'Beş durağı da eşleştirdin!')]
+];
+
+init();
+})();
+</script>
+</body>
+</html>

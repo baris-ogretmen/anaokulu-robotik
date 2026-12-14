@@ -1,8 +1,268 @@
 {
+ "1": {
+  "ad": "Benim bedenim, benim yönüm",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "2": {
+  "ad": "Sağım nerede, solum nerede?",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "3": {
+  "ad": "Ok kartlarıyla yol bulma",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "4": {
+  "ad": "Ben robotum!",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "5": {
+  "ad": "Robot matında kare kare",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "6": {
+  "ad": "Tale-Bot ile ilk adım",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "7": {
+  "ad": "Tale-Bot sağa-sola döner",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "8": {
+  "ad": "Yön Ustası rozeti",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "9": {
+  "ad": "Robotun düğmeleri",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "10": {
+  "ad": "Hedefe git",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "11": {
+  "ad": "Engelden kaçış",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "12": {
+  "ad": "Hata nerede?",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "13": {
+  "ad": "Tekrar ve oyun haftası",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "14": {
+  "ad": "Robotla çizgi",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "15": {
+  "ad": "Robotla kare çizelim",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "16": {
+  "ad": "Desenler ve döngü",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "17": {
+  "ad": "Kod ile resim",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "18": {
+  "ad": "Küçük mühendisler",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "19": {
+  "ad": "23 Nisan robot oyunları",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "20": {
+  "ad": "Hikâye robotu",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "21": {
+  "ad": "Minik Blok ile tanışma",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "22": {
+  "ad": "Bloklarla hikâye",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "23": {
+  "ad": "Tekrar bloğu",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "24": {
+  "ad": "Benim robot görevim",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "25": {
+  "ad": "Görevlerimizi deniyoruz",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "26": {
+  "ad": "Minik Robotçular: Ben ekrandayım!",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "27": {
+  "ad": "QR görev kartları ve robot matı",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "28": {
+  "ad": "Büyük mat görevi: kendi yolumu kodlarım",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "29": {
+  "ad": "Niçin Robotik ve Kodlama?",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
  "30": {
   "ad": "Algoritma: bir işi adım adım yapmak",
   "surum": 1,
   "tarih": "2026-12-14",
-  "kaynak": "ChatGPT"
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "31": {
+  "ad": "Eğer… ise: robot karar verir",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "32": {
+  "ad": "Olaylar: düğmeye basınca ne olur?",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "33": {
+  "ad": "Büyük işi küçük parçalara böl",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "34": {
+  "ad": "Robotun duyuları: sensörler",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "35": {
+  "ad": "Hayatımızdaki robotlar",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "36": {
+  "ad": "ScratchJr ile tanışma",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "37": {
+  "ad": "ScratchJr: bayrağa basınca başlasın",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
+ },
+ "38": {
+  "ad": "Evet mi, hayır mı? Sınıflandırma",
+  "surum": 1,
+  "tarih": "2026-12-14",
+  "kaynak": "ChatGPT",
+  "denetim": "Claude bağımsız kontrol"
  }
 }

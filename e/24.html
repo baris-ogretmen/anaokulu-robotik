@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Konu 24 · Benim robot görevim · Dijital Etkinlik · Barış Öğretmen</title>
+<meta name="konu" content="24">
+<meta name="etkinlik-surum" content="1">
+<meta name="theme-color" content="#f5f9ff">
+<link rel="icon" href="data:,">
+<style>
+
+:root{--ink:#192f50;--muted:#4d6481;--line:#dae5f1;--blue:#4b50c9;--a:#0d9488;--light:#daf7f2;--up:#16a34a;--down:#dc2626;--bg:#f5f9ff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(#dce7f5 .95px,transparent 1.15px) 0 0/23px 23px,var(--bg);color:var(--ink);font:600 18px/1.4 "Nunito",ui-rounded,"Avenir Next","Trebuchet MS","Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,a,summary{min-width:56px;min-height:56px;color:inherit;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:2px solid var(--line);border-radius:18px;background:white;padding:7px 16px;box-shadow:0 3px 0 #dfe9f4;transition:transform .15s,border-color .2s,background-color .2s;line-height:1.2}
+button:enabled:active{transform:translateY(3px);box-shadow:none}
+@media(hover:hover){button:enabled:hover{border-color:var(--blue);transform:translateY(-2px)}}
+button:disabled{cursor:default;opacity:1}
+:focus-visible{outline:4px solid #2e74d6;outline-offset:3px}
+button svg,button span{pointer-events:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b{font-weight:900}
+svg{display:block;max-width:100%;max-height:100%;overflow:visible}
+.shell{width:min(1100px,calc(100% - 40px));margin:20px auto 12px}
+header,section{border-radius:30px;border:1px solid var(--line);box-shadow:0 6px 24px #435c8810,0 2px 2px #40629608;background:white}
+header{position:relative;isolation:isolate;overflow:hidden;padding:22px 30px;background:linear-gradient(110deg,#ecfaff 6%,#e5f8ff 57%,#aee5ff);border-color:#c8e7f6}
+.scene{position:absolute;z-index:-1;inset:0 0 0 auto;width:39%;mask-image:linear-gradient(90deg,transparent,#000 26%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26%)}
+.scene svg{width:100%;height:100%;max-width:none}
+.wave{animation:tilt 5.4s ease-in-out infinite;transform-origin:220px 221px}
+@keyframes tilt{0%,70%,100%{transform:rotate(0deg)}83%{transform:rotate(2.8deg)}93%{transform:rotate(-1.4deg)}}
+.eyebrow,.chain,.head,.ages,.ask,.actions,.flex,.line,footer,footer div,.choice,.paint,.split,.toolbox,.opts,.designer,.maptitle{display:flex;align-items:center}
+.eyebrow{gap:13px;color:#375c79;font-weight:800}
+.badge{background:#244568;color:white;border-radius:12px;padding:4px 14px;letter-spacing:.25px}
+h1{font-size:clamp(30px,4.05vw,46px);letter-spacing:-1.35px;line-height:1.15;margin:10px 0 9px;white-space:nowrap}
+h1 span{color:#087f86;position:relative;display:inline-block}
+h1 span:after{content:"";position:absolute;bottom:-2px;left:2%;right:0;height:8px;z-index:-1;background:#ffda60;border-radius:60% 80% 30% 90%;transform:rotate(-1deg)}
+.lesson{max-width:65%;color:#33516c;line-height:1.38}
+.lesson strong{color:#162f51;margin-right:.3em}
+.lesson strong:after{content:"";display:inline-block;height:15px;border-right:2px solid #89bbce;margin-left:.55em;vertical-align:-1px}
+.chain{gap:10px;margin-top:11px;color:#135d71;font-weight:850;white-space:nowrap}
+.chain i{font:900 24px/1 Arial,sans-serif;color:#2296a4}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 20px}
+nav button{background:#fff;color:#354865;border-radius:19px;border:1.6px solid #d8e4f1;min-height:64px;padding:6px 4px;font-size:20px;gap:10px;box-shadow:0 4px #e0eaf6}
+nav button[aria-selected=true],.primary{color:white;background:var(--blue);border-color:var(--blue);box-shadow:0 4px #353997}
+nav button span{font-size:29px;line-height:1.2}
+nav button b{font-weight:850}
+nav button i{display:none;font-style:normal}
+section{padding:20px 24px 8px;scroll-margin-top:105px}
+.head{justify-content:space-between;gap:12px}
+h2{font-size:clamp(24px,2.55vw,30px);letter-spacing:-.5px;line-height:1.2}
+.ages{gap:8px;flex-shrink:0}
+.ages button{font-size:19px;line-height:1.1;padding:0 14px;border:2px solid var(--tint);color:var(--deep);background:var(--tint);border-radius:16px;box-shadow:none}
+.ages button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 3px 0 var(--deep)}
+.ages button:hover{border-color:var(--c)}
+.ask{margin:14px 0;gap:15px;line-height:1.33;font-size:clamp(19px,1.84vw,22px);color:#354866;font-weight:700}
+.listen{flex:none;background:#f0efff;border:0;color:#4746b2;border-radius:17px;font-size:18px;box-shadow:none}
+.listen svg{width:26px;height:26px}
+.listen.talking{background:#4846b8;color:white}
+.play{border-radius:24px;position:relative;padding:18px;background:#f3f8fe radial-gradient(#dce6f4 1px,transparent 1px) 0 0/19px 19px;border:1px solid #e0ebf6;text-align:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+.actions{justify-content:space-between;gap:11px;margin:16px 0;flex-wrap:wrap}
+.reset{box-shadow:none;color:#465a72}
+.result{flex:1;font-size:20px;color:#146257;font-weight:850}
+details{border-top:1.5px solid #e4ebf5}
+summary{display:flex;align-items:center;gap:9px;list-style:none;padding:5px 0;color:#445c78}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";margin-left:auto;line-height:1;font-size:26px;color:#586fc2}
+details[open] summary:after{content:"−"}
+.notes{padding:4px 4px 15px;font-weight:600}
+.notes p{margin:0 0 10px}
+.notes .answer{padding:14px 18px;background:#ecf9f6;border-radius:14px}
+.notes strong{display:block;margin-bottom:3px}
+.notes .skills{color:var(--muted);font-weight:800}
+footer{font-size:18px;font-weight:650;justify-content:space-between;gap:8px;color:#4d6480;padding:14px 6px;flex-wrap:wrap}
+footer div{gap:15px;flex-wrap:wrap}
+a{color:#384898;text-decoration:none;display:inline-flex;align-items:center}
+a:hover{text-decoration:underline}
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#pop{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff2c4;border:2px solid #f3cd6b;border-radius:25px;box-shadow:0 9px 38px #13284627;max-width:calc(100% - 20px);width:max-content;padding:14px 24px;text-align:center;pointer-events:none;z-index:20;font-weight:900;font-size:21px}
+#pop.good{font-size:27px;background:#e0fff2;border-color:#79d5b3;color:#116554}
+.spark{position:fixed;z-index:30;width:14px;height:14px;border-radius:40% 10% 30% 0;pointer-events:none;animation:party 1.25s ease-out forwards}
+@keyframes party{to{transform:translate(var(--x),var(--y)) rotate(290deg);opacity:0}}
+.pic{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--size,80px);height:var(--size,80px);max-width:100%;color:#23c5b6}
+.pic svg{width:100%;height:100%}
+.pic em{font-size:calc(var(--size,80px)*.8);font-style:normal;line-height:1}
+.pic.dim{filter:grayscale(1);opacity:.6}
+.choice{flex-direction:column;justify-content:center;text-align:center;position:relative;gap:5px;line-height:1.14;min-width:0;padding:10px 8px;font-size:20px}
+button.picked,.picked{border-color:var(--a);background:var(--light);box-shadow:0 3px 0 var(--a)}
+button.done{border-color:#31aa94;background:#eefff9;box-shadow:0 3px #b7e9d8}
+.done:after,.marked:after{content:"✓";position:absolute;display:grid;place-items:center;top:5px;right:5px;color:white;background:#128471;width:27px;height:27px;font-size:19px;font-weight:900;border:2px solid white;border-radius:50%;line-height:1}
+.flex,.line,.split,.paint,.opts,.designer,.toolbox{justify-content:center;gap:14px;flex-wrap:wrap}
+.stack{display:grid;align-content:center;justify-items:center;gap:12px}
+h3{font-size:21px}
+.smalltip{font-size:18px;color:#475d7c;margin:10px 0 0;font-weight:700}
+.ghost{position:fixed;z-index:11;pointer-events:none;transform:translate(-50%,-76%) rotate(-6deg);filter:drop-shadow(0 5px 3px #18335230);--size:75px}
+@media(max-width:980px){
+ .shell{width:calc(100% - 26px);margin:13px auto}
+ header{padding:18px 23px}
+ .lesson{max-width:68%}
+ .scene{width:36%}
+ section{padding:18px 18px 6px}
+ .ages button{padding:4px 11px;font-size:18px}
+ nav button{font-size:18px;gap:6px}
+ footer{justify-content:center;text-align:center}
+}
+@media(max-width:800px){
+ .head{flex-wrap:wrap}
+ .ages{gap:6px}
+ nav{gap:7px}
+ nav button{flex-direction:column;padding:7px 2px;gap:3px}
+ .scene{width:35%;height:100%;display:flex;align-items:center}
+ .scene svg{height:auto}
+ .chain{gap:6px}
+ .chain span{font-size:18px}
+}
+@media(max-width:720px){
+ .lesson{max-width:none}
+ .intro{min-height:119px;display:flex;flex-direction:column;justify-content:center}
+ .scene{height:auto;top:0;width:248px;bottom:auto;right:0;mask-image:linear-gradient(90deg,transparent,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%)}
+ .scene svg{mask-image:linear-gradient(0deg,transparent,black 17%);-webkit-mask-image:linear-gradient(0deg,transparent,black 17%)}
+ h1{white-space:normal;width:59%;font-size:32px;margin:7px 0 11px;letter-spacing:-.8px}
+ .eyebrow{gap:9px}
+ .eyebrow>span+span{display:none}
+ .ask{gap:10px}
+ .listen{padding:6px 12px}
+ .listen span{display:none}
+}
+@media(max-width:600px){
+ .shell{width:calc(100% - 16px);margin-top:8px}
+ header,section{border-radius:22px}
+ header{padding:12px 15px 14px}
+ h1{font-size:clamp(26px,6.9vw,31px);width:64%;line-height:1.09}
+ .scene{width:48%;top:1px}
+ .intro{min-height:109px}
+ .lesson{font-size:18px;line-height:1.27}
+ .chain{gap:6px;justify-content:space-between}
+ .chain i{font-size:20px}
+ .badge{padding:3px 10px}
+ nav{gap:5px;margin:12px 0 14px}
+ nav button{border-radius:15px;gap:3px;min-height:70px;padding:5px 0;min-width:56px}
+ nav button b{display:none}
+ nav button i{display:block;font-size:18px;letter-spacing:-.45px}
+ nav button span{font-size:25px}
+ section{padding:15px 11px 5px;scroll-margin-top:94px}
+ .head{gap:12px}
+ .ages{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ages button{padding:4px 2px}
+ .ask{line-height:1.26;margin:13px 0 11px;font-size:18px}
+ .listen{padding:5px 8px}
+ .play{padding:12px 9px;border-radius:18px}
+ .choice{font-size:18px}
+ .actions{gap:8px;margin:13px 0}
+ .actions button{padding:5px 10px}
+ .result{font-size:18px;line-height:1.2}
+ .result:empty{display:none}
+ .actions:has(.next:not([hidden])) .result{order:-1;flex-basis:100%;text-align:center}
+}
+@media(max-width:380px){
+ .shell{width:calc(100% - 10px)}
+ header{padding:11px}
+ section{padding:13px 7px 4px}
+ .play{padding:9px 5px 12px}
+ .chain{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.spark{display:none}}
+@media (min-width:721px) and (max-width:800px){.scene{align-items:flex-end}}
+@media (max-width:720px){.scene{width:min(47%,214px)}}
+
+
+header{background:linear-gradient(110deg,#fff,#e9f8d8 55%,#e9f8d8);border-color:#dfe8e7}
+.scene{width:37%}
+h1{white-space:normal;max-width:67%;font-size:clamp(28px,3.4vw,42px);line-height:1.12;text-wrap:balance}
+.chain span:nth-child(3){border-bottom:4px solid #ffd15a}
+nav button b{line-height:1.14}
+.guide,.gtitle{font-weight:850;color:#2c4772;text-align:center;font-size:20px}
+.play{background:#f1f6fd radial-gradient(#d8e5f7 1px,transparent 1px) 0 0/19px 19px}
+.sample{position:relative;background:white;border-radius:20px;border:1.6px solid #dbe6f3;padding:12px 58px 12px 9px;margin:auto;max-width:955px}
+.sheet{width:100%;height:auto;aspect-ratio:174/46;font-weight:700;overflow:hidden}
+.enlarge{position:absolute;top:5px;right:5px;padding:4px;box-shadow:none;border:0;background:#ebf3ff;color:#3d559d}
+#zoom{max-width:98%;width:1350px;max-height:95dvh;overflow:auto;padding:16px;border-radius:25px;color:var(--ink);border:0;text-align:center}
+#zoom::backdrop{background:#112845aa}
+.zoomhead{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px}
+.scroller{overflow:auto;margin-block:12px}.scroller .sheet{min-width:1180px;aspect-ratio:auto}
+.zone,.console{display:grid;gap:13px;justify-items:center;min-width:0}
+.zone{margin-top:12px}.zone>*{min-width:0;max-width:100%}
+.tracker{display:flex;justify-content:center;gap:6px}.tracker i{width:30px;height:7px;background:#c5d5ee;border-radius:6px;margin-bottom:11px}.tracker i.on{background:var(--a)}
+.answers,.swatches,.slots,.miniGroups,.repeatbox{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;justify-content:center}
+.answers button,.pairs button,.tiles button,.patch,.picker{position:relative;border-radius:19px;max-width:100%;min-height:73px;padding:9px 16px;font-size:22px}
+button.done{position:relative}.pick,.tokenButton,.patch{min-width:83px}
+.emoji{display:inline-grid;place-items:center;font-size:clamp(32px,4vw,48px);line-height:1.22}
+.emoji:has(+span){font-size:27px}.answers .pic,.token .pic,.pairs .pic,.memory .pic{--size:56px}
+.dot{flex-shrink:0;height:31px;width:31px;border-radius:50%;border:2px solid #25386522;box-shadow:inset 1px -4px #1a284522}
+.swatch{padding-inline:11px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:850;line-height:1.12;justify-content:center}
+.chip b{flex:none;border-radius:11px;background:var(--h);color:#0d1d34;display:inline-grid;place-items:center;height:40px;width:40px;box-shadow:inset 0 -3px #0002;font:900 30px/1 Arial,sans-serif}
+.chip[style*="2563eb"] b,.chip[style*="dc2626"] b,.chip[style*="16a34a"] b{color:#fff}
+.chip[style*="f97316"] b{font-size:20px}
+.notes .chip{margin:5px}
+.slots{gap:7px}.token{border-radius:16px;border:2px dashed #acbed9;background:#fff9;min-width:56px;min-height:56px;padding:6px;display:grid;place-items:center;color:#566a88;line-height:1.1;font-weight:850}
+.token.complete{border:2px solid #93d7c1;background:#effff6;color:var(--ink)}
+.token .emoji{font-size:30px}.token.here,.square.here{background:var(--light);border:2px solid var(--a);color:var(--ink)}
+.token.now{border-color:#f6a014;background:#ffedba}
+.pairs{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28%;width:min(725px,100%);isolation:isolate}
+.pairs>div{display:grid;gap:9px;grid-auto-rows:1fr}
+.pairs button{min-height:70px;padding:6px;font-size:20px}
+.wires,.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wires{z-index:-1}
+.route{display:flex;align-items:center;justify-content:center;gap:24px;width:100%}
+.console{flex:1 1 47%;width:100%;max-width:550px}
+.world{flex:1 1 48%;min-width:0;max-width:100%;display:grid;justify-items:center;gap:12px}
+.map{display:grid;grid-template-columns:repeat(var(--w),1fr);grid-template-rows:repeat(var(--h),1fr);width:min(100%,calc(83px * var(--w)),calc(360px / var(--h) * var(--w)));aspect-ratio:var(--w)/var(--h);position:relative;isolation:isolate;container-type:inline-size;border-radius:14px;background:white;box-shadow:0 0 0 3px #b7d3ed}
+.cell{display:grid;place-items:center;background:#fff;border:1px solid #d0e0ee;margin:0;padding:0;border-radius:10%;font-size:min(44px,calc(54cqw / var(--w)));position:relative;box-shadow:none;line-height:1}
+.cell.rock{background:#fcebe2}.cell.finish{background:#fff2bc;border:3px dashed #f6a023}.cell.first{background:#dbfff1}
+.cell small{position:absolute;left:-1px;top:-1px;background:#432c8b;color:white;border-radius:50%;min-width:22px;line-height:22px;font-size:18px;font-weight:800}
+.bot,.needle{transition:left .34s,top .34s,transform .35s;pointer-events:none;display:grid;place-items:center;position:absolute}
+.bot{width:calc(100% / var(--w));height:calc(100% / var(--h));filter:drop-shadow(0px 2px 1px #25436933)}
+.bot i,.needle i{position:absolute;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:11px solid #0f346d;top:-2px}
+.bot .actor,.needle .actor{width:94%;height:94%;min-width:0;min-height:0}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:min(100%,440px)}
+.key{box-shadow:0 3px #d2ddec;padding:7px}
+.key .chip b{width:44px;height:44px;font-size:31px}
+.go.primary{background:#344bab}.go:disabled,.ops button:disabled{opacity:.63}
+.pad{width:100%;padding:6px;background:white;border-radius:18px;overflow:auto;border:2px solid #c8d9f1}
+.pad .sheet{aspect-ratio:176/62;min-width:690px;touch-action:none;cursor:crosshair}
+.pad::-webkit-scrollbar,.scroller::-webkit-scrollbar{height:14px}.pad::-webkit-scrollbar-thumb,.scroller::-webkit-scrollbar-thumb{background:#819ccc;border-radius:14px}
+.pad:after{content:"";display:none}
+.repeatbox{padding:12px;align-items:center;border:3px solid #e5a322;border-radius:19px;background:#fff3d5;gap:8px;font-weight:850}
+.repeatbox>b{font-size:31px}
+.dial{width:min(100%,290px);aspect-ratio:1;background:conic-gradient(from 45deg,#d7e8ff 0 25%,#ffe2dc 25% 50%,#fff3b1 50% 75%,#d9fbe5 75%);position:relative;border-radius:50%;border:6px solid white;box-shadow:0 3px 8px #22366a22}
+.dial>span{position:absolute;transform:translate(-50%,-50%);font-size:38px}
+.d0{left:50%;top:13%}.d1{left:87%;top:50%}.d2{left:50%;top:87%}.d3{left:13%;top:50%}
+.needle{inset:29%;transition:transform .46s;background:white;border-radius:50%}
+.needle i{top:-12px;border-bottom-width:16px}
+.tiles,.trackgame{display:grid;gap:10px;width:min(720px,100%);grid-template-columns:repeat(4,minmax(0,1fr))}
+.tiles button{flex-direction:column}.miniPath{height:79px;width:79px}
+.trackgame{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+.square{display:grid;place-items:center;min-height:62px;background:white;border:2px solid #cdd9e7;border-radius:12px;font-size:18px}
+.square .pic{--size:56px}
+.chart{display:flex;align-items:end;gap:14px}.bar{display:grid;justify-items:center;gap:4px}.bar i{width:48px;height:29px;background:#7abafe;box-shadow:inset 0 -4px #263b7820;border-radius:7px}
+.bar:nth-child(2) i{background:#fc9a5b}.bar:nth-child(3) i{background:#6aceac}.bar:nth-child(4) i{background:#f082a9}
+.fruit{padding:4px}.puzzle{display:grid;grid-template-columns:repeat(2,1fr)}
+.puzzle button,.answers .piece{border-radius:9px;padding:0}
+.puzzle button{height:116px;width:116px}.tilePic{width:82px;height:82px;overflow:hidden}.tilePic svg{width:100%;height:100%;overflow:hidden}
+.pieceDrop .tilePic{width:100%;height:100%}.jumper{position:relative;justify-self:start;transform:translateX(-50%);transition:left .35s;left:12%;font-size:54px}
+.bones button{height:90px;background:#fff4bb;transform-origin:bottom right;transition:transform .38s}.bones .fall{transform:rotate(65deg);background:#bdffde}
+.danceIcon{font-size:58px}.danceIcon span{display:inline-block}
+.bounce{animation:upbeat .43s ease-in-out}
+@keyframes upbeat{50%{transform:translateY(-13px) rotate(5deg)}}
+.theatre{position:relative;width:100%;display:grid;place-items:center;min-height:185px;border-radius:22px;background:linear-gradient(#bfeaff 65%,#abebac 65%);--size:94px}
+.theatre .actor{transition:transform .42s}.theatre>span:last-child{position:absolute;right:9px;top:6px;padding:8px;background:white;border-radius:12px}
+.theatre>span:empty{display:none}
+@media(max-width:860px){.route{flex-direction:column;gap:16px}.world{width:100%}.map{width:min(100%,calc(72px * var(--w)),calc(300px / var(--h) * var(--w)))}.console{max-width:100%}.scene{width:35%}.head{flex-wrap:wrap}.swatch{padding:6px 8px}.zone{gap:12px}.chip{gap:5px}}
+@media(max-width:720px){
+ .intro{min-height:113px}.scene{width:42%;top:11px}.chain{justify-content:center;gap:7px}
+ h1{font-size:clamp(24px,5.4vw,30px);width:64%;letter-spacing:-.6px}
+ .answers,.swatches,.tools{gap:8px}.answers button,.pairs button,.tiles button{font-size:18px;min-height:60px;padding:5px 8px}
+ .pairs{gap:12%}.pairbtn .chip,.tiles .chip,.answers button .chip{flex-direction:column;line-height:1.1}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .gtitle,.guide{font-size:18px}
+ .sample{padding:6px 4px 56px}.enlarge{right:2px;top:auto;bottom:1px;border-radius:14px;width:100%;background:#f3f6ff;gap:9px}.enlarge:after{content:"Resmi büyüt"}
+ .diagram .sheet{min-width:100%;width:100%}
+ .pad .sheet{min-width:680px}.pad:after{display:block;position:sticky;left:0;width:100%;padding-block:13px;content:"← Resmi kaydır →";color:#496481;background:#eaf4ff;border-radius:13px}
+ .console{gap:11px}.token .chip{flex-direction:column;max-width:85px;line-height:1.03}.key{padding:4px}.key .chip b{width:34px;height:36px;font-size:26px}.line{gap:8px}.line button{padding:6px 9px}
+ .chart{gap:6px}.emoji{font-size:33px}
+ .map:has(button.cell){min-width:280px}
+}
+@media(max-width:380px){.pairs{gap:8%}.pairs button{padding:5px 2px}.keys{gap:5px}.keys .chip{flex-direction:column}.chip{letter-spacing:-.4px}.tools button{padding:4px 6px}.chain{gap:3px}.chain span{letter-spacing:-.6px}.choice{letter-spacing:-.5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.spark{display:none}}
+
+
+.go.orange,.go.orange:hover{background:#f97316;color:#231e1b;border-color:#cf540c;box-shadow:0 4px #b95110}
+.go.orange:focus-visible{outline-color:#273ba5}.bot .emoji{font-size:clamp(20px,calc(65cqw / var(--w)),50px);line-height:1}.cell.water{background:#a5e6ff}.cell.night{background:#394461}.cell.tree{background:#e7f5d9}.cell.door,.cell.crab{background:#ffe9db}
+.cell.litup{background:#fff4a6}.cell.touched{background:#8ce4d1}.bot.beaming:before{content:"";border-radius:50%;box-shadow:0 0 22px 10px #ffec73;position:absolute;inset:10%}
+.cell small{font-size:18px;line-height:1.2;min-width:22px;padding:1px 3px;border-radius:7px}
+.cell small+small{top:auto;bottom:0}.startChip{display:flex;justify-content:center;margin-bottom:8px}
+.coloredShape{font-size:34px;text-shadow:0 1px #32446e}
+.reveal{display:grid;grid-template-columns:repeat(var(--n),1fr);margin:auto;width:min(96%,calc(var(--n) * 38px));gap:1px;border-radius:12px;background:#e3eaf7;overflow:hidden;border:1px solid #dbe2f1}.reveal i{aspect-ratio:1;background:white;transition:background .3s}
+.patch.done:after,.answers .done:after,.pairbtn.done:after,.tiles .done:after{right:-5px;top:-7px;height:23px;width:23px;font-size:18px}
+.map .cell{min-width:0;min-height:0}
+.map button.cell{min-width:56px;min-height:56px}
+#zoom .reveal{width:100%;max-width:450px}
+@media(max-width:380px){.map:has(button.cell){justify-self:center}.world:has(button.cell){display:flex;flex-direction:column;align-items:center}.bot .emoji{font-size:clamp(18px,calc(60cqw / var(--w)),38px)}}
+
+
+.mirror{display:grid;grid-template-columns:repeat(var(--columns),1fr);width:min(100%,260px)}
+.mirror .patch,.blank{min-width:56px;min-height:64px;display:grid;place-items:center;border-radius:14px;font-weight:800;font-size:20px}
+.blank{color:#8194ae;border:2px solid #dfebfd;background:white}
+.pad.mini .sheet{min-width:100%;width:100%}.pad.mini:after{display:none}
+.fit{display:none}.spinwrap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;width:100%}
+.spinwrap .map{width:min(100%,345px)}.cell .pic{width:100%;height:100%;position:absolute}
+@media(max-width:776px){.fit{display:flex}}
+
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="shell" x1=".35" y1="0" x2=".62" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#f6fcff"/><stop offset="1" stop-color="#b5d9ed"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#376182"/><stop offset=".62" stop-color="#173353"/><stop offset="1" stop-color="#102840"/></linearGradient>
+<linearGradient id="mint" x1=".4" y1=".05" x2=".7" y2="1"><stop stop-color="#75f3e0"/><stop offset=".36" stop-color="#2bd2c2"/><stop offset="1" stop-color="#008e98"/></linearGradient>
+<linearGradient id="gold" x1=".25" y1="0" x2=".64" y2=".96"><stop stop-color="#fff386"/><stop offset=".42" stop-color="#ffcc45"/><stop offset="1" stop-color="#ff8c23"/></linearGradient>
+<linearGradient id="coral" x1=".37" y1="0" x2=".57" y2="1"><stop stop-color="#FFAD7B"/><stop offset=".55" stop-color="#ff6c5d"/><stop offset="1" stop-color="#d74458"/></linearGradient>
+<linearGradient id="sea" x1=".1" y1=".1" x2=".4" y2=".9"><stop stop-color="#8de7ff"/><stop offset="1" stop-color="#3683ef"/></linearGradient>
+<linearGradient id="leaf" x1=".25" y1="0" x2=".8" y2="1"><stop stop-color="#c4ef77"/><stop offset=".56" stop-color="#6dd47d"/><stop offset="1" stop-color="#24a991"/></linearGradient>
+<linearGradient id="lilac" x1=".25" y1="0" x2=".7" y2="1"><stop stop-color="#c1b5ff"/><stop offset="1" stop-color="#7455dd"/></linearGradient>
+<path id="shine" d="M0-12Q2-2 11 0Q2 2 0 12Q-2 2-11 0Q-2-2 0-12"/>
+<path id="star" d="M0-14Q2-14 5-6L13-5Q16-4 9 3L10 12Q9 14 0 9Q-9 14-10 12L-9 3Q-16-4-13-5L-5-6Q-2-14 0-14"/>
+<g id="robieye"><ellipse rx="8" ry="11.5" fill="#65fff0"/><ellipse cx="-1" cy="-5" rx="4.7" ry="4" fill="#fff"/></g>
+<g id="foot" stroke="#194363" stroke-width="3"><rect x="-8" y="-12" width="16" height="23" rx="6" fill="#325279"/><path d="M-17 7Q-17-3-7-4H5Q15-4 15 8Q15 13 11 13H-12Q-17 13-17 7Z" fill="var(--coat,currentColor)"/><path d="M-11 2h7" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></g>
+<g id="hand" stroke="#194363" stroke-width="3" stroke-linejoin="round">
+ <path d="M-8 0C-12-5-17-19-12-20Q-7-22-4-10Q-5-28 1-27Q6-27 5-11Q10-24 15-20Q19-18 12-5Q22-13 23-6Q23-3 16 5Q14 14 3 15Q-11 17-14 6Z" fill="url(#shell)"/>
+ <rect x="-12" y="10" width="25" height="12" rx="5" fill="var(--coat,currentColor)"/></g>
+<g id="body" stroke="#194363" stroke-width="3.3" stroke-linejoin="round">
+ <rect x="81" y="105" width="38" height="24" rx="9" fill="#295472"/>
+ <path d="M65 129Q70 113 100 115Q134 114 137 136L134 156Q131 175 103 175Q71 175 66 159Z" fill="url(#shell)"/>
+ <path d="M78 132Q100 127 121 132L120 150Q117 164 100 164Q80 164 78 150Z" stroke="none" fill="var(--coat,currentColor)"/>
+ <use href="#star" transform="translate(100 146) scale(.89)" fill="url(#gold)" stroke="#fff" stroke-width="2.4"/>
+</g>
+<g id="head" stroke="#194363" stroke-width="3.3" stroke-linejoin="round">
+ <path d="M99 43L100 16" stroke-width="5"/>
+ <circle cx="100" cy="13" r="10.1" fill="url(#coral)"/><circle cx="97" cy="9" r="3.1" stroke="none" fill="#fff8dc"/>
+ <rect x="25" y="59" width="150" height="39" rx="15" fill="var(--coat,currentColor)"/>
+ <path d="M38 75C38 38 55 31 100 31S162 39 162 76Q162 114 130 118Q100 122 70 118Q38 115 38 75Z" fill="url(#shell)"/>
+ <path d="M39 66Q41 30 101 31Q160 30 161 66Q148 40 99 41Q50 40 39 66Z" stroke="none" fill="var(--coat,currentColor)"/>
+ <path d="M50 79Q49 49 78 49Q102 47 124 49Q151 51 150 80Q150 106 125 108Q101 111 76 108Q50 107 50 79Z" fill="url(#glass)" stroke="#397392" stroke-width="3"/>
+ <path d="M59 67Q64 54 80 55H94" stroke="#92ccee" opacity=".45" fill="none" stroke-linecap="round"/>
+ <g stroke="none"><use href="#robieye" x="76" y="76"/><use href="#robieye" x="124" y="76"/>
+ <ellipse cx="64" cy="91" rx="7" ry="3.8" fill="#ff9394"/><ellipse cx="136" cy="91" rx="7" ry="3.8" fill="#ff9394"/></g>
+ <path d="M90 88Q100 101 110 88" stroke="#fff" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+</g>
+<symbol id="robi" viewBox="0 0 200 200">
+ <use href="#foot" transform="translate(80 182) rotate(-5)"/><use href="#foot" transform="translate(120 182) rotate(5)"/>
+ <path d="M72 132Q53 137 49 153 M131 134Q145 143 168 118" fill="none" stroke="#214565" stroke-width="18" stroke-linecap="round"/>
+ <path d="M69 130Q52 139 51 149M131 132Q145 142 165 117" stroke="#b0cfe5" stroke-width="7" fill="none"/>
+ <g stroke="#194363" stroke-width="3"><rect x="37" y="144" width="26" height="26" rx="12" fill="url(#shell)"/><rect x="39" y="140" width="25" height="12" rx="5" fill="currentColor" transform="rotate(13 51 146)"/></g>
+ <use href="#body"/><use href="#hand" transform="translate(181 108) rotate(24) scale(.89)"/>
+ <use href="#head" transform="rotate(-6 100 88)"/>
+</symbol>
+<g id="fir"><rect x="-3.5" y="-23" width="7" height="25" rx="3" fill="#53988e"/><path d="M-5-60Q0-73 5-60L19-29Q22-24 13-25L24-8Q26-2 16-2H-16Q-26-2-24-8L-13-25Q-22-24-19-29Z" fill="currentColor"/><path d="M1-60L18-30H8L20-7H1Z" fill="#176677" opacity=".13"/></g>
+<path id="cloud" d="M4 0Q-5-12 14-14C15-42 53-43 58-21Q76-25 79-10Q92-11 92 0Z" fill="white"/>
+<symbol id="audio" viewBox="0 0 32 32"><path d="M4 11h6l8-7v24l-8-7H4z" fill="currentColor" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><path d="M22 11q4 5 0 10m4-15q8 10 0 20" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round"/></symbol>
+<g id="happy"><ellipse cx="-22" cy="0" rx="5.4" ry="7" fill="#193452" stroke="none" stroke-width="3"/><ellipse cx="-23" cy="-3" rx="2" ry="2" fill="white" stroke="none" stroke-width="3"/><ellipse cx="-29.700000000000003" cy="9" rx="7" ry="4" fill="#ff9294" stroke="none" stroke-width="3"/><ellipse cx="22" cy="0" rx="5.4" ry="7" fill="#193452" stroke="none" stroke-width="3"/><ellipse cx="21" cy="-3" rx="2" ry="2" fill="white" stroke="none" stroke-width="3"/><ellipse cx="29.700000000000003" cy="9" rx="7" ry="4" fill="#ff9294" stroke="none" stroke-width="3"/><path d="M-8 9Q0 20 8 9" fill="none" stroke="#163454" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g>
+<g id="sunny"><path transform="rotate(0)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(30)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(60)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(90)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(120)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(150)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(180)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(210)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(240)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(270)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(300)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><path transform="rotate(330)" d="M0-56v-10" stroke="#ffb726" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="0" rx="46" ry="46" fill="url(#gold)" stroke="none" stroke-width="3"/><path d="M-32-19Q-23-35 0-36" fill="none" stroke="#fffad6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><use href="#happy" transform="scale(.85)"/></g>
+<symbol id="pofi" viewBox="0 0 100 110"><g stroke="#17435b" stroke-width="3" stroke-linejoin="round"><g fill="url(#gold)"><ellipse cx="29" cy="95" rx="14" ry="8"/><ellipse cx="71" cy="95" rx="14" ry="8"/></g><g fill="url(#leaf)"><circle cx="23" cy="19" r="15"/><circle cx="77" cy="19" r="15"/><ellipse cx="50" cy="53" rx="43" ry="42"/></g><ellipse cx="50" cy="75" rx="23" ry="15" fill="#d7fddc" stroke="none"/><use href="#happy" transform="translate(50 43) scale(.94)" stroke="none"/></g></symbol>
+</defs></svg>
+<div class="shell">
+<header>
+ <div class="scene" aria-hidden="true"><svg viewBox="0 0 410 250" preserveAspectRatio="xMaxYMax meet">
+<use href="#sunny" transform="translate(340 59) scale(.74)"/><use href="#cloud" transform="translate(339 112)"/><use href="#cloud" transform="translate(36 74) scale(.91)"/>
+<path d="M0 173Q104 49 216 153Q316 103 440 141V262H0" fill="#afe2d1"/><path d="M0 190Q101 115 234 181Q345 110 421 136V260H0" fill="#6dceb5"/>
+<g color="#26a095"><use href="#fir" transform="translate(384 178) scale(.81)"/><use href="#fir" transform="translate(352 180) scale(.63)"/><use href="#fir" transform="translate(124 168) scale(.7)"/></g>
+<path d="M0 216Q36 163 147 190Q267 205 420 163V258H0" fill="#b5e685"/><path d="M129 263Q107 232 200 215T411 188" stroke="#fff4be" stroke-width="27" stroke-linecap="round" fill="none"/>
+<ellipse cx="241" cy="219" rx="77" ry="10" fill="#14887e" opacity=".2"/>
+<use class="wave" href="#robi" x="134" y="8" height="214" width="214" color="#23bfbd" style="--coat:url(#mint)"/>
+<g transform="translate(111 165) rotate(-10)"><rect x="-47" y="-48" width="94" height="96" rx="21" fill="#ebf2ff" stroke="#385679" stroke-width="4"/><rect x="-47" y="-54" width="94" height="96" rx="21" fill="white" stroke="#385679" stroke-width="4"/><text y="17" font-size="55" text-anchor="middle">🧺</text></g>
+<use href="#shine" x="147" y="39" fill="#ffb122"/><use href="#shine" x="369" y="212" fill="#fff"/>
+</svg>
+</div>
+ <div class="intro">
+  <div class="eyebrow"><span class="badge">Konu 24</span><span>Robotik ve Kodlama</span></div>
+  <h1>Benim robot görevim</h1>
+ </div>
+ <p class="lesson"><strong>Bu derste</strong> Her çocuk kendi görevini çizer: robot nereye gidecek, ne taşıyacak?</p>
+ <div class="chain" aria-label="Öğrenme zinciri"><span>Tekrar</span><i>→</i><span>Görev</span><i>→</i><span>Deneme</span></div>
+</header>
+<nav id="tabs" aria-label="Etkinlikler" role="tablist"></nav>
+<main>
+ <section id="s2" role="tabpanel" aria-labelledby="tab2" hidden></section>
+ <section id="s3" role="tabpanel" aria-labelledby="tab3" hidden></section>
+ <section id="s4" role="tabpanel" aria-labelledby="tab4" hidden></section>
+ <section id="s5" role="tabpanel" aria-labelledby="tab5" hidden></section>
+ <section id="s6" role="tabpanel" aria-labelledby="tab6" hidden></section>
+</main>
+<footer><strong>Barış Öğretmen · Anaokulu Robotik ve Kodlama</strong><div><a href="../o/24.html">🎮 Bu haftanın oyunu</a><a href="./">📚 Bütün dijital etkinlikler</a></div></footer>
+</div>
+<div id="announce" aria-live="polite" aria-atomic="true" class="visually"></div>
+<div id="pop" hidden aria-hidden="true"></div>
+<script type="application/json" id="lesson-data">{"no":24,"ad":"Benim robot görevim","neden":"Kendi problemimizi kurup çözmeyi deniyoruz.","derste":"Her çocuk kendi görevini çizer: robot nereye gidecek, ne taşıyacak?","kazanim":"Kendi problemini tasarlar ve çözüm önerir.","evde":"Çocuğunuzun çizdiği görevi dinleyip birlikte deneyin.","ogrenme_zinciri":"Tekrar bloğuyla kodu kısalttık → bugün kendi robot görevimizi tasarlıyoruz: nereye gidecek, ne taşıyacak → sonra görevleri deneyeceğiz.","komutlar_yasa_gore":{"3":["I","S","B"],"4":["I","G","S","L","B"],"5":["I","G","S","L","B"],"6":["I","G","S","L","B"]},"sayfalar":[{"baslik":"Görev Kartım","emoji":"🎨","tur":"görevini çiz","aciklama":"Her görevin bir başlangıcı ve bir hedefi var. Kendi görev kartını tasarla!","yas":{"3":{"yonerge":"Robi nereye gitsin? Bir resim seç.","beceri":"seçim · boyama","veli_notu_ve_cevap":"Ev, ağaç ya da sandık: hepsi doğru. “Robi oraya neden gitsin?” diye sorun, cevabını dinleyin.","steps":[{"type":"choose","multi":false,"free":true,"answer":[],"options":["🏠","🌳","🎁"],"count":1,"hint":"Robi nereye gitsin? Bir resim seç."}],"art":"Sjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48ZyB0cmFuc2Zvcm09IoEACxZsYXRlKDE4LDIzKSBzY2FsZSgwLjc1KYwALChyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEBYyPSItMTUiIHN0cm9rZT0iIzBmMTcyYYQAERctd2lkdGg9IjEuNCIvPjxjaXJjbGUgY3iBAD0BY3mBAE0TLjUiIHI9IjIiIGZpbGw9IiNmZmaEAECWAFELIi8+CiAgPHJlY3QggQEgCDUiIHk9IjUiIIMAIhM3IiBoZWlnaHQ9IjExIiByeD0iM6oAYwEuMosAZQA43gBjAi0xMoEAZYEA0IMAJgEyNIYAaAEyOYIAaAA5qwBoADaMAGgAOYMAZwAyhQBnATE4hgBnATEyggBnADWrAGeEAM+HAekBLTSDAeoAN4sB54MARIoCF50ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyA25vbmWEAQeGAKeDABGGARgAM4UAEw1saW5lY2FwPSJyb3VuZIMAbYcAoAEtNoIAnwA5gQCcAjEuNoQAaoEAnIMARpUAagAwgQHpiABQgwNoxABPvwCeBgogIDwvZz6BAAQCdGV4gQKPATQwgQKPHzI0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiAgZm9udC13gwKeAzgwMCKCABIDc2l6ZYEDiIMAhhA5NGEzYjgiPuKGkjwvdGV4dIkAvQA3gwENATIyggC/hQLeiwHGgwBGgwARhAC+AC6FBOcJLWRhc2hhcnJheYEC9AQgLjkiL4sFR4EAC4EFcwQ3MCwyMoQFcwUxLjEpIj6HAl0QOSwtMSBMMCwtOSBMOSwtMVqEAJMGI2Y5NzMxNoQAc5UBVAIxLjGFABMHbGluZWpvaW6GAl2GA/AAN4EBYQEtMYYD74cEVgExMIYAdwNkZTY4hQBmmQB3iABfggS2ADOFAF6HAF2GAiQEOTI0MDCIAWmSAFwCMC44iABcADOBAFuGALkAM4YAW4YFbgViYWU2ZmSEAEqXAFsCNyIvggJ7hwIYATEwgwLX6QIZAjEwNo4CGoQA9QAtgQNcAHmBBQODAGcCMy4yhgD6ADiEAKKmAVWBAIyHAPaDAw0BLTOBAPQBNy6FAPUFIzIyYzU1ngBTgwIEhwBTAC2EBYwANIEAVAAxhQBSBGVmNDQ0jAgDhAAtADGVAC2MAagBNDKCADPqAagBNDKXAaiDB0iGAvqJB0eDCBaGANwFYjQ1MzA5hACInAFbiQQoAjMgQ4EELwEwIIUABgAzhgQvBGQ5NzcwogQvhwNcgwO4AS00hQC/hwO5hQFeBCNmYWNjnwnmgwO5gQXdA3N2Zz4="},"4":{"yonerge":"Görev kartını tamamla: hedefe gideceği yeri, yan kutuya taşıdığı şeyi çiz.","beceri":"görev tasarlama · çizim","veli_notu_ve_cevap":"Doğru cevap yoktur. Çizimi bitince sorun: “Robi oraya varınca ne yapacak?” Cevabını kartın altına yazın.","steps":[{"type":"*","count":2,"make":false,"walls":0,"hint":"Görev kartını tamamla: hedefe gideceği yeri, yan kutuya taşıdığı şeyi çiz."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI0IiB5PSIyIiB3aWR0aD0iMTY0IiBoZWlnaHQ9IjQwIiByeD0iMi41IiBmaWxsPSIjZmZmIiBzdHJvCmtlPSIjZGIyNzc3hAARAC2DAEUDLjciL6MAYwA1jgBigwBUjQBCAjQuNZIARJIAPQJ0ZXiBAD0BODaBAD4gNS45IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiAgZm9udC13gwBNAzgwMCKCABIGc2l6ZT0iM4UAWxdmZmYiPkfDllJFViBLQVJUSU08L3RleHSGAKgBMTKBAGsBMTCFAKgBNDCHAKcAOYIA7AM1LjIyhgBVBDhmYWZjhAFBCD0iI2NiZDVlMYQAEYQBUgQwLjUiIIcA1QAzgwBqADWxANQCMi44hQCBEzQ3NTU2OSI+QmHFn2xhbmfEscOnhADYDGcgdHJhbnNmb3JtPSKBAAsWbGF0ZSgzMiwyOCkgc2NhbGUoMC40KSKLACsocm90YXRlKDApIj4KICAKICA8bGluZSB4MT0iMCIgeTE9Ii0xOSIgeDKCABAFMj0iLTE1hADzCD0iIzBmMTcyYYQAEYQBBA8xLjQiLz48Y2lyY2xlIGN4gQA9AWN5gQBNBC41IiBygQJlgwDXBWY5NzMxNoQAQ5YAVAUiLz4KICCFAcKBAIgAeYECl4MAIgA3hgHBATExggHBhgITBDMzNDE1oAC6ADKLAGgAOOEAZgAtgwKRgQDWgwAmADKIAzmDApIAOYYAawQ4YmRmOIQAWpcAawA2jABrADmDAGqHA+gAOIYAagExMoIAaoYDqQVlMGYyZmWEAFmXAGqEANWHAfgBLTSDAfkAN4sB9oMARIoCJp0ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyAm5vbqABGAAzhQATDWxpbmVjYXA9InJvdW5kgwBthwCgAS02ggCfADmBAJwCMS42hABqBSMxNmEzNIUAXJUAbQAwgQHviABTgwN6jgBSA2ZhY2OfA8yOAFKVAKQEZGMyNjKeA8qCAFIGCiAgPC9nPoEABIUBbwo1NiwyNSBMODQsMoUCgIsBZQQ5NGEzYoUC+IQAVIgBZRNkYXNoYXJyYXk9IjIuMDggMS44MoUAHYsBgogAFwNqb2luhAAYAC+HAJUKODQsMjEuNSBMODmFAJ4DOC41WoQAoYQAk4cHBwE5M4EDZIgGX48DzYoGX4kHroMAU4MAEYQA5oEGXIMAE4cA5gUxLjEgMC6KB0wAMYMFH8cGeARIZWRlZoQGcYwAaAEyOJMAaBlkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbIQAhIIAcgU4Ij7inZOEAF+EAUkCMTQxgQBfhwFKATIyjgFKAjMuOYYCh8wBSgA1ggWbtQFKhgCahAFKDFRhxZ/EsWTEscSfxLGEAPOMAHC9AVIGNyI+8J+OkoQAYAQvc3ZnPg=="},"5":{"yonerge":"Görevinin üç parçasını çiz: kim gidiyor, nereye gidiyor, ne taşıyor?","beceri":"problem kurma · çizim","veli_notu_ve_cevap":"Bir görev üç sorunun cevabıdır. Örnek: Robi, ağaca, sepet. Siz çizimin altına kısa notlar yazın.","steps":[{"type":"*","count":3,"make":false,"walls":0,"hint":"Görevinin üç parçasını çiz: kim gidiyor, nereye gidiyor, ne taşıyor?"}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzIiB5PSIyIiB3aWR0aD0iNTMiIGhlaWdodD0iNDAiIHJ4PSI3LjIiIGZpbGw9IiNmZmYiIHN0cm9rCWU9IiM5NGEzYjiEABEALYMARAIwLjWFABMZZGFzaGFycmF5PSIxLjEgMC43NyIvPjx0ZXiBAH8AOYEAf044IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbCIgIGZvbnQtc2l6ZT0iNi41Ij7wn6SWPC90ZXh0hgBfATE1gQBgAjkuM4sAYgRzdGFydIQARQB3gwDwAzgwMCKCABKCAFcAM4UA9hM0NzU1NjkiPktpbSBnaWRpeW9yP4QAbIQBSgE2MIEAbPUBSwE2NoEAgMMBTAGTjYQA4IQAYAE3MoEAYMUBTAVOZXJleWWNAUcCMTE3gQBo9QFIATEyggMUwwFJAY6ShADihgBhggL2xwFKBiB0YcWfxLGIApcEL3N2Zz4="},"6":{"yonerge":"Görevinin resmini, başlangıcını, hedefini ve yolunu çiz.","beceri":"tasarım · öz değerlendirme","veli_notu_ve_cevap":"Görevin adını o söylesin, siz yazın. Kolaysa 1, zorsa 3 yıldız. “Neden bu kadar zor?” diye sorun.","steps":[{"type":"*","count":4,"make":false,"walls":0,"hint":"Görevinin resmini, başlangıcını, hedefini ve yolunu çiz."},{"type":"choose","multi":false,"free":true,"answer":[],"options":["⭐","⭐⭐","⭐⭐⭐"],"count":1,"hint":"Görevini kaç yıldızla anlatırsın?"}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzIiB5PSIyIiB3aWR0aD0iMTA4IiBoZWlnaHQ9IjQwIiByeD0iMi41IiBmaWxsPSIjZmZmIiBzdHJvCmtlPSIjMWUzYThhhAARAC2DAEUDLjciL6MAYwA1jgBigwBUjQBCAjQuNZIARJIAPQJ0ZXiBAD0BNTeBAD4gNS45IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiAgZm9udC13gwBNAzgwMCKCABIIc2l6ZT0iMi44hQBdLWZmZiI+R8OWUkVWxLBNxLBOIEFESTwvdGV4dD48bGluZSB4MT0iOCIgeTE9IjGBAJcKeDI9IjEwNiIgeTKEABOCASwIPSIjY2JkNWUxhAARhQE9ADSFABIPZGFzaGFycmF5PSIxLjQgMYgBFAA4gQDWADGGARMAOYgBEoMBV4EBM4cAvYMAWQg9IiM5NGEzYjiEABGEAHwAMIYAoIkAfQEgMIIB04sBVAMzNy41swFVhgCYgwEGED5nw7ZyZXZpbWluIHJlc21phAFYhADxAjExNoEAdYYCSQE1M4YA8gExOIIA8gMzLjI0hQBbBWY4ZmFmY4QA0gg9IiNlMmU4ZjCEABGJAPaHAN4CMTMwgQBqggGvrwDfADOFAIISNDc1NTY5Ij5LYcOnIGFkxLFtP40A2AE0OYEAbgA1iALfADSHANoAMYIA2gIxLjmKAoqDAMa1Ac2FAIGEAVkAM4UAgIkBWgA5ggCAAzMuNDKGAICzAVoANIEBUwR5PSIyOMMBWgVab3JsdWuEAVUMZyB0cmFuc2Zvcm09IoEAC1ZsYXRlKDEzMCwzNS41KSBzY2FsZSgwLjUpIj48cGF0aCBkPSJNMCwtOS41IEwyLjgsLTMgTDkuNSwtMi44IEw0LjMsMS42IEw2LDguNSBMMCw0LjYgTC2DAA8ALYUAIAAthgA0AC2CAEcAWoUArIoBrgQwZjE3Mo0FNAExLoYEChRsaW5lam9pbj0icm91bmQiLz48L2eWAN0DNDIuNf8A39QA3wA1/wDdgQC5uADdBC9zdmc+"}}},{"baslik":"Ne Taşıyacak?","emoji":"📦","tur":"yükü eşle ve planla","aciklama":"Robot görevlerinde çoğu zaman bir şey taşınır: kime, ne, kaç kez?","yas":{"3":{"yonerge":"Hayvanları yiyecekleriyle eşleştir.","beceri":"eşleme · ince motor","veli_notu_ve_cevap":"Havuç tavşana, kemik köpeğe. “Robi havucu kime götürüyor?” diye sorup cevabı söyletin.","steps":[{"type":"−","pairs":[["🥕","🐇"],["🦴","🐕"]],"hint":"Hayvanları yiyecekleriyle eşleştir."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48dGV4dCB4PSIzMCIgeT0iMTEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFsXCIgIGZvbnQtc2l6ZT0iMTQiPvCfpZU8L3RleHQ+PHBhdGggZD0iTTM4LDExIEM4NiwxMSA4NiwzMyAxMzQsMzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzk0YTNiOIQAEQotd2lkdGg9IjEuMoUAExJkYXNoYXJyYXk9IjEuOTIgMS42hgAwDWxpbmVjYXA9InJvdW5kiQAXA2pvaW6EABgSLz48Y2lyY2xlIGN4PSIzOCIgY4MBBgVyPSIxLjaEAJ0GIzE2YTM0YYQASAU9IiNmZmaEAA6EAJ0DMC40OJoAUgMwLjY0hQBTBGZmZiIvjQGCATMzwQGCAaa0kAGCATMzgQGCAjMzIIIBiAUxMzQsMTGEAJL/AYKEATABMzOBATDHAYKDAFKYAYICMTQygQGDwwMFAZC2hAGDjABhwwHkAZCwhABhBC9zdmc+"},"4":{"yonerge":"Taşınacak her şeyi gideceği yere bağla.","beceri":"eşleme · mantık","veli_notu_ve_cevap":"Cevap: su → fidan, süt → kedi, çorap → çamaşır sepeti. Evde de “bunu nereye götürelim?” oyunu oynayın.","steps":[{"type":"−","pairs":[["💧","🌱"],["🥛","🐈"],["🧦","🧺"]],"hint":"Taşınacak her şeyi gideceği yere bağla."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48dGV4dCB4PSIyNCIgeT0iNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWwiGyAgZm9udC1zaXplPSI4LjUiPvCfkqc8L3RleHSNAGADMTIuM5MAY4IARwt3ZWlnaHQ9IjgwMCKCABKCAFkVMi42IiBmaWxsPSIjNDc1NTY5Ij5zdYQAZg9jaXJjbGUgY3g9IjM0IiBjggDKBXI9IjEuNYUANwcwZjE3MmEiL44AlQA5kwCTqwD2AaWbhACQiwBhATI2yAD2AsO8dIQAaI8A+AExOaYA+QAzlACWqwD5AaemhACRiwBhATQwxwD5BcOnb3JhcIQAao8A+wEzM58A+wIxNDiBAJvDAuoBp7qEAJGMAGHJAusQw6dhbWHFn8SxciBzZXBldGmEAHaHAQcCMTM4ggEIoAL7hQCmwwL8AYyxhACSjABiyQL9BGZpZGFuhABqkAD8oQL/hACbxAMAAZCIhACTjABiyQMBAmtlZJkB+JkDAAQvc3ZnPg=="},"5":{"yonerge":"Elmaları ikişer eşleştir. Robi kaç seferde hepsini taşır?","beceri":"gruplama · sayma","veli_notu_ve_cevap":"Cevap: 3 halka, 3 sefer. Kutuya 3 nokta koyabilir. Sayıyla işlem yapmadan, halkaları sayarak bulsun.","steps":[{"type":"choose","multi":false,"free":false,"answer":["3"],"options":["1","2","3","4"],"count":1,"hint":"Elmaları ikişer eşleştir. Robi kaç seferde hepsini taşır?"}],"art":"Sjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48ZyB0cmFuc2Zvcm09IoEACxZsYXRlKDE1LDE3KSBzY2FsZSgwLjU1KYwALChyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEBYyPSItMTUiIHN0cm9rZT0iIzBmMTcyYYQAERctd2lkdGg9IjEuNCIvPjxjaXJjbGUgY3iBAD0BY3mBAE0WLjUiIHI9IjIiIGZpbGw9IiNmOTczMTaEAEOWAFQLIi8+CiAgPHJlY3QggQEjCDUiIHk9IjUiIIMAIhM3IiBoZWlnaHQ9IjExIiByeD0iM4UAZgQzMzQxNaAAugAyiwBoADjhAGYCLTEygQBogQDWgwAmATI0hgBrATI5ggBrADmGAGsEOGJkZjiEAFqXAGsANowAawA5gwBqADKFAGoBMTiGAGoBMTKCAGoANYUAagVlMGYyZmWEAFmXAGqEANWHAfgBLTSDAfkAN4sB9oMARIoCJp0ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyAm5vbqABGAAzhQATDWxpbmVjYXA9InJvdW5kgwBthwCgAS02ggCfADmBAJwCMS42hABqBSMxNmEzNIUAXJUAbQAwgQHviABTgwN6jgBSA2ZhY2OfA8yOAFKVAKQEZGMyNjKeA8qCAFIGCiAgPC9nPoEABIkEk4EAC4EEvwI1LDOHBL4EMjgpIj6GAZooMCwtNSBDLTYsLTkgLTEwLC0zIC05LDIgQy04LDggLTMsMTAgMCw4IEOBAAoDOCw4IIEAHoIAKoEANgQwLC01WoUAvQVlZjQ0NDSEAKyVAL0EMS4xIi+MAIcKUTEsLTkgMywtMTCEAFCjAhuKAE0MMSwtNyBRNSwtMTAgN4EADAg0LC01IDEsLTeGAKkEMjJjNTWeAFwEMC44Ii+ZAV8BMTH/AWCEABGEALeMAROBAIf/AWCNAFyHAWACdGV4gQVagwaSIDM4LjIiIHRleHQtYW5jaG9yPSJzdGFydCIgIGZvbnQtd4MFagM4MDAiggASB3NpemU9IjIuhgV0FzQ3NTU2OSI+PSAxIHNlZmVyPC90ZXh0PoUFxgAzggYwhgYuAjEwMIYFxQEzNIIFxQI2LjGGBUYCZmZmhADFCD0iI2UyZThmMIQAEYYA1gM1IiAvlQIzBDQyLDIyhgIzADb/AjKNAeWBAIf/AjKNAFyHAjKTAV8BNTj/AV+DABGEALaMARKBAIf/AV+NAFyeAV8BNzT/AV+DABGEALaMARKBAIf/AV+NAFyeAV8BOTD/AV+DABGEALaMARKBAIf/AV+NAFyeAV8CMTA2/wFggwARhAC3jAETgQCH/wFgjQBcnwFgADL/Bt2EABGEALeMAROBAIf/AWCNAFyHAWCGCQ+CCKQAMYwJDgVtaWRkbGWcCQ+GD1aECQ0DS2HDp4IJDgA/jAkPAjE0MIIAbAA2hQkRiQ8/ADCCCRAAM4cMrooJDwQ5NGEzYoUPT4YA1oUNIRAtZGFzaGFycmF5PSIxIDAuN4EA7wNzdmc+"},"6":{"yonerge":"Önce eksik olanı, sonra fazla olanı seç.","beceri":"planlama · karşılaştırma","veli_notu_ve_cevap":"Cevap: 1 süt eksik (kutuya süt çizilir), 1 elma fazla. Sıra: iki süt isteyen ev 1, elma 2, ekmek 3.","steps":[{"type":"choose","multi":false,"free":false,"answer":["🥛","🍎"],"options":["🥛","🍎","🍞"],"count":2,"hint":"Önce eksik olanı, sonra fazla olanı seç."},{"type":"choose","multi":false,"free":false,"answer":["🥛","🍎","🍞"],"options":["🍞","🍎","🥛"],"count":3,"hint":"Evlerin istediği yiyecekleri teslimat sırasına göre diz."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI0IiB5PSIzNCIgd2lkdGg9IjE2NCIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjZTJlOGYwIi8+ETxwYXRoIGQ9Ik04LDM3LjUgSIEAOwtzdHJva2U9IiNmZmaEAA4ALYMAXAEuNoUAEg9kYXNoYXJyYXk9IjMgMiIvhgCSADOBAJIAMoUAkQE0OIYAkAExNYIAkQIyLjeFAJEFZmZmN2VkhABZBz0iI2ZkYmE3hQCKhAB8CjAuNSIgLz48dGV4gQBnATI3gQBoIDYuMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgIGZvbnQtd4MAegM4MDAiggASBnNpemU9IjKHARMgOWEzNDEyIj5Sb2JpJiMzOTtuaW4gc2VwZXRpPC90ZXh0hgB2ADmBAHUDMTEuNZMAdhlkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbIQAkoIAgAY2Ij7wn6WbjABgAzE3LjXJAGMBjY6MAGMBMjbbAGEBMzTMAMQAnoQAY4QCZAA0gQG/Ank9IoEBL4MCIgA3hgJogwL4AzEuMjaFAeaHAtAIPSIjOTRhM2I4hAARiQJlgwAThwLiGDAuOCAwLjU2Ii8+PGcgdHJhbnNmb3JtPSKBAAsXbGF0ZSgxOCwyNykgc2NhbGUoMC4zNSkiiwAsKHJvdGF0ZSgwKSI+CiAgCiAgPGxpbmUgeDE9IjAiIHkxPSItMTkiIHgyggAQBDI9Ii0xhQCOCD0iIzBmMTcyYYQAEYQAsg8xLjQiLz48Y2lyY2xlIGN4gQA9AWN5gQBNBC41IiBygQOLhAEDAzk3MzGFA8SWAFQFIi8+CiAghQFugQCIAnk9IpEBawExMYIBbAAzhQBmBDMzNDE1oAC6ADKLAGgAOOEAZgItMTKBAGiBANaDACYAMocFNAEyOYIAawA5hgBrAzhiZGaFAiyXAGsANowAa4IEL4EAcoQAJYgFDgAyggBqhgSKBWUwZjJmZYQAWZcAaoQA1YcB+AEtNIMB+QA3iwH2gwBEigImnQAtjABeAjMuM4QAMwAuggA1ADCKBcWMAGEBLjedADACCiAghgaGDy0zLjQsLTQgUTAsLTAuOCCCAA+EADICbm9uoAEYADOFABMNbGluZWNhcD0icm91bmSDAG2HAKABLTaCAJ8AOYEAnAExLoYEKQQxNmEzNIUAXJUAbQAwgQHviABTgwN6jgBSA2ZhY2OfA8yOAFKVAKQEZGMyNjKeA8qCAFIGCiAgPC9nPoEABIUBbxUyOCwyOCBoMTggbS0zLC0yLjUgbDMsgQAHAC2BAAiEAGyLAXqSBTkALoYAEo0BeYUGGQA3ggZ6ATI2uwYVBzExIj7wn4+gjAYWATY1gwYWADOFA28BMjGHA28AMIIDb4UCVIEChoMAt5UBQwEuNYkJLBE3NCwxMyBMNzYsMTYgTDc4LDGGBJOmAE+FARKBAWgAeYEE+7kBEwI1LjWSCFEAN4EGBtAAYoQBdgM4NC43ggBjATIygQAKgwDqAjYuNYYBfIEADYIHkwAxigQGgwEglQJakweTBDEgMC43iAFLATExggsL1QJeATEwggpyhgJdADGHBjbBAl0CMTEygQJeAjExNIECXwIxMTa6AmCEARXDAf2GCeyFARWDAfT9Af4ANYIH1dYB/gA0ggDm2AH+ATUwggH+ATUyggH+ATU0uwH+gwEVxAH+jQuHAjE2MIEB9PQB/gQvc3ZnPg=="}}},{"baslik":"Görev Haritam","emoji":"🗺️","tur":"haritada yol bul","aciklama":"Görevini haritaya taşı: Robi nerede başlar, nereye varır, hangi kartlarla?","yas":{"3":{"yonerge":"İki okla sandığa git.","beceri":"yol izleme · komut","veli_notu_ve_cevap":"Robi önce 1 kare yukarı, sonra 1 kare sağa gider ve sandığa varır. Kartlara parmakla dokunarak söylesin.","steps":[{"type":"=","code":"IS","map":{"w":3,"h":3,"start":[0,2],"end":[1,1],"walls":[],"icons":{"1,1":"🧰"},"via":[]},"hint":"İki okla sandığa git."}],"art":"Yjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzMCIgeT0iMi41IiB3aWR0aD0iMTMiIGhlaWdodIIADBpmaWxsPSIjZmZmIiBzdHJva2U9IiM2NDc0OGKEABEALYMAOwUwLjI2Ii+GAF4BNDPYAF4BNTbYAF6DARoBMTXSAF+DARvUAF+DARzUAF+DAR0BMjjSAF+DAR3UAF+DAR3UAF+EAR2HAF4BMzmGAF4BMzmEAF4Dbm9uZYQATQg9IiMwZjE3MmGEABGGAF4hNTIiIHJ4PSIxLjA0Ii8+PHBhdGggZD0iTTM2LjUsMzUgTIEACQUyMiBMNDmBAAmTAGEFOTRhM2I4hAARhABhAjEuNoUAEwdkYXNoYXJyYYEAvwUyNCAyLjCGADANbGluZWNhcD0icm91bmSJABcDam9pboQAGCIvPjxjaXJjbGUgY3g9IjQ5LjUiIGN5PSIyMiIgcj0iNS44NYQAoAYjZmVmM2M3hABLBz0iI2Y1OWUwjwFiATM5hQAUhwCkBDAuNzgggQEhDy8+PGcgdHJhbnNmb3JtPSKBAAsEbGF0ZSiDARMMKSBzY2FsZSgwLjQ0KYcFAQEtOYEBrQEtM4UBrAExOIYBrAExMYMBe4UAsgRiNDUzMIUAjZUBtgIxLjGJAasNLTksLTMgQy05LC0xMCCFAAYBM1qFAFkEZDk3NzCFAYqcAFmFAL8AMoIAvwA0hQC/ADSGAL6HAWgEYWNjMTWEAEyVAF0IMC44Ii8+PC9nlQFOgQJqAzM1LjWHAVEDMjcpIosAMShyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAMyPSItnwCfATEugQMAhwJeADCCAlsBLTGBAmYCcj0ihQL7BSNmOTczMZ8BUAUiLz4KICCGAVEBMTWBAVKGA7wAN4YBUYQCD4YEIAQzMzQxNaAAugAyiwBoADjhAGYBLTGDAiAAMYYAagAyhwIiATI5ggBrhQSTBSMzOGJkZoUD9JcAawA2jABrgwNJATEyhQBqiQNKgwTFhgKUBGUwZjJmiASflABqhADVhwH4AS00gwH5ADeLAfaDAESKAiadAC2MAF4CMy4zhAAzAC6CADUCMC43hQA3AmZmZowAYQEuN50AMAIKICCHBA8OMy40LC00IFEwLC0wLjggggAPhAAyiwW3gwCngwARhgEYADOFABOLBZqCAG2HAKABLTaCAJ8AOYEAnIEF8YIAagUjMTZhMzSFAFyVAG0AMIEB74gAU4MDeo4AUqUEa4wAUpUApARkYzI2Mp4DyoIAUgIKICCBBMCXBMQDODgsNoUGA4MAPQEyMIYCqwMyNS42ggKtATMuhgItiggKmACDggBZgQexggN+gQAIgwAjAzE3LjaGAGuCAA4Fcng9IjIuhQH/jQGViAIQhgBrhQFkiAcSgQArlgcNBjEwLDEwKSCHBZ+GApQSMCwtNi40IEw1LjQsLTAuNCBMMoUACAM2IEwthAAGggAUAC2EACeGBsKJASKBAImDAA6GALSFAcaBArOLCDYGL2c+PHRleIIBO4MJRCAyLjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiICBmb250LXeDAUkDODAwIoIAEgZzaXplPSIzhwFPgwGsDT7EsExFUsSwPC90ZXh0jgBrADWhAGkAN4sAaQAyhwKpEDQ3NTU2OSI+KHl1a2FyxLEphABrlwKNAjExNv8CjoIAa4IADowCjgQyNTYzZYUJk5QB2r4CjgA5/wKPnAKPgQJXnwImjAKPhgFOgwGrBD5TQcSeiAIfhABqADmCCBkANIEBUq8AaogCJYMMrwU+w7ZuY2WEAG2EAGkBMTKCDQbJAGoEc29ucmGEAGoEL3N2Zz4="},"4":{"yonerge":"Üç oku resimdeki sırayla uygula.","beceri":"kod okuma · harita","veli_notu_ve_cevap":"Kod: İLERİ (yukarı), İLERİ, SAĞ. Robi anahtara varır. Parmağıyla kare kare yürüterek kontrol etsin.","steps":[{"type":"=","code":"IIS","map":{"w":4,"h":4,"start":[0,3],"end":[1,1],"walls":[],"icons":{"1,1":"🔑","2,0":"🏰","0,0":"🧰"},"via":[]},"hint":"Üç oku resimdeki sırayla uygula."},{"type":"choose","multi":false,"free":false,"answer":["🔑"],"options":["🔑","⭐","🏠"],"count":1,"hint":"Robi hangi eşyaya ulaştı?"}],"art":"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"},"5":{"yonerge":"Bir hedef ve bir taş yerleştir. Hedefe giden okları seç.","beceri":"harita tasarlama · kod","veli_notu_ve_cevap":"Kendi görevi olduğu için cevabı odur. Kartları siz okuyun, o parmakla yürütsün: taşa çarpmadan hedefe varıyor mu?","steps":[{"type":"+","count":4,"make":true,"walls":1,"hint":"Bir hedef ve bir taş yerleştir. Hedefe giden okları seç."}],"art":"Yjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzIiB5PSIyLjgiIHdpZHRoPSI5LjYiIGhlaWdodIMADRpmaWxsPSIjZmZmIiBzdHJva2U9IiM2NDc0OGKEABEALYMAPQUwLjI1Ii+GAF8DMTIuNtoAYgMyMi4y2gBiAzMxLjjaAGIDNDEuNNoAYoIB5wMxMi400gBghQHo1gBjhQHp1gBjhQHq1gBjhQHr1gBjggHsATIy0gBehQHq1ABhhQHo1ABhhQHm1ABhhQHk1ABhggHiAzMxLjbSAGCFAeTWAGOFAebWAGOFAejWAGOFAerWAGOCAeyIBhkBNDiGAF4DMzguNIQAXwNub25lhABOCD0iIzBmMTcyYYQAEYYAXxs1IiByeD0iMC43NyIvPjxnIHRyYW5zZm9ybT0igQALGmxhdGUoNy44LDM2Ljc4KSBzY2FsZSgwLjIpIosALyhyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAUyPSItMTWEAJKVAKMPMS40Ii8+PGNpcmNsZSBjeIEAPQFjeYEATYEAvgI9IjKEAPQGI2Y5NzMxNoQAQ5YAVAUiLz4KICCFAVaBAIgDeT0iNYUBVgA3hgFVATExggEjADOFAGYEMzM0MTWgALoAMosAaIICgdwAZgEtMYIDTIEA1oMAJgEyNIYAawEyOYIAawA5hgBrBDhiZGY4hABalwBrADaMAGsAOYMAaoYE2wAxhwKQATEyggBqADWFAGoEZTBmMmaeApiGANWHAfgBLTSDAfkAN4sB9oMARIoCJp0ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyoQOwAjEuM4UAEw1saW5lY2FwPSJyb3VuZIMAbYcAoAEtNoIAnwA5gQCcgQSSggBqBSMxNmEzNIUAXJUAbQAwgQHviABTgwN6jgBSA2ZhY2OfA8yOAFKVAKQEZGMyNjKeA8qCAFIGCiAgPC9nPoEABAJ0ZXiBApsANYIGtB04IiB0ZXh0LWFuY2hvcj0ic3RhcnQiICBmb250LXeDAqgDODAwIoIAEgNzaXplgwVggwCJIzQ3NTU2OSI+SGFyaXRhbWEgw6dpemRpa2xlcmltOjwvdGV4dIsFCYEAC4EFOAQ2MCwxNYYFNAQzNSkiPoYCETEwLC05LjUgTDIuOCwtMyBMOS41LC0yLjggTDQuMywxLjYgTDYsOC41IEwwLDQuNiBMLYMADwAthQAgAC2GADQALYIARwBahQC6owGVAjEuMYUAEwdsaW5lam9pboYCVYkBVAA2ggFUAzE2LjKyAVeGAeCDAIwFPmhlZGVmmwFGATg0mAFGLC05LDYgQy0xMCwwIC02LC02IDAsLTYgQzYsLTcgMTAsLTEgOSw1IEM2LDggLYEABQI5LDaGASYEYThhMjmgA3oCMSIviAB2AzMsLTKBA8sENCAzLC2FBGChA8cBMC6BB22IAVsBOTDNAVsDdGHFn5sBWgU1NiwyMymEEAGDAJ4BMTKHBcIDNS4zNoIFxQIxLjmFAOaBBN+DANUHPSIjOTRhM2KFBkCGAOYBNDKFABQIZGFzaGFycmF5gQXdAyAwLjiBB9cBL2eVAJwBNzH/AJyTAJwAOP8BOJQAnAExMP8BOZUAnQAx/wE6hQN1ATE1ggN2ATMxiwN0BW1pZGRsZagDdYMAkQ4+ZW4gw6dvayA1IGthcnSEA38EL3N2Zz4="},"6":{"yonerge":"Kaleye giden üç parçanın kaç adım olduğunu bul. Kısa kodu dene.","beceri":"döngü · planlama","veli_notu_ve_cevap":"Bir cevap: 3 kez SAĞ, 3 kez İLERİ (yukarı), 2 kez SAĞ. Taşlara basmayan başka yollar da doğrudur.","steps":[{"type":"^","code":"SSSIIISS","groups":[["3","S"],["3","I"],["2","S"]],"map":{"w":6,"h":4,"start":[0,3],"end":[5,0],"walls":[[1,2],[4,1],[4,3],[0,1]],"icons":{"5,0":"🏰"},"via":[]},"hint":"Kaleye giden üç parçanın kaç adım olduğunu bul. Kısa kodu dene."}],"art":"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"}}},{"baslik":"Robotuma İsim","emoji":"🏷️","tur":"robotunu tanıt","aciklama":"Görevini yapacak robotun adı, özellikleri ve parçaları senin seçimin.","yas":{"3":{"yonerge":"Robotunu boya. Ne iş yapacağını anlat.","beceri":"kimlik · boyama","veli_notu_ve_cevap":"Adı çocuk koysun, siz etikete yazın. Boyarken “Robotun ne iş yapacak?” diye sohbet edin.","steps":[{"type":"*","count":2,"make":false,"walls":0,"hint":"Robotunu boya. Ne iş yapacağını anlat."}],"art":"Sjxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48ZyB0cmFuc2Zvcm09IoEACxZsYXRlKDg2LDE5KSBzY2FsZSgwLjg1KYwALChyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEBYyPSItMTUiIHN0cm9rZT0iIzBmMTcyYYQAERctd2lkdGg9IjEuNCIvPjxjaXJjbGUgY3iBAD0BY3mBAE0TLjUiIHI9IjIiIGZpbGw9IiNmZmaEAECWAFELIi8+CiAgPHJlY3QggQEgCDUiIHk9IjUiIIMAIhM3IiBoZWlnaHQ9IjExIiByeD0iM6oAYwEuMosAZQA43gBjAi0xMoEAZYEA0IMAJgEyNIYAaAEyOYIAaAA5qwBoADaMAGgAOYMAZwAyhQBnATE4hgBnATEyggBnADWrAGeEAM+HAekBLTSDAeoAN4sB54MARIoCF50ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyA25vbmWEAQeGAKeDABGGARgAM4UAEw1saW5lY2FwPSJyb3VuZIMAbYcAoAEtNoIAnwA5gQCcAjEuNoQAaoEAnIMARpUAagAwgQHpiABQgwNoxABPvwCeBgogIDwvZz6BAASEAo8BNjCBAo8BMzaFAo4BNTKGAo4AN4EEI60DXoEAbgM8dGV4gQBjATg2gQBjITQxLjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiICBmb250LXeDAHUDODAwIoIAEghzaXplPSIyLjiFAH4OOTRhM2I4Ij5hZMSxOiAuhwABBTwvdGV4dIYAdgAzggDZATIwkwB0GWRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFshACQggB+CjEyIj7wn5aN77iPjABjATE0ggQzwwBkAY6ohABhBC9zdmc+"},"4":{"yonerge":"Robotun için iki özellik seç.","beceri":"seçim · tasarım","veli_notu_ve_cevap":"Doğru cevap yoktur. Seçtiği özelliği sorun: “Nazik robot nasıl davranır?” Kendi özellikleriyle karşılaştırın.","steps":[{"type":"choose","multi":false,"free":true,"answer":[],"options":["Nazik","Hızlı","Neşeli","Yardımsever"],"count":2,"hint":"Robotun için iki özellik seç."},{"type":"*","count":1,"make":false,"walls":0,"hint":"Şimdi hayalindeki robotu çiz."}],"art":"djxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48Y2lyY2xlIGN4PSIyOCIgY3k9IjIyIiByPSIxOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMGYxNzJhhAARCS13aWR0aD0iLjeFABIYZGFzaGFycmF5PSIxLjUgMSIvPjx0ZXh0IIMAZS15PSIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgIGZvbnQtd2VpZ2h0PSI4MDAiggASCHNpemU9IjIuNYUAlR1jYmQ1ZTEiPnJvYm90dW11biB5w7x6w7w8L3RleHSJANoANoMA2gExOIIA2gAwhABFA25vbmWEALcIPSIjOTRhM2I4hAARhQDaADWFABKJANoDMiAuOYgA2wA2ggDbATE3kwDbGWRvbWluYW50LWJhc2VsaW5lPSJjZW50cmFshAD3ggDlBjkiPvCfkIeEAMiLAF8BMzWTAF+CAEOUAToAM4QA8w8jNDc1NTY5Ij5oxLF6bMSxhABnhwEvATk14AEvATk1gQDQwgEvAZKqhADIiwBfxQEvBWfDvMOnbJECXwIxMjLgATGBAGfGATIAl4QAyowAYMUBMwRuYXppa4QAZogBMAE0OeEBMAE0OYEA0MIBMAGkq4QAyowAYMUBMAVzZXNzaXqEAGcEL3N2Zz4="},"5":{"yonerge":"Her iş için gereken parçayı bul.","beceri":"işe uygun parça · eşleme","veli_notu_ve_cevap":"Cevap: su taşıyacak → kova, karanlıkta gezecek → fener, kum kazacak → kazma. Mühendisler de işe göre parça seçer.","steps":[{"type":"−","pairs":[["💧","🪣"],["Gece","🔦"],["Kum","Kazma"]],"hint":"Her iş için gereken parçayı bul."},{"type":"*","count":2,"make":false,"walls":0,"hint":"Parçaları robotuna çiz."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48dGV4dCB4PSIxOCIgeT0iNy4zMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyHGFsIiAgZm9udC1zaXplPSI5Ij7wn5KnPC90ZXh0jQBhAzE0LjWUAGKCAEYLd2VpZ2h0PSI4MDAiggASggBYITIuNiIgZmlsbD0iIzQ3NTU2OSI+c3UgdGHFn8SxeWFjYWuEAHMPY2lyY2xlIGN4PSIyNiIgY4UA2AVyPSIxLjWFAEYHMGYxNzJhIi+NAKUBMjKTAKKpAQQBjJmEAJGMAF8BOS6UAGGCAEWoAQMRa2FyYW5sxLFrdGEgZ2V6ZWNlmAEIATIypgEGBDM2LjY3kwCoqQEJBI+W77iPhACViwBlAzQzLjiUAGWCAEmpAQ0FdW0ga2F6mwINgwDZngEIATA0gQCkggI9kQCjqQEIAZSmhACVjABiygMWBGZlbmVyhABrhwEAADmDAQCCANClAP/AAw4C4puPkAIEhABiygMRAnptYYQAao8A/qIDA4MAmoMCK5EAm6cA/wPwn6qjhACTjABjywMCAW92mAD9gwDQlQEADGcgdHJhbnNmb3JtPSKBAAsYbGF0ZSgxNDAsMjApIHNjYWxlKDAuNTUpIosALShyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEA0yPSItMTUiIHN0cm9rZYYAhIMAEQwtd2lkdGg9IjEuNCIviQDKADCCAMkELTE5LjWBAMkAMoUAxwJmZmaEAECWAFEJIi8+CiAgPHJlY4EBhoEAhQV5PSI1IiCDACIDNyIgaIMBcQgxMSIgcng9IjOqAGMBLjKLAGWCBOvZAGMCLTEygQBlgQDQgwAmATI0hgBoATI5ggBoADmrAGgANowAaAA5gwBnADKFAGcBMTiGAGcBMTKCAGeGAlyiAGeEAM+HAekBLTSDAeqCArCGAeeDAESKAhedAC2MAF4CMy4zhAAzAC6CADUCMC43hQA3AmZmZowAYQEuN50AMBwKICA8cGF0aCBkPSJNLTMuNCwtNCBRMCwtMC44IIIAD4QAMgNub25lhAEHhgCngwARhgEYADOFABMNbGluZWNhcD0icm91bmSDAG2HAKAALYMD4gA5gQCcADGHBBugAYIAMIEB6YgAUIMDaMQAT78AngYKICA8L2c+gQAEhQVFATQwgQKQATQxswVChgKpHDk0YTNiOCI+cGFyw6dhecSxIHJvYm90YSDDp2l6hAVTBC9zdmc+"},"6":{"yonerge":"Robotun için bir ehliyet tasarla. Robotunu ve simgesini çiz.","beceri":"öz değerlendirme · tasarım","veli_notu_ve_cevap":"Bu yıl öğrendiği komutları birlikte hatırlayın: İLERİ (yukarı), GERİ (aşağı), SAĞ, SOL, BAŞLAT ve tekrar bloğu.","steps":[{"type":"*","count":4,"make":false,"walls":0,"hint":"Robotun için bir ehliyet tasarla. Robotunu ve simgesini çiz."},{"type":"choose","multi":false,"free":true,"answer":[],"options":["I","G","L","S","T"],"count":3,"hint":"Robotun bildiği üç komutu seç."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzIiB5PSIyIiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjQwIiByeD0iMi41IiBmaWxsPSIjZmZmIiBzdHJvCmtlPSIjMWUzYThhhAARAC2DAEUDLjciL6MAYwA1jgBigwBUjQBCAjQuNZIARJIAPQJ0ZXiBAD0BODaBAD4gNS45IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiAgZm9udC13gwBNAzgwMCKCABIIc2l6ZT0iMi44hQBdGmZmZiI+Uk9CT1QgRUhMxLBZRVTEsDwvdGV4dIYArQA4gQBvADmFAKsBMzCGAKoAM4MBUQI1LjSJAFWDAUAIPSIjOTRhM2I4hAARhAFRAjAuNYUAEw1kYXNoYXJyYXk9IjEgMIIBa4QA7AAyggEqATM2swDrhgFIDGNiZDVlMSI+cmVzbWmEAOOEAGcANIIAZwExNIsAZwRzdGFydJwAZgAzhQBkDDQ3NTU2OSI+QWTEsTqEAGQRbGluZSB4MT0iNTUiIHkxPSIxgQH4CngyPSIxMDEiIHkyhAATggEQhgCsgwARhAE0AS40hQASiAEzAy40IDGIATODAMwAMsMAzBBCaWxkacSfaSBrb211dGxhcoUA2QxnIHRyYW5zZm9ybT0igQALCmxhdGUoNDMsMjcphAOSgwC8ADiGAjMAOIICMgIxLjKKAoiDANwHPSIjMGYxNzKNA4QDMC4yNIgDRAIwLjSCApqCAAmDACYDNy4wNIYAbIIADgBygQAuATk2hQBvBDE2YTM0hQBhBT0ibm9uZYQADocAb4UAE4cBb4EAKwAvlgD9MCw0KSByb3RhdGUoMCkiPjxwYXRoIGQ9Ik0wLC0yLjU2IEwyLjE2LC0wLjE2IEwwLjiIAAsFMi40IEwtigAKgwAfAC2GADcAWoUAyIkBN4EAmoMADocAxYYCNRRsaW5lam9pbj0icm91bmQiLz48L2eCAASEAVQDNTIuMoEBVAAyhgPvgQPbhAFRgQANgwFQADeSAIiqA/IHMC44IDAuNTaXAVQBNjD/AlGDAGyCAA6DAQGGAlEFZGMyNjI2hABhlQGMhQAThwEBgQArlgD9iAJRATE4/wJTgQE2hAAUnwJTATY5/wJTjAFWATc3/wJTgwBsggAOgwEBhgJTBTI1NjNlYoQAYZUBjIUAE4cBAYEAK5YA/YgCUwA5/wJSgQE1hAAUnwJSATg2/wJSjAFVATk0/wJSgwBsggAOgwEBhgJSBGZhY2MxhQDglQGMhQAThwEBgQArlgD9iAJSATI33gJTBDFlMjkzngMcqQJWAjEwM/8CV4wBWgIxMTH/AliDAGyCAA6DAQKHAlgDOTczMboG/YUCLhIyLjg4LDEuOTIgTDYuMDgsNCBMgQATAzYuMDiGAgCJAOGBAESDAA6HAG+dAf2EAPoBMTKBAJ30AfmGAIeCAYABMjeFAIUAMYcAhIUB6IYBeAVlYTU4MGOIC/sCMTM1gQBEAjMyLowL/qINMYYL/4EOGgJrZXqEC+2FAKcANIUDJwI4LjOFAKuBASOEAKyBAA3UATCFAOwAMYIAh7INtIgPBYQM6gpOZSB0YcWfxLFyP40A9oMBnYYDGgAzhw+vATEyggDvAjIuMYYBnrcA74UPBgQvc3ZnPg=="}}},{"baslik":"Görev Planım","emoji":"📋","tur":"planla, ailenle dene","aciklama":"Planı önce kâğıda yaz, sonra evde ailenle dene.","yas":{"3":{"yonerge":"Önce ne oldu, sonra ne oldu? Resimlerin yerini sırayla seç.","beceri":"önce–sonra · plan","veli_notu_ve_cevap":"Cevap: yürüyen Robi (alt resim) ÖNCE, elmayı alan Robi (üst resim) SONRA. Siz söyleyin, o bağlasın.","steps":[{"type":"choose","multi":false,"free":false,"answer":["Alt","Üst"],"options":["Üst","Alt"],"count":2,"hint":"Önce ne oldu, sonra ne oldu? Resimlerin yerini sırayla seç."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSI2IiB5PSI0IiB3aWR0aD0iNDAiIGhlaWdodD0iMzYiIHJ4PSI2LjQ4IiBmaWxsPSIjZWNmZGY1IiBzDXRyb2tlPSIjNmVlN2I3hAARAC2DAEgKMC41IiAvPjx0ZXiBAGgAMoIAaR8xMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgIGZvbnQtd4MAegM4MDAiggASA3NpemWBAKCDAH8SMDQ3ODU3Ij7Dlk5DRTwvdGV4dIYAzQE1MoEAZagAzgRmZjZmZoQAvQg9IiM5M2M1ZmSEABGUAM4AN4IAab0AzgwxZDRlZDgiPlNPTlJBhADOB2NpcmNsZSBjgwE2DWN5PSIzMCIgcj0iMS41hQA7BzBmMTcyYSIviQAwATcynwAwhAEuAjExMIEAxgAzhQEvATU2hgEvATE4ggEvAjMuMoYAsABmiQEsBWUyZThmMIQAEYwBLAxnIHRyYW5zZm9ybT0igQALGmxhdGUoMTI0LDEyLjUpIHNjYWxlKDAuMzMpIosALyhyb3RhdGUoMCkiPgogIAogIDxsaW5lIHgxPSIwIiB5MT0iLTE5IiB4MoIAEAQyPSItMYgClIMA7YMAEYQAmgIxLjSLATAAMIIBLwQtMTkuNYEBMgAyhgDrBDk3MzE2hABDlgBUBSIvPgogIIUBVYEAiAN5PSI1hQFVADeHAVQAMYMBVIUAZgQzMzQxNaAAugAyiwBoADjhAGYBLTGCAumBANaDACYBMjSGAGsBMjmCAGsAOYYAawQ4YmRmOIQAWpcAawA2jABrADmDAGoAMoUAagExOIYAagExMoIAaoYC0QVlMGYyZmWEAFmXAGqEANWHAfgBLTSDAfkAN4sB9oMARIoCJp0ALYwAXgIzLjOEADMALoIANQIwLjeFADcCZmZmjABhAS43nQAwHAogIDxwYXRoIGQ9Ik0tMy40LC00IFEwLC0wLjggggAPhAAyAm5vbqABGAAzhQATDWxpbmVjYXA9InJvdW5kgwBthwCgAC2DBIcAOYEAnAIxLjaEAGoFIzE2YTM0hQBclQBtADCBAe+IAFODA3qOAFIDZmFjY58DzI4AUpUApARkYzI2Mp4DyoIAUgYKICA8L2c+gQAEiQSTgQALggTCBDQwLDEyhgTABDQ1KSI+hgGcKDAsLTUgQy02LC05IC0xMCwtMyAtOSwyIEMtOCw4IC0zLDEwIDAsOCBDgQAKAzgsOCCBAB6CACqBADYEMCwtNVqFAL8FZWY0NDQ0hACulQC/BDEuMSIvjACHClExLC05IDMsLTEwhABQowIdigBNDDEsLTcgUTUsLTEwIDeBAAwINCwtNSAxLC03hgCpBDIyYzU1ngBcBDAuOCIvggFhhAdPAjE1NIED/ZUHUBlkb21pbmFudC1iYXNlbGluZT0iY2VudHJhbIQHbIIHWgY3Ij7wn6SyjwdKATExgwOTgQRJpAcbADKGCEvkBxwBMzP/BxyHA6L/BxyBAFWWAGaFBeGEAGj/Bxz/Bxz/Bxz/Bxz/BxyCAEmVAG2CBniIAFODA3qOAFL/BxyEBxyFAW8WMTMyLDMzIGgxNCBtLTMsLTIuNSBsMyyBAAcALYEACIQAbYsBe4oBH4QAagAxhQARjQF5igUHgQALggU2BDU1LDMzhgU0/weQgQJEigdDgQCH/weQjQBchweQhwIyhQcwATMzgwI1hQHIhABIBy8+PC9zdmc+"},"4":{"yonerge":"Robi nereye gitsin?","beceri":"plan · seçim","veli_notu_ve_cevap":"Her satırdan bir seçim. Sonra evde bir oyuncakla deneyin: o yere, o kadar adımda taşıyın.","steps":[{"type":"choose","multi":false,"free":true,"answer":[],"options":["🏠","🌳","🏰"],"count":1,"hint":"Robi nereye gitsin?"},{"type":"choose","multi":false,"free":true,"answer":[],"options":["🍎","🔑","⚽"],"count":1,"hint":"Ne taşısın?"},{"type":"choose","multi":false,"free":true,"answer":[],"options":["1","2","3"],"count":1,"hint":"Kaç adım atsın?"}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzIiB5PSIyIiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjEyLjYiIHJ4PSIyLjI3IiBmaWxsPSIjZmRmMmY4DyIgc3Ryb2tlPSIjZmJjZmWFABEALYMASwowLjUiIC8+PHRleIEAawA4gQBrHzkuNiIgdGV4dC1hbmNob3I9InN0YXJ0IiAgZm9udC13gwB7AzgwMCKCABIIc2l6ZT0iMy4yhQCANDlkMTc0ZCI+TmVyZXllPzwvdGV4dD48Y2lyY2xlIGN4PSI3NCIgY3k9IjguMyIgcj0iNS42hAA+A25vbmWEAKoHPSIjOTRhM2KNALsBLjWFABIhZGFzaGFycmF5PSIxLjIgLjkiLz48ZyB0cmFuc2Zvcm09IoEACzRsYXRlKDc0LDguMykgc2NhbGUoMC40KSI+PHBhdGggZD0iTS05LC0xIEwwLC05IEw5LC0xWoQAlAYjZjk3MzE2hAB0CD0iIzBmMTcyYYQAEYQAlwIxLjGFABMQbGluZWpvaW49InJvdW5kIi+GAdQBLTeBAWoBLTGGAdYANIcB1QAwhgB3A2RlNjiFAGaZAHeIAF8AMoEAXwAzhQBehwBdhQFnBSM5MjQwMIgBapIAXAIwLjiIAFyCAo+GALkAM4YAWwAzhQBbBWJhZTZmZIQASpcAWwY3Ii8+PC9niQIbAjEwOPECHAIxMDiPAh2EAPgDLTEuNoEA+4YDioEC8oQA/QA4hACjpgFYgQCNhwD5ADCCAPcALYIA9gI3LjWFAFMEMjJjNTWeAFODAgeHAFMBLTODAFQANIEAVAAxhQBSBWVmNDQ0NIsALoQALQAxlQAtjAGrATQyggAz7AGrATQyjwGrhgPIDTcsOSBMLTYsLTMgTC04hQAHBDkgTC01hQAHBDYgTC0yhQAHAjkgTIUABgI2IEyCACCCAC2CADqCAEeCAFQCNyw5hgQbBWUyZThmMIQAyJkBnYQAE5gEGwI4LjWBAmgAN4UCaAExN4YCZwAzggXuhgGcigFYmQB+gwHAhABqgwPKATYuhgLSoQZcAWZmhABdqwZZAzIzLjjGBloLIHRhxZ/EsXlhY2FrmAZiAzIyLjXoApwGNzQsMjIuNZQCnCgwLC01IEMtNiwtOSAtMTAsLTMgLTksMiBDLTgsOCAtMywxMCAwLDggQ4EACgM4LDgggQAeggAqgQA2AzAsLTWHAn6CA5yDAKqcAgCKAIcIUTEsLTkgMywthgZyiwEaogBNDDEsLTcgUTUsLTEwIDeBAAwINCwtNSAxLC03hgCpowTEgwZvjARphAYU7AHOAjEwOJABz4cAmwEtNYIAmgAwgQCXADSEAJUFI2ZhY2MxhQB1lQDwgwFMlQBRADGHBgeKA3uSAFCDB1SFAZwBLTGBCNSCCNoBOSyBBL2BAAUDMSBMNYIABQMzIEwzggAFBTEgTC0xLIgI96IAxYMGzIwBtYQGHu0BtQE0MpcBtQJyPSKBBWSCAIgFIzYwYTVmhQDSlQDjgwGohgFYBjguNSwwIFGBA0mCAAyHABSDABOEAGWLAO2SAGKDAUWFAGIKMCwtOC41IFEtNCyBBBOGALSoAE+OBfIDMzAuNKoF8rgMTgAzxQXzCUthw6cgYWTEsW2YBe8DMzYuN9ECbJgAbAExLoYK/IMBjooAMoUEwIUAM9cAnwMxMDYugwnLhQBvnwCiAjkuN60ANYQD4oUAM9gA1wMzOC42iwBvrwCinwAzATUuogHhBC9zdmc+"},"5":{"yonerge":"Gideceğin yeri ve yolunu çiz.","beceri":"plan · kod","veli_notu_ve_cevap":"Kodu siz yüksek sesle okuyun, o bir oyuncağı halıda kare kare yürütsün. Plan tutmazsa birlikte düzeltin.","steps":[{"type":"*","count":2,"make":false,"walls":0,"hint":"Gideceğin yeri ve yolunu çiz."},{"type":"+","count":4,"make":false,"walls":0,"hint":"Yolunu oklarla anlat."}],"art":"Xzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzIiB5PSIyIiB3aWR0aD0iNDAiIGhlaWdodIIADCNyeD0iNy4yIiBmaWxsPSIjZmZmIiBzdHJva2U9IiM5NGEzYjiEABEALYMARAIwLjWFABMZZGFzaGFycmF5PSIxLjEgMC43NyIvPjx0ZXiBAH8AMoIAgB44IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiAgZm9udC13gwCQAzgwMCKCABIIc2l6ZT0iMi44hQCYGjQ3NTU2OSI+R2lkZWNlxJ9pIHllcjwvdGV4dIYA7QE0N4EAbvUA7gA2ggCAxgDuElRhxZ/EsXlhY2HEn8SxIMWfZXmMAPQBOTGBAHSGAPQBNzibAPQCNWYziQD3BWM0YjVmZIQAEYkA94cA3AIxMzCBAGmyAN0AM4UAfww2ZDI4ZDkiPktvZHVthADNDGcgdHJhbnNmb3JtPSKBAAsKbGF0ZSg5NiwxNCmEAs6DAJkBMTSGAOAEMTcuOTKCAOMDMi4yNIUAZaIB2AE0OYUAFIkB2Qs0IDAuOTgiLz48L2eVAJwCMTE0/wCdlACdATMy/wCdlACdATUw/wCdjALYAzM4LjWxAtsCMi42hQChgwCTDj5lbiDDp29rIDQga2FydIQC5gQvc3ZnPg=="},"6":{"yonerge":"Evde bir hedef düşün. Oklarını sırala ve ailenle dene.","beceri":"döngü · aile görevi","veli_notu_ve_cevap":"Örnek: 3 kez İLERİ (yukarı) + 2 kez SAĞ → mutfak kapısı. Siz robot olun; o komut versin, sonra yıldız versin.","steps":[{"type":"+","count":5,"make":false,"walls":0,"hint":"Evde bir hedef düşün. Oklarını sırala ve ailenle dene."}],"art":"fzxzdmcgdmlld0JveD0iLTEgLTEgMTc0IDQ2IiBjbGFzcz0ic2hlZXQiIGFyaWEtaGlkZGVuPSJ0cnVlIj48cmVjdCB4PSIzIiB5PSIyIiB3aWR0aD0iMzAiIGhlaWdodD0iNDAiIHJ4PSI1LjQiIGZpbGw9IiNmZmYiIHN0cm9rCWU9IiM5NGEzYjiEABEALYMARAIwLjWFABMZZGFzaGFycmF5PSIxLjEgMC43NyIvPjx0ZXiBAH8BMTiBAIAeOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgIGZvbnQtd4MAkAM4MDAiggASCHNpemU9IjIuOIUAmBk0NzU1NjkiPkJhxZ9sYW5nxLHDpzwvdGV4dIcA7AA2gQBt9QDtATUxgQCAxgDtBEhlZGVmhADmhABmgwFTADKUAGcZZG9taW5hbnQtYmFzZWxpbmU9ImNlbnRyYWyEAIOCAHEHMTAiPvCfp42EAGCEAUYBNjmCAGCFAUYBNzKOAUYCNy4yhQCuA2VmZjaKAUkEM2M1ZmSEABGJAUmHAS4CMTA1gQBplADIggCsoAEvHTFlM2E4YSI+S29kICh0ZWtyYXIgYmxvxJ91eWxhKYQA4IQAeAE3N4EAdwMxOS41sQB6ADOFAHiEAacBMS6EAGSEAUQBODKCAGSGAUUANYcBRQExMoIBRYYBQwRmZmY3ZYUBMgg9IiNlYTU4MGOEABGEAUMALoECb5YAZQExNJgAZYMAVIgAQgEzLoICTQExNIUARAA2hgBDgQMrBHJ4PSIxhQBEAmZmZogC8gA5ggRfATE5sQFKAjIuNYkAWQM+a2V6hAFKDGcgdHJhbnNmb3JtPSKBAAsLbGF0ZSgxMDYsMTMphAThgwC0ADGHA+gAMYMCogIxLjaJAF2DAUuXA+gAM5ID6QEgMIIBdwEvZ4YA+IMCRAEzNLEA+I4CQgAylAJCAzI2LjWFAZvWAkSJAGe1AkYBMjiHAEawAkgBMzOzA5SzAkoDMjcuNfUCTIEAdQV4PSIxNDSBAP2GA8cBMjWGAIOEBXEANIgA4gQwZmRmNIQAYQc9IiM4NmVmYY0B6o0FcQA1gQHmwgVzDTU4MDNkIj5EZW5lZGlrhAFshQDUgwcLADGGAhABMTGGANUBMTGCANUCMS45hgBTogFZkQFYCTAuOCAwLjU2Ii+WAe9PNDksMzYpIHNjYWxlKDAuMzIpIj48cGF0aCBkPSJNMCwtOS41IEwyLjgsLTMgTDkuNSwtMi44IEw0LjMsMS42IEw2LDguNSBMMCw0LjYgTC2DAA8ALYUAIAAthgA0AC2CAEcAWpMA3AUwZjE3MmGEABGEANwCMS4xhQATDmxpbmVqb2luPSJyb3VuZIQCM5QA3AM1Ni42/wDe0wDeAzY0LjL/AN67AN4EL3N2Zz4="}}}],"tabs":[["Görev Kartım","Kart"],["Taşı","Taşı"],["Yol","Yol"],["İsim","İsim"],["Görev Planım","Plan"]]}</script>
+<script>
+'use strict';
+(()=>{
+
+const $=(q,root=document)=>root.querySelector(q), all=(q,root=document)=>[...root.querySelectorAll(q)];
+const data=JSON.parse($('#lesson-data').textContent), ages=[3,4,5,6], color=['#0d9488','#db2777','#7c3aed','#1e3a8a'],tint=['#ddf7f1','#fce7f2','#efe9ff','#e6edfc'],deep=['#086b65','#a11a59','#6030b7','#152e6b'];
+const icon=(n)=>`<svg aria-hidden="true"><use href="#${n}" width="100%" height="100%"/></svg>`;
+const source=data.sayfalar,navLabels=data.tabs;let age=3,page=2,sec,board,title,task,won=false,epoch=0,popTimer,resizeWork,dragCancel,utter;
+const voice=typeof window.speechSynthesis!=='undefined'&&typeof window.SpeechSynthesisUtterance==='function';
+function stopVoice(){
+ if(voice){try{window.speechSynthesis.cancel()}catch(_){}}utter=null;
+ all('.talking').forEach(e=>e.classList.remove('talking'));
+}
+function speak(btn){
+ const was=btn.classList.contains('talking');
+ stopVoice();
+ if(was)return;
+ try{
+  const txt=$('.ask p',sec).textContent;
+  const u=new SpeechSynthesisUtterance(txt);u.lang='tr-TR';u.rate=0.9;
+  const list=speechSynthesis.getVoices().filter(v=>/^tr\b/i.test(v.lang));
+  const local=list.find(v=>v.localService);if(local)u.voice=local;
+  u.onend=u.onerror=()=>{if(utter===u){btn.classList.remove('talking');utter=null}};
+  utter=u;btn.classList.add('talking');speechSynthesis.speak(u);
+ }catch(_){btn.hidden=true}
+}
+function say(s){
+ $('#announce').textContent=s;
+ $('.result',sec).textContent=s;
+}
+function popup(t,good=false){
+ const e=$('#pop');e.textContent=t;e.className=good?'good':'';e.hidden=false;
+ $('#announce').textContent=t;clearTimeout(popTimer);
+ popTimer=setTimeout(()=>e.hidden=true,good?1700:1850);
+}
+function again(hint=''){if(!won)popup('🌱 Bir daha deneyelim'+(hint?'. '+hint:'.'))}
+function note(s){$('#pop').hidden=true;say(s)}
+function win(s=''){
+ if(won)return;
+ won=true;say(s);popup('🎉 Harika!',true);
+ const next=$('.next',sec);next.hidden=false;
+ for(let i=0;i<23;i++){
+  const f=document.createElement('i');f.className='spark';
+  f.style.cssText=`left:${12+76*Math.random()}%;top:${22+39*Math.random()}%;--x:${Math.random()*150-75}px;--y:${90+230*Math.random()}px;background:${['#f8b51d','#36cfbb','#6a6dea','#ea6ca2','#70baff'][i%5]};animation-delay:${Math.random()*.18}s`;
+  document.body.append(f);setTimeout(()=>f.remove(),1550);
+ }
+}
+function currentPage(){return /^#s[2-6]$/.test(location.hash)?Number(location.hash[2]):2}
+function save(){try{localStorage.setItem('robotik-yas',String(age))}catch(_){}}
+function jump(n,shouldScroll=false){
+ if(location.hash!=='#s'+n){
+  try{history.pushState(null,'','#s'+n)}catch(_){location.hash='s'+n}
+ }
+ if(n!==page)render(n);
+ if(shouldScroll||$('#tabs').getBoundingClientRect().top< -10)$('#tabs').scrollIntoView({block:'start'});
+}
+function init(){
+ let q=Number(new URLSearchParams(location.search).get('yas'));
+ if(ages.includes(q)){age=q;save()}else{try{let a=+localStorage.getItem('robotik-yas');if(ages.includes(a))age=a}catch(_){}}
+ $('#tabs').innerHTML=source.map((d,i)=>`<button id="tab${i+2}" role="tab" aria-controls="s${i+2}" aria-label="${d.baslik}"><span>${d.emoji}</span><b>${navLabels[i][0]}</b><i>${navLabels[i][1]}</i></button>`).join('');
+ all('[role=tab]').forEach((b,i)=>{
+  b.onclick=()=>jump(i+2);
+  b.onkeydown=e=>{
+   let k={ArrowLeft:(i+4)%5,ArrowRight:(i+1)%5,Home:0,End:4}[e.key];
+   if(k!==undefined){e.preventDefault();$('#tab'+(k+2)).focus();jump(k+2)}
+  };
+ });
+ function route(){const n=currentPage();if(n!==page)render(n)}
+ window.addEventListener('hashchange',route);window.addEventListener('popstate',route);
+ window.addEventListener('pagehide',stopVoice);
+ window.addEventListener('resize',()=>requestAnimationFrame(()=>resizeWork?.()));
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>resizeWork?.()).observe($('main'));
+ render(currentPage());
+}
+function render(n=page){
+ epoch++;document.querySelector("#zoom")?.remove();dragCancel?.();dragCancel=null;resizeWork=null;won=false;stopVoice();$('#pop').hidden=true;all('.spark').forEach(e=>e.remove());
+ page=n;sec=$('#s'+n);title=source[n-2];task=title.yas[age];const i=age-3;
+ for(const [k,v] of Object.entries({'--a':color[i],'--light':tint[i]}))document.documentElement.style.setProperty(k,v);
+ all('section').forEach((s,j)=>{
+  let b=$('#tab'+(j+2));b.setAttribute('aria-selected',s===sec);b.tabIndex=s===sec?0:-1;
+  s.hidden=s!==sec;
+  if(s.hidden)s.replaceChildren();
+ });
+ sec.innerHTML=`<div class="head"><h2>${title.baslik}</h2><div class="ages" role="group" aria-label="Yaş seçimi">${ages.map((a,j)=>`<button data-age="${a}" aria-pressed="${age===a}" style="--c:${color[j]};--tint:${tint[j]};--deep:${deep[j]}">${a} yaş</button>`).join('')}</div></div>
+ <div class="ask"><button class="listen" aria-label="🔊 Yönergeyi dinle" ${voice?'':'hidden'}>${icon('audio')}<span>Dinle</span></button><p>${task.yonerge}</p></div>
+ <div class="play"></div>
+ <div class="actions"><button class="reset">🔄 Baştan</button><div class="result"></div><button class="next primary" hidden>${n===6?'İlk etkinlik':'Sonraki'} →</button></div>
+ <details><summary>👨‍👩‍👧 Veliye not ve cevap</summary>
+ <div class="notes"><p class="answer">${task.veli_notu_ve_cevap}</p><p class="skills">${age} yaş · ${task.beceri}</p>
+ ${data.no===7?'<p>Robi sağa veya sola dönerken aynı karede kalır. İleri komutunda yüzünün baktığı yöne bir kare gider. Diğer konularda yönler ekranın kenarlarına göre sabittir.</p>':''}
+ ${task.steps.some(x=>x.type==='*'||x.free)?'<p>Açık uçlu bölümlerde ekrandaki seçimler ve çizim adımları kontrol edilir. Çizimin ne anlattığını çocuğunuzla konuşun. Çizimler sayfadan çıkınca silinir.</p>':''}
+ <p>${keys().map(tag).join(' ')}</p>
+ <p><strong>Bu etkinlikte</strong>${title.aciklama}</p><p><strong>Neden öğreniyoruz?</strong>${data.neden}</p><p><strong>Kazanım</strong>${data.kazanim}</p><p><strong>Evde birlikte</strong>${data.evde}</p><p><strong>Öğrenme zinciri</strong>${data.ogrenme_zinciri}</p></div></details>`;
+ board=$('.play',sec);
+ all('[data-age]',sec).forEach(b=>b.onclick=()=>{
+  if(+b.dataset.age===age)return;
+  age=+b.dataset.age;save();
+  try{
+   const u=new URL(location.href);if(u.searchParams.has('yas')){u.searchParams.set('yas',age);history.replaceState(null,'',u.href)}
+  }catch(_){}
+  render();if($('#tabs').getBoundingClientRect().bottom<0)$('#tabs').scrollIntoView();
+ });
+ $('.reset',sec).onclick=()=>{render();if($('.ask',sec).getBoundingClientRect().bottom<0)sec.scrollIntoView()};
+ $('.listen',sec).onclick=e=>speak(e.currentTarget);
+ $('.next',sec).onclick=()=>jump(n===6?2:n+1,true);
+ begin();
+}
+function bind(q,fn,root=board){all(q,root).forEach((b,i)=>b.onclick=()=>fn(b,i))}
+function pick(el,yes=true){el.classList.toggle('picked',yes);el.setAttribute('aria-pressed',yes)}
+function mark(el){el.classList.add('done');el.disabled=true;el.classList.remove('picked')}
+function pips(k,len){return `<div class="pips" aria-hidden="true">${Array.from({length:len},(_,i)=>`<span class="${i<=k?'lit':''}"></span>`).join('')}</div>`}
+function point(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function localPoint(root,node){const r=root.getBoundingClientRect(),p=point(node);return [p[0]-r.left-root.clientLeft,p[1]-r.top-root.clientTop]}
+function curve(a,b){const x=(a[0]+b[0])/2;return `M${a} C${x},${a[1]} ${x},${b[1]} ${b}`}
+function pathLine(d,c,guided=false,width=7){
+ return `<path d="${d}" fill="none" stroke="white" stroke-linecap="round" stroke-width="${width+5}"/><path d="${d}" fill="none" stroke="${c}" stroke-linecap="round" stroke-width="${width}" ${guided?'stroke-dasharray="7 12" opacity=".72"':''}/>`;
+}
+function draggable(el,drop,move,onStart){
+ el.style.touchAction='none';let suppress=false;
+ el.addEventListener('click',e=>{if(suppress&&e.detail){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);
+ el.addEventListener('pointerdown',e=>{
+  if(e.button!==0||e.isPrimary===false||el.disabled||won)return;
+  suppress=false;dragCancel?.();
+  const x=e.clientX,y=e.clientY,id=e.pointerId;let moved=false,ghost=null;
+  function cleanup(){
+   el.removeEventListener('pointermove',motion);el.removeEventListener('pointerup',end);el.removeEventListener('pointercancel',cancel);el.removeEventListener('lostpointercapture',cancel);
+   ghost?.remove();dragCancel=null;
+   if(el.hasPointerCapture(id))el.releasePointerCapture(id);
+  }
+  function motion(v){
+   if(v.pointerId!==id)return;
+   if(!moved&&Math.hypot(v.clientX-x,v.clientY-y)<6)return;
+   if(!moved){
+    moved=true;suppress=true;onStart?.();
+    if(!move&&$('.pic',el)){ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=$('.pic',el).outerHTML;document.body.append(ghost)}
+   }
+   if(ghost){ghost.style.left=v.clientX+'px';ghost.style.top=v.clientY+'px'}
+   move?.(v);
+  }
+  function end(v){if(v.pointerId!==id)return;cleanup();if(moved)drop(document.elementFromPoint(v.clientX,v.clientY),v)}
+  function cancel(){cleanup();if(moved)resizeWork?.()}
+  dragCancel=cancel;
+  el.setPointerCapture(id);el.addEventListener('pointermove',motion);el.addEventListener('pointerup',end);el.addEventListener('pointercancel',cancel);el.addEventListener('lostpointercapture',cancel);
+ });
+}
+
+
+const directions={I:['↑','İLERİ (yukarı)','#16a34a'],G:['↓','GERİ (aşağı)','#dc2626'],S:['→','SAĞ','#2563eb'],L:['←','SOL','#facc15'],T:['▶','BAŞLAT','#f97316']};
+const hues={I:'Yeşil',G:'Kırmızı',L:'Sarı',S:'Mavi',T:'Turuncu',W:'Beyaz',K:'Kahverengi',P:'Mor'};
+const keys=()=>data.komutlar_yasa_gore[age].filter(x=>x!=='B');
+const paint=k=>directions[k]?.[2]||{K:'#a25b36',P:'#874cdb',W:'#ffffff'}[k];
+const tag=k=>directions[k]?`<span class="chip" style="--h:${paint(k)}"><b>${directions[k][0]}</b> ${directions[k][1]}</span>`:show(k);
+const show=v=>{
+ let k=String(v).replaceAll('_',' ');
+ if(k==='Pofi'||k==='Robi'||k==='🤖')return `<span class="pic">${icon(k==='Pofi'?'pofi':'robi')}</span>`;
+ if(k==='Sarı üçgen')return '<span class="coloredShape" style="color:#facc15">▲</span>';
+ if(k==='▲'||k==='🔶')return k==='▲'?'<span class="coloredShape" style="color:#16a34a">▲</span>':'<span class="coloredShape" style="color:#eeb700">◆</span>';
+ if(directions[k])return tag(k);
+ return `<span class="${/^(?:\p{Extended_Pictographic}|\uFE0F|\u200D)+$/u.test(k)?'emoji':''}">${k}</span>`
+};
+const btn=(k,cls='',v=show(k))=>`<button type="button" class="${cls}" data-v="${k}">${v}</button>`;
+function unpack(encoded){
+ const s=atob(encoded),out=[];let i=0;
+ while(i<s.length){
+  let b=s.charCodeAt(i++);
+  if(b<128){for(let j=0;j<=b;j++)out.push(s.charCodeAt(i++))}
+  else {const back=s.charCodeAt(i++)*256+s.charCodeAt(i++);for(let j=0;j<b-124;j++)out.push(out[out.length-back])}
+ }
+ return new TextDecoder().decode(new Uint8Array(out));
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function later(f,ms){const stamp=epoch,n=phase;setTimeout(()=>{if(epoch===stamp&&n===phase)f()},ms)}
+const slow=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let z,zone,phase,locked,art,tid,paper;
+const sel=q=>$(q,zone),els=q=>all(q,zone);
+function currentTip(t){$('.ask p',sec).textContent=t;stopVoice()}
+function fail(s){again(s||'Resme bir daha bak.')}
+function okay(line=''){
+ if(locked||won)return;
+ locked=true;note('');
+ if(phase+1===task.steps.length){
+  win(line||'Görevi tamamladın!');
+  $('.tracker',board).innerHTML=task.steps.map(()=>'<i class="on"></i>').join('');
+  return;
+ }
+ popup(line||'✨ Çok güzel!',true);
+ later(()=>{phase++;stage();if($('.ask',sec).getBoundingClientRect().top<0)sec.scrollIntoView({block:'start'})},690);
+}
+function begin(){
+ phase=0;tid=data.no*100+page*10+age;
+ art=unpack(task.art);
+ board.innerHTML=`<div class="tracker"></div><div class="sample"><div class="diagram">${art}</div><button class="enlarge" aria-label="Resmi büyüt"><svg viewBox="0 0 32 32" width="26" height="26"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="3"/><path d="M21 21L29 29M7 13H19M13 7V19" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg></button></div><div class="zone"></div>`;
+ zone=$('.zone',board);
+ $('.enlarge',board).onclick=()=>{
+  let box=document.createElement('dialog');box.id='zoom';
+  box.innerHTML=`<div class="zoomhead"><strong>${title.baslik}</strong><button>Kapat</button></div><div class="scroller">${$('.diagram',board).innerHTML}</div><p>Resmi yana kaydırabilirsin.</p>`;
+  document.body.append(box);if(box.showModal)box.showModal();else box.open=true;
+  $('button',box).onclick=()=>box.remove();box.oncancel=()=>box.remove();
+ };
+ stage();
+}
+function stage(){
+ $('.sample',board).hidden=false;
+ locked=false;z=task.steps[phase];note('');zone.innerHTML='';zone.dataset.type=z.type;
+ $('.tracker',board).innerHTML=task.steps.length===1?'':task.steps.map((_,i)=>`<i class="${i<=phase?'on':''}"></i>`).join('');
+ let inst=task.yonerge.replace(/(Makası bir büyük kullansın\. |[Kk]artları kesin,? ?|[Bb]üyüğün kessin\.? ?)/g,'').replace(/(yuvarlak içine al|yuvarla\b|işaretle|seçip yapıştır|kesip yapıştır)/gi,'seç').replaceAll('X koy','işaret koy').replaceAll('X yap','seç').replaceAll('✗','olmaz');
+ if(z.hint)inst=z.hint;
+ if(!z.hint&&phase>0)inst=task.yonerge;
+ if(!z.hint&&z.type==='choose'&&z.count>1&&!z.free&&!z.multi&&z.answer.every(k=>/^\d+$/.test(k))&&/yaz|sırala|eşle/.test(inst))inst+=' Sayıları sırayla seç.';
+ currentTip(inst);
+ const run={choose:choose,'!':colorGame,'−':pairs,'*':sketch,'?':estimate,'=':routeGame,'@':routeGame,'+':routeGame,'^':repeatGame,'#':spin}[z.type];
+ run();
+}
+function guide(text){zone.insertAdjacentHTML('afterbegin',`<p class="guide">${text}</p>`)}
+function slots(total,saved=[]){
+ return `<div class="slots">${Array.from({length:total},(_,i)=>`<div class="token ${i<saved.length?'complete':i===saved.length?'here':''}">${i<saved.length?show(saved[i]):i+1}</div>`).join('')}</div>`;
+}
+function enableDrag(selector,onpick,dest='.slots'){
+ els(selector).forEach(b=>{
+  b.onclick=()=>onpick(b);
+  draggable(b,t=>{if(t?.closest(dest))onpick(b)});
+ });
+}
+function choose(){
+ const values=[],many=z.count>1;
+ let arr=z.options;
+ if(arr.every(k=>/^\d+$/.test(k)))arr=arr.slice().sort((a,b)=>a-b);
+ else if(!z.free&&!arr.includes('Sol')&&!arr.includes('Üst')&&!arr.includes('Soldaki')&&!arr.includes('Sağdaki'))arr=shuffle(arr);
+ zone.innerHTML=(many?'<div class="pocket">'+slots(z.count)+'</div>':'')+`<div class="answers">${arr.map(k=>btn(k,'tokenButton')).join('')}</div>`;
+ guide(z.free?(many?'Her kutu için kendi seçimini yap.':'İstediğin kartı seç.'):z.multi?'Uygun olanların hepsine dokun.':many?'Yanıtları sırayla seç.':'Yanıtını seç.');
+ function add(b){
+  if(won||locked||b.disabled)return;
+  const v=b.dataset.v;
+  if(!z.free&&!(z.multi?z.answer.includes(v)&&!values.includes(v):v===z.answer[values.length]))return fail();
+  values.push(v);note('');
+  if(many)sel('.pocket').innerHTML=slots(z.count,values);
+  if(z.multi||!many){mark(b);b.classList.add('right')}
+  else {b.classList.add('bounce');later(()=>b.classList.remove('bounce'),300)}
+  if(values.length===z.count)okay(z.free?'Seçimlerini birlikte anlatın.':'Buldun!');
+ }
+ if(many)enableDrag('.answers button',add);else bind('.answers button',add);
+}
+function colors(cs){
+ return `<div class="swatches">${cs.map(c=>btn(c,'swatch',`<span class="dot" style="background:${paint(c)}"></span>${hues[c]}`)).join('')}</div>`;
+}
+function picker(cb){
+ const bs=els('.swatch');
+ bs.forEach(b=>b.onclick=()=>{if(locked)return;bs.forEach(v=>pick(v,v===b));cb(b.dataset.v)});
+ bs[0].click();
+}
+function colorGame(){
+ let active,remaining=z.colors.length;
+ const cs=[...new Set(z.colors.map(c=>c[0]))];if(cs.length===1)cs.push(cs[0]==='S'?'L':'S');
+ zone.innerHTML=colors(cs)+`<div class="answers">${z.colors.map(([c,label],i)=>btn(i,'patch',`<span>${show(label)}${({'↑':' İLERİ (yukarı)','↓':' GERİ (aşağı)','→':' SAĞ','←':' SOL','▶':' BAŞLAT'})[label]||''}</span>`)).join('')}</div>`;
+ if(tid===235||tid===1634){
+  const area=sel('.answers'),buttons=els('.patch');
+  area.classList.add('mirror');area.style.setProperty('--columns',tid===235?3:2);
+  area.replaceChildren();
+  for(let j=1;j<=(tid===235?12:4);j++){
+   let i=z.colors.findIndex(t=>+t[1]===j);
+   if(i<0){let item=document.createElement('span');item.textContent=j;item.className='blank';if(tid===1634&&j===1)item.style.background='#2563eb',item.style.color='white';area.append(item)}
+   else area.append(buttons[i]);
+  }
+ }
+ guide('Renge, sonra boyayacağın yere dokun.');
+ picker(c=>active=c);
+ bind('.patch',(b,i)=>{
+  if(locked||b.disabled)return;
+  if(z.colors[i][0]!==active)return fail('Başka bir renk dene.');
+  note('');applyPaint(i,active);b.style.background=paint(active);b.style.color=['G','S','P'].includes(active)?'white':'#13294b';mark(b);
+  if(!--remaining)okay('Renkler tamam!');
+ });
+}
+function pairs(){
+ const data=z.pairs;
+ const right=shuffle(data.map((_,i)=>i));
+ if(right.every((v,i)=>v===i))right.reverse(),right.push(right.shift());
+ if(right.length===2&&right[0]===0)right.reverse();
+ let first=null,total=0;
+ zone.innerHTML=`<div class="pairs"><div>${data.map(([l],i)=>btn(i,'pairbtn left',show(l))).join('')}</div><div>${right.map(i=>btn(i,'pairbtn target',show(data[i][1]))).join('')}</div><svg class="wires" aria-hidden="true"></svg></div>`;
+ guide('Eşleri birbirine sürükle ya da iki karta dokun.');
+ const parent=sel('.pairs'),lines=sel('.wires');
+ let links=[];
+ function draw(e,b){
+  lines.innerHTML=links.map(([x,y,c])=>pathLine(curve(localPoint(parent,x),localPoint(parent,y)),c,false,5)).join('');
+  if(e){let r=parent.getBoundingClientRect();lines.innerHTML+=pathLine(curve(localPoint(parent,b),[e.clientX-r.left,e.clientY-r.top]),'#656ed7',false,5)}
+ }
+ resizeWork=()=>draw();
+ function pair(x,y){
+  if(locked||!y||x.disabled||y.disabled)return;
+  if(first){pick(first,false);first=null}
+  if(x===y)return;
+  if(x.classList.contains('left')===y.classList.contains('left')||x.dataset.v!==y.dataset.v)return fail('Eşini bulalım.');
+  note('');mark(x);mark(y);links.push([x,y,['#089685','#d55d98','#5961cc','#ed9435','#408cc7'][total%5]]);draw();
+  if(++total===data.length)okay('Bütün eşler yan yana!');
+ }
+ els('.pairbtn').forEach(b=>{
+  b.onclick=()=>{if(locked)return;if(!first){first=b;pick(first);note('')}else pair(first,b)};
+  draggable(b,t=>{draw();pair(b,t?.closest('.pairbtn'))},e=>draw(e,b));
+ });
+}
+function estimate(){
+ let i=0,guess=null,check=false;
+ const nums=z.numbers;
+ function next(){
+  const options=check?['Çok','Az','Eşit']:Array.from({length:Math.max(...nums)+1},(_,j)=>j+1);
+  zone.innerHTML=`<div class="answers">${options.map(k=>btn(k,'tokenButton')).join('')}</div>`;
+  guide((nums.length>1?`${i+1}. resim · `:'')+(check?`Tahminin (${guess}) saydığından (${nums[i]}) çok mu, az mı, eşit mi?`:guess===null?'Önce tahmin et.':'Şimdi say. Kaç tane var?'));
+  bind('.answers button',b=>{
+   if(locked)return;
+   let v=b.dataset.v;
+   if(guess===null){guess=+v;next();return}
+   if(check?v!==(guess===nums[i]?'Eşit':guess>nums[i]?'Çok':'Az'):+v!==nums[i])return fail('Bir daha sayalım.');
+   note('');if(tid===545&&!check){check=true;next();return}
+   i++;guess=null;check=false;if(i===nums.length){mark(b);okay('Tahminini sayarak kontrol ettin.')}else next();
+  });
+ }
+ next();
+}
+function sketch(){
+ let ink='I',tool='pen',drawing=null,pid=null,last=[],history=[];
+ const target=z.count;
+ zone.innerHTML=colors(['I','S','G','L','P','K'])+`<div class="line tools"><button data-tool="pen">✏️ Çiz</button><button data-tool="fill">🎨 Boya</button><button data-tool="stamp">⭐ Damga</button></div>
+ <div class="pad">${art}</div><button class="fit">Resmi küçült</button><div class="line"><button class="stepback">↶ Geri al</button><button class="checkInk primary">Bitti</button></div>`;
+ guide('Çiz, boya ya da yıldız koy. Resmini bitirince “Bitti”ye dokun.');
+ const pad=sel('.pad'),canvas=sel('.pad svg');
+ $('.sample',board).hidden=true;
+ canvas.setAttribute('viewBox','-2 -9 176 62');canvas.classList.add('paper');
+ const pos=e=>{let p=canvas.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let q=p.matrixTransform(canvas.getScreenCTM().inverse());return [Math.round(q.x*10)/10,Math.round(q.y*10)/10]};
+ sel('.fit').onclick=e=>{const small=pad.classList.toggle('mini');e.currentTarget.textContent=small?'Resmi büyüt':'Resmi küçült'};
+ picker(v=>ink=v);
+ bind('[data-tool]',b=>{tool=b.dataset.tool;els('[data-tool]').forEach(t=>pick(t,t===b))});sel('[data-tool]').click();
+ function save(el){history.push(()=>el.remove())}
+ canvas.onpointerdown=e=>{
+  if(locked||pid!==null||e.button!==0)return;
+  const p=pos(e);e.preventDefault();canvas.setPointerCapture(e.pointerId);pid=e.pointerId;note('');
+  if(tool==='fill'&&e.target!==canvas&&e.target.matches('rect,circle,path,ellipse,polygon')&&e.target.getAttribute('fill')!=='none'){
+   const item=e.target,prev=item.getAttribute('fill');
+   if(prev!==paint(ink)){history.push(()=>prev===null?item.removeAttribute('fill'):item.setAttribute('fill',prev));item.setAttribute('fill',paint(ink))}
+   return
+  }
+  if(tool==='stamp'){canvas.insertAdjacentHTML('beforeend',`<use href="#star" transform="translate(${p.join(' ')}) scale(.35)" stroke="#fff" stroke-width="2" fill="${paint(ink)}"/>`);save(canvas.lastElementChild);return}
+  canvas.insertAdjacentHTML('beforeend',`<path stroke="${paint(ink)}" d="M${p}l.01 .01" stroke-linejoin="round" stroke-width="1.65" stroke-linecap="round" fill="none"/>`);
+  drawing=canvas.lastElementChild;last=p;save(drawing)
+ };
+ canvas.onpointermove=e=>{
+  if(pid!==e.pointerId||!drawing)return;const p=pos(e);if(Math.hypot(p[0]-last[0],p[1]-last[1])<.3)return;
+  last=p;drawing.setAttribute('d',drawing.getAttribute('d')+'L'+p)
+ };
+ canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{if(e.pointerId===pid){pid=null;drawing=null}};
+ sel('.stepback').onclick=()=>{if(!locked)history.pop()?.()};
+ sel('.checkInk').onclick=()=>{
+  const length=all('path[stroke-width="1.65"]',canvas).reduce((sum,p)=>sum+p.getTotalLength(),0);
+  if(!history.length||history.length<target&&length<target*6)return fail(`Birkaç ayrıntı daha ekle. En az ${target} iz ya da uzun bir çizgi bırak.`);
+  $('.diagram',board).innerHTML=canvas.outerHTML;okay('Resmini birlikte anlatın.');
+ };
+}
+
+
+function applyPaint(i,c){
+ const pict=$('.diagram svg',board);
+ const fill=(e)=>{if(!e)return;e.style.transition='fill .28s';e.setAttribute('fill',paint(c))};
+ const g=all(':scope >g',pict),rects=all(':scope >rect',pict);
+ const position=({123:[0,1],124:[1,2,4,5],125:[1,3],134:[0,1,2,3,4,5],223:[0,1],224:[0,1,2,3],225:[0,1,2,3,4],226:[0,1,2,3],255:[0,1,2,3,4,5],1944:[4,5,6,7,8,9]})[tid];
+ if(position){
+   let group=g[position[i]];
+   if(group){
+    const a=all('[fill="#fff"],[fill="white"]',group);
+    if([123,125,1944].includes(tid))fill(a[0]);else if(tid>=223&&tid<=255)fill(a.at(-1));else a.forEach(fill);
+    group.style.filter='drop-shadow(0 0 1px '+paint(c)+')';
+   }
+ }
+ if(tid===235){
+  let v=+z.colors[i][1]-1;
+  fill(rects[2*(3*Math.floor(v/3)+2-v%3)+1]);
+ }
+ if(tid===1634){const patches=rects.filter(t=>t.getAttribute('width')==='8.6');if(i===1)patches.forEach((r,j)=>{if(j>=24&&j%2===0)fill(r)})}
+ if(tid===1633)fill(rects[4]);
+ if(tid===1945&&i===0)all('rect[stroke="#0f172a"]',pict).forEach(fill);
+ if(tid===1723)rects.filter(r=>r.getAttribute('width')==='8'&&r.getAttribute('height')==='8'&&(+r.getAttribute('y')>=18)===(i===0)).forEach(fill);
+ const hidden={363:'..I../.III./IIIII/..I..',364:'I.S.SS../I.SSSSS./I.S.SS.I/I......I',365:'...GGG.../...GLG.../...GGG.../..III..../....III../...SSS...',1743:'.G.G./GGGGG/GGGGG/.GGG./..G..',1744:'..I../.III./IIIII/.III./..K../..K..'}[tid];
+ if(hidden){
+  [...hidden.replaceAll('/','')].forEach((l,j)=>{if(l===c)fill(rects[j])});
+  const grid=hidden.split('/'),count=grid[0].length;
+  let reveal=sel('.reveal');
+  if(!reveal){zone.insertAdjacentHTML('beforeend',`<div aria-label="Gizli resim" class="reveal" style="--n:${count}">${'<i></i>'.repeat(count*grid.length)}</div>`);reveal=sel('.reveal')}
+  [...grid.join('')].forEach((l,j)=>{if(l===c)reveal.children[j].style.background=paint(c)});
+  if(els('.patch:disabled').length===z.colors.length-1)$('.diagram',board).innerHTML=reveal.outerHTML;
+ }
+}
+
+
+
+const vector={I:[0,-1],G:[0,1],S:[1,0],L:[-1,0]};
+const same=(a,b)=>String(a)===String(b);
+const agent=()=>`<span class="pic actor">${icon([36,37].includes(data.no)?'pofi':'robi')}</span>`;
+function project(m,code){
+ let p=m.start.slice(),d=0,k=0,steps=[{p,d}],error='';
+ for(const c of code){
+  let direction=c;
+  if(data.no===7){
+   if('SL'.includes(c)){d=(d+(c==='S'?1:3))%4;steps.push({p,d});continue}
+   direction='ISGL'[(d+(c==='G'?2:0))%4];
+  }
+  let [dx,dy]=vector[direction];let next=[p[0]+dx,p[1]+dy];
+  if(next[0]<0||next[1]<0||next[0]>=m.w||next[1]>=m.h){error='Bu kart matın dışına çıkıyor.';break}
+  if(m.walls.some(t=>same(t,next))){error=m.terrain==='water'?'Köprüyü kullanalım.':m.terrain==='night'?'Aydınlık bir kare seç.':'Yolda bir engel var.';break}
+  p=next;
+  if(k<m.via.length&&same(p,m.via[k]))k++;
+  steps.push({p,d});
+ }
+ return {steps,error,last:p,through:k===m.via.length};
+}
+function routeGame(compact=null){
+ const open=z.type==='+',design=open&&z.make,turn=data.no===7,limit=open?z.count:z.code.length;
+ let m=open?{w:5,h:5,start:design?[0,4]:[2,2],end:null,walls:[],icons:{},via:[]}:z.map;
+ if(open&&!design&&data.no===1){m.w=1;m.h=7;m.start=[0,3]}
+ if(open&&!design&&age===3)m.start=[1,3];
+ let planning=design,code=[],busy=false;
+ const dirs=keys();
+ const pane=`<div class="world"><div class="map" style="--w:${m.w};--h:${m.h}"></div></div>`;
+ const startLabel=data.no===37?'⚑ Bayrak':data.no>=9?'▶ BAŞLAT':'▶ Çalıştır';
+ zone.innerHTML=`<div class="route">${pane}<div class="console"><p class="gtitle"></p><div class="sequence"></div><div class="keys">${dirs.map(k=>btn(k,'key',tag(k))).join('')}</div><div class="line ops"><button class="erase">↶ Geri al</button><button class="go primary ${data.no>=9&&data.no!==37?'orange':''}">${startLabel}</button></div></div></div>`;
+ const map=sel('.map'),go=sel('.go'),erase=sel('.erase'),sequence=sel('.sequence'),message=sel('.gtitle');
+ const world=sel('.world');
+ if(design)world.insertAdjacentHTML('beforeend','<button class="redesign">Matı değiştir</button>');
+ if(compact){code=[...compact];sel('.keys').hidden=true;erase.hidden=true}
+ function draw(){
+  let content='';
+  for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){
+   let a=[x,y],end=!m.hiddenEnd&&same(a,m.end),wall=m.walls.some(k=>same(k,a)),j=m.via.findIndex(k=>same(k,a)),start=same(a,m.start);
+   const dark=m.dark?.some(k=>same(a,k)),terrain=m.terrain||'rock';
+   let v=wall?({door:'🔴',water:'🌊',night:'🌑',tree:'🌳',crab:'🦀',closet:'🗄️'}[terrain]||'🪨'):m.icons[a]||(end&&!m.noStar?'⭐':j>=0?'💎':'');
+   if('rail' in m)v=String(x+Number(m.rail));
+   if(tid===366&&start)v='→';
+   const el=planning?'button':'div';
+   content+=`<${el} class="cell ${end?'finish':''} ${dark?'night':wall?terrain:''} ${start?'first':''}" data-xy="${a}" ${planning?`aria-label="Soldan ${x+1}, üstten ${y+1}"`:''}>${start&&tid!==366?'':v}${m.floors?'<small>'+(m.h-y)+'</small>':m.coords?'<small>'+String.fromCharCode(65+x)+(4-y)+'</small>':''}${j>=0&&!m.coords?`<small>${j+1}</small>`:''}</${el}>`;
+  }
+  map.innerHTML=content+`<svg class="trail" viewBox="0 0 ${m.w*100} ${m.h*100}"></svg><div class="bot">${m.animal?show(m.animal):agent()}<i></i></div>`;
+  if(planning)bind('button.cell',b=>{
+   const a=b.dataset.xy.split(',').map(Number);
+   if(same(a,m.start)||same(a,m.end)||m.walls.some(v=>same(a,v)))return fail('Boş bir kare seç.');
+   if(!m.end)m.end=a;else if(m.walls.length<z.walls)m.walls.push(a);
+   if(m.end&&m.walls.length===z.walls){
+    if(!possible()){fail('Bu hedefe ulaşan kısa bir yol bulalım.');m.walls=[];m.end=null}
+    else planning=false;
+   }
+   draw();refresh();
+  });
+  home();
+ }
+ function possible(){
+  let todo=[[m.start,0]],seen=new Set();
+  while(todo.length){
+   let [cur,n]=todo.shift();if(same(cur,m.end))return true;if(n===limit||seen.has(String(cur)))continue;seen.add(String(cur));
+   for(let k of dirs){let r=project({...m,start:cur},k);if(!r.error)todo.push([r.last,n+1])}
+  }return false
+ }
+ function position(step,past){
+  const [x,y]=step.p,b=sel('.bot');
+  b.style.left=(100*x/m.w)+'%';b.style.top=(100*y/m.h)+'%';b.style.transform='rotate('+step.d*90+'deg)';
+  const trace=sel('.trail');
+  if(m.confetti){
+   els('.cell').forEach(t=>{let j=past.findIndex(k=>String(k.p)===t.dataset.xy);t.style.background=j>0?paint(code[j-1]):''});
+  }
+  if(m.ink||m.dark||tid===3526||tid===3525||tid===336){
+   const visited=new Set(past.map(t=>String(t.p)));
+   els('.cell').forEach(t=>{const seen=visited.has(t.dataset.xy);t.classList.toggle('touched',seen&&!!m.ink);t.classList.toggle('litup',seen&&(t.classList.contains('night')||t.textContent.includes('💨')||t.textContent.includes('🪙')))});
+   b.classList.toggle('beaming',!!m.dark?.some(t=>same(t,step.p)))
+  }
+  trace.innerHTML=past.length<2?'':`<polyline points="${past.map(v=>v.p.map(q=>q*100+50).join(',')).join(' ')}" fill="none" stroke="#0d9488" opacity=".72" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+ }
+ function home(){position({p:m.start,d:0},[])}
+ function refresh(){
+  message.textContent=planning?(!m.end?'Bir kareye dokun, hedefi koy.':`Boş karelere ${z.walls} taş yerleştir.`):open?`En fazla ${limit} kart seç.`:compact?'Kısa kodu dene.':m.via.length?'Numaralı duraklara sırayla uğra.':turn?'Sağ ve sol, yerinde dönüş yapar.':m.debug?'Önce resimdeki kodu dene.':m.distance?'Üç kare uzaktaki bir yere git.':z.type==='='?'Resimdeki yolu kodla.':'Hedefe giden yolu bul.';
+  sequence.innerHTML=slots(limit,code);
+  if(data.no>=9&&data.no!==37)go.setAttribute('aria-label',go.textContent);
+  if([21,22].includes(data.no))sequence.insertAdjacentHTML('afterbegin','<div class="startChip">'+tag('T')+'</div>');
+  els('.key').forEach(b=>b.disabled=locked||planning||busy);
+  go.disabled=busy||planning;erase.disabled=locked||busy||!code.length;
+  if(design)sel('.redesign').disabled=locked||busy;
+ }
+ if(design)sel('.redesign').onclick=()=>{if(!busy&&!locked){m.end=null;m.walls=[];planning=true;code=[];draw();refresh()}};
+ function insert(b){
+  if(busy||locked||planning)return;
+  if(code.length===limit)return fail('Geri alarak bir kartı değiştir.');
+  note('');home();code.push(b.dataset.v);refresh()
+ }
+ enableDrag('.key',insert,'.sequence,.map');
+ erase.onclick=()=>{if(!busy&&!locked){code.pop();note('');home();refresh()}};
+ go.onclick=()=>{
+  if(busy||planning)return;
+  if(!code.length)return fail('Önce bir ok seç.');
+  if(open&&!design&&[1934,1765,2644,2665,1934,3644].includes(tid)&&code.length<limit)return fail(limit+' ok seç.');
+  const r=project(m,code);
+  busy=true;home();refresh();
+  const correctPath=z.type!=='='||code.join('')===z.code;
+  const bends=c=>[...c].filter((v,i)=>i&&v!==c[i-1]).length;
+  const turns=tid===1446?bends(code)===3:tid===1436&&phase===1?bends(code)===2:true;
+  const test=()=>{
+   busy=false;refresh();
+   if(won)return;
+   const err=r.error||(!r.through?'Durakların sırasını kontrol et.':!open&&code.length!==limit?'Kart dizisini tamamla.':m.distance?Math.abs(m.start[0]-r.last[0])+Math.abs(m.start[1]-r.last[1])!==m.distance?'Üç kare uzakta bir yer seç.':'':m.end&&!same(m.end,r.last)?'Son kareye dikkat et.':!correctPath?'Okların sırasını kontrol et.':!turns?'Köşeleri bir daha say.':'');
+   if(err){fail(err);message.textContent=err;return}
+   go.textContent='▶ Yeniden';okay(turn?'Robi yeni yönüne baktı!':data.no===36||data.no===37?'Pofi kodunu uyguladı!':m.debug?'Kodun nerede durduğunu gördün!':'Kodun çalıştı!');refresh();
+  };
+  let i=0;
+  function tick(){
+   if(i>=r.steps.length-1)return later(test,slow()?45:370);
+   const k=els('.sequence .token');k.forEach((v,j)=>v.classList.toggle('now',i===j));
+   i++;position(r.steps[i],r.steps.slice(0,i+1));later(tick,slow()?55:400)
+  }
+  later(tick,slow()?20:230);
+ };
+ if(open)currentTip(z.hint||(design?'Matta hedefi seç.'+(z.walls?` ${z.walls} taş koy.`:'')+' Okları diz ve yolunu dene.':'Kendi oklarını sıraya koy. Yolunu dene.'));
+ if(tid===2834)currentTip('Şehirde üç kare uzakta bir yer seç. Üç kartla oraya git.');
+ draw();refresh();
+}
+function repeatGame(){
+ const groups=z.groups;let cursor=0,counts=[];
+ function step(){
+  const [n,part]=groups[cursor];
+  const values=Array.isArray(part)?part:[...part];
+  const ns=Array.from({length:Math.max(4,+n)},(_,j)=>j+1);
+  zone.innerHTML=`<div class="repeatbox"><b>↻</b>${values.map(tag).join(' ')}<strong>?</strong></div><div class="answers">${ns.map(k=>btn(k,'rep',k+' kez')).join('')}</div>`;
+  guide(`${cursor+1}. parçayı kaç kez yapalım?`);
+  bind('.rep',b=>{
+   if(locked)return;
+   if(+b.dataset.v!==+n)return fail('Aynı parçaları say.');
+   counts.push(+n);note('');cursor++;
+   if(cursor<groups.length)return step();
+   if(z.code){routeGame(z.code);zone.insertAdjacentHTML('afterbegin',`<div class="miniGroups">${groups.map(([n,p])=>`<div class="repeatbox">${n} kez ${[...p].map(tag).join('')}</div>`).join('')}</div>`);return}
+   zone.innerHTML=`<div class="answers">${Array.from({length:+n},()=>values.map(show).join(' ')).join(' ')}</div>`;okay('Tekrar eden parçayı buldun.');
+  });
+ }
+ step()
+}
+function spin(){
+ let d=tid===756&&phase===2?1:0,n=0;
+ const imgs=['🍎','⚽','🐈','🌷'];
+ zone.innerHTML=`<div class="dial">${imgs.map((x,j)=>`<span class="d${j}">${x}</span>`).join('')}<div class="needle">${agent()}<i></i></div></div><div class="answers">${(z.code==='X'?['X']:keys().filter(x=>'SL'.includes(x))).map(c=>btn(c,'spin',c==='X'?'Çevir':tag(c))).join('')}</div>`;
+ const turnsel=sel('.needle');
+ const rotate=()=>{turnsel.style.transform=`rotate(${d*90}deg)`};rotate();
+ const free=tid===755;
+ guide(tid===756?`${imgs[d]} işaretinden ${imgs[[1,3,2,2][phase]]} işaretine dön.`:free?'Dört dönüş seç. Robi hangi resme bakacak?':z.code==='X'?'Çarkı çevir, Robi’nin baktığı resmi söyle.':'Robi’yi sağa döndür.');
+ let prev;
+ bind('.spin',b=>{
+  if(locked)return;
+  let v=b.dataset.v;
+  if(tid===756&&phase===3){if(n&&v!==prev)return fail('Aynı yöne bir daha dön.')}
+  else if(!free&&v!==z.code[n])return fail('Diğer yöne de bak.');
+  prev=v;d+=v==='L'?-1:1;rotate();n++;if(n===z.code.length)okay('Robi şimdi buraya bakıyor. '+imgs[(d+40)%4]);
+ });
+}
+
+
+
+
+init();
+})();
+</script>
+</body>
+</html>
