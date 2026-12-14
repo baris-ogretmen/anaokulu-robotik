@@ -13,6 +13,7 @@
  const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  if(k>=1&&k<=HAFTALAR.length){
   if(L[k]){location.replace(k+'.html'+(s?'#s'+s:''));return}
+  location.replace('../o/'+k+'.html');return;/* Sürüm 19: hazır değilse 'hazırlanıyor' gösterme, haftanın oyununu aç */
   const h=HAFTALAR[k-1],sp=(typeof pdfSayfa==='function'?pdfSayfa(k):[]),sa=s&&sp[s-1]?sp[s-1]:null;
   app.innerHTML=`<div class="kart" style="text-align:center"><div style="font-size:52px">🛠️</div><h2 style="margin:6px 0">${e(h.ad)}</h2>
   ${sa?`<p class="ip" style="margin:0">Kitapçık sayfası: ${e(sa[0]+' '+sa[1])}</p>`:''}
@@ -22,8 +23,7 @@
   return}
  const D={};HAFTALAR.forEach((h,i)=>{(D[h.d]=D[h.d]||[]).push(i+1)});
  const var_=Object.keys(L).length;
- app.innerHTML=`<div class="kart"><h1 style="margin:0">🤖 Anaokulu Robotik Kodlama</h1><p class="ip" style="margin:4px 0 0">Dijital etkinlikler · 3–6 yaş · Barış Öğretmen</p><p>Her konunun kitapçığındaki etkinliklerin dokunmatik ekranda oynanan hâli. Kitapçıktaki karekodu okutunca doğrudan o sayfanın etkinliği açılır.</p><p class="ip">${var_} / ${HAFTALAR.length} konu hazır; her hafta yenileri ekleniyor.</p></div>`+(var_?`<div class="dn" style="color:#16a34a">✅ Hazır etkinlikler</div><div class="izg">${Object.keys(L).map(Number).sort((a,b)=>a-b).map(n=>`<a class="ek var" href="${n}.html"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>▶️ Oyna · 5 etkinlik · 3–6 yaş</small></a>`).join('')}</div><div class="dn" style="color:#64748b;margin-top:22px">Bütün konular</div>`:'')+
- Object.keys(D).map(d=>`<div class="dn" style="color:${DONEM[d][1]}">${d}. dönem · ${e(DONEM[d][0])}</div><div class="izg">${D[d].map(n=>`<a class="ek ${L[n]?'var':''}" href="?k=${n}"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>${L[n]?'✅ hazır':'🛠️ hazırlanıyor'}</small></a>`).join('')}</div>`).join('')+
+ app.innerHTML=`<div class="kart"><h1 style="margin:0">🤖 Anaokulu Robotik Kodlama</h1><p class="ip" style="margin:4px 0 0">Dijital etkinlikler · 3–6 yaş · Barış Öğretmen</p><p>Her konunun kitapçığındaki etkinliklerin dokunmatik ekranda oynanan hâli. Kitapçıktaki karekodu okutunca doğrudan o sayfanın etkinliği açılır.</p></div>`+`<div class="izg" style="margin-top:14px">${Object.keys(L).map(Number).sort((a,b)=>a-b).map(n=>`<a class="ek var" href="${n}.html"><small>Konu ${n}</small><b>${e(HAFTALAR[n-1].ad)}</b><small>▶️ Oyna · 5 etkinlik · 3–6 yaş</small></a>`).join('')}</div>`+
  `<p class="ip" style="text-align:center;margin:20px 0">Barış Öğretmen · baris-ogretmen.github.io/site-1</p>`;
 })();
 </script></body></html>
