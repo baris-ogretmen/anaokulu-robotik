@@ -49,7 +49,7 @@ textarea.f{min-height:170px;font-size:14px}
 <div class="mod" id="mod"><div class="ic" id="modIc"></div></div><div class="toast" id="toast"></div>
 <script src="ortak.js?v=17"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
 <script>
-const SURUM=17;
+const SURUM=20;
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('g');clearTimeout(t._z);t._z=setTimeout(()=>t.classList.remove('g'),2800)}
 const ANAHTAR='anaokulu_yonetim_v1';
@@ -375,7 +375,7 @@ function konuIcerik(n){const ok=S.okul,h=HAFTALAR[n-1],dc=DONEM[h.d],y=yayinda(o
  ${oy?`<p style="margin-bottom:4px"><b>🎮 Oyunlar</b></p><div class="btnsira" style="margin-top:0">${oy}</div>`:''}
  <h3 style="margin:14px 0 6px">📄 Kitapçık · 6 sayfa · her sayfada 3-4-5-6 yaş</h3>
  <div class="onz6">${sp.map((x,i)=>`<a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,i+1)}" alt="" loading="lazy"><span>${i+1}. ${esc(x[0]+' '+x[1])}</span></a>`).join('')}</div>
- <div class="btnsira"><a class="btn g" href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener">📄 Kitapçığı aç</a>${y?'':`<button class="btn y" onclick="modKapat();isledimSor(${n})">✅ İşledim · önizle ve gönder</button>`}</div>
+ <div class="btnsira"><a class="btn g" href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener">📄 Kitapçığı aç</a><a class="btn" style="background:#4f46e5;color:#fff" href="e/${n}.html" target="_blank" rel="noopener">📲 Dijital etkinlik</a>${y?'':`<button class="btn y" onclick="modKapat();isledimSor(${n})">✅ İşledim · önizle ve gönder</button>`}</div>
  ${veliSekme('vIc',[ok].concat(R.filter(k=>k!==ok)),n,y?'Velilerin gördüğü ekran':'Bu hafta gönderirsem veliler ne görür?')}
  <div class="btnsira"><button class="btn g" onclick="modKapat()">Kapat</button></div>`);try{$('#modIc').scrollTop=0}catch(e){}}
 const _cPlan=cPlan;
