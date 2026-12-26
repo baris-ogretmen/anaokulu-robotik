@@ -190,6 +190,7 @@
 
   /* ---------- Sürüm 6: bildirim kartı (baris-kasa) ---------- */
   function bildirimKart() {
+    if (/[?&]onizle=1/.test(location.search)) return; /* Sürüm 21: önizleme cihaz kaydı yapmaz */
     var K = w.KASA; if (!K || !durum || !durum.ok || d.getElementById('ar-bil')) return;
     var st = K.durum(), rol = w.AR_ROL || 'veli', kap = d.querySelector('#app .w'); if (!kap) return;
     if (st === 'acik') { K.tazele(durum.ok, rol); if (ls('ar_bil_kucuk')) return; }

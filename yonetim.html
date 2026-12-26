@@ -47,9 +47,9 @@ textarea.f{min-height:170px;font-size:14px}
 </style></head><body>
 <div id="app"></div>
 <div class="mod" id="mod"><div class="ic" id="modIc"></div></div><div class="toast" id="toast"></div>
-<script src="ortak.js?v=17"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=8"></script>
+<script src="ortak.js?v=21"></script><script src="kasa.js?v=10"></script><script src="video-uretici.js?v=21"></script>
 <script>
-const SURUM=20;
+const SURUM=21;
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('g');clearTimeout(t._z);t._z=setTimeout(()=>t.classList.remove('g'),2800)}
 const ANAHTAR='anaokulu_yonetim_v1';
@@ -323,7 +323,7 @@ function dersPencere(n,yeni){const ok=S.okul,O=tumOkullar()[ok],h=HAFTALAR[n-1],
  modAc(`<h2 style="margin:0 0 2px">${yeni?'👁️ Önizleme':'✏️ Dersi düzenle'}</h2><p class="ip" style="margin-top:0">${esc(O.ad)} · ${esc(h.ad)} · Konu ${n}</p>
  ${!KULLANICI?`<div class="uyari">⚠️ <b>Giriş yapılmadı.</b> Gönderebilmek için önce yönetici hesabıyla giriş yap.</div>`:''}
  ${skartHTML(ok,n)}
- <div class="onz">${[1,2,3].map(i=>`<a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,i)}" alt="" loading="lazy"><span>${esc(pdfSayfa(n)[i-1][1])}</span></a>`).join('')}</div>
+ <div class="onz">${[1,2,3].map(i=>`<a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,i)}" alt="" loading="lazy"><span>${esc(pdfSayfa(n,ok)[i-1][1])}</span></a>`).join('')}</div>
  ${yeni||ts>1e11?`<label class="f">📅 Ne zaman işlendi?</label><input class="f" type="date" id="itarih" value="${ts>1e11?isoGun(new Date(ts)):bugun}" max="${bugun}">`:'<input type="hidden" id="itarih" value="">'}
  <label class="f">💬 Velilere ve müdireye kısa not <span class="ip">(isteğe bağlı)</span></label><textarea class="f" id="dpNot" style="min-height:70px" placeholder="Örn. Bugün çocuklar robotla kare çizdi, çok keyifliydi 🤖">${esc(nt.t||'')}</textarea>
  <label class="f">🔗 Derse bağlantı ekle <span class="ip">(sitemden ya da başka bir link)</span></label>${bagEditor('bgD',S.ekler[ok][n]||[])}
@@ -368,12 +368,12 @@ function veliSekme(id,oklar,n,yazi){const T=tumOkullar();
 function notYaz(ok,n){const T=tumOkullar()[ok],y=(S.yayin[ok]||{})[String(n)];return y?`${T.ad}: bu ders zaten gönderilmiş, veliler bunu görüyor.`:T.ornek?'Örnek Anaokulu: Melisa ya da Tuğçem\'e gönderdiğin her ders burada da görünür.':`${T.ad}: gönderirsen ${dersNo(ok,n)}. ders olarak böyle görünecek.`}
 function veliGoster(id,ok,n,b){const f=$('#'+id);if(f)f.src=veliSrc(ok,n);b.parentNode.querySelectorAll('.vst').forEach(x=>x.classList.toggle('ak',x===b));const nn=$('#'+id+'N');if(nn)nn.textContent=notYaz(ok,n)}
 /* 1) Program satırına dokun → konunun içeriği */
-function konuIcerik(n){const ok=S.okul,h=HAFTALAR[n-1],dc=DONEM[h.d],y=yayinda(ok,n),sp=pdfSayfa(n),R=gercekOkullar().concat([ORNEK_OK]);
+function konuIcerik(n){const ok=S.okul,h=HAFTALAR[n-1],dc=DONEM[h.d],y=yayinda(ok,n),sp=pdfSayfa(n,ok),R=gercekOkullar().concat([ORNEK_OK]);
  const oy=(h.o||[]).filter(k=>OYUNLAR[k]).map(k=>`<a class="kbtn g" href="${esc(oyunLink(k))}" target="_blank" rel="noopener">${OYUNLAR[k][0]} ${esc(OYUNLAR[k][1])}</a>`).join(' ');
  modAc(`<div style="background:linear-gradient(135deg,${dc[1]},#1d4ed8);color:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px"><small style="opacity:.9">Konu ${n} · ${h.d}. dönem: ${esc(dc[0])}</small><h2 style="margin:4px 0 0;color:#fff">${esc(h.ad)}</h2></div>
  ${h.neden?`<p><b>💡 Neden?</b> ${esc(h.neden)}</p>`:''}<p><b>🧩 Derste:</b> ${esc(h.ne)}</p><p><b>🎯 Kazanım:</b> ${esc(h.kaz)}</p><p><b>🏠 Evde 5 dakika:</b> ${esc(h.ev)}</p>
  ${oy?`<p style="margin-bottom:4px"><b>🎮 Oyunlar</b></p><div class="btnsira" style="margin-top:0">${oy}</div>`:''}
- <h3 style="margin:14px 0 6px">📄 Kitapçık · 6 sayfa · her sayfada 3-4-5-6 yaş</h3>
+ <h3 style="margin:14px 0 6px">📄 Kitapçık · ${sp.length} sayfa · her sayfada 3-4-5-6 yaş</h3>
  <div class="onz6">${sp.map((x,i)=>`<a href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener"><img src="${onizLink(ok,n-1,i+1)}" alt="" loading="lazy"><span>${i+1}. ${esc(x[0]+' '+x[1])}</span></a>`).join('')}</div>
  <div class="btnsira"><a class="btn g" href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener">📄 Kitapçığı aç</a><a class="btn" style="background:#4f46e5;color:#fff" href="e/${n}.html" target="_blank" rel="noopener">📲 Dijital etkinlik</a>${y?'':`<button class="btn y" onclick="modKapat();isledimSor(${n})">✅ İşledim · önizle ve gönder</button>`}</div>
  ${veliSekme('vIc',[ok].concat(R.filter(k=>k!==ok)),n,y?'Velilerin gördüğü ekran':'Bu hafta gönderirsem veliler ne görür?')}
@@ -399,4 +399,16 @@ geriAl=async function(n){const ok=S.okul;await _geriAl(n);if((S.yayin[ok]||{})[S
 .tel{width:312px;height:600px;margin:0 auto;border:9px solid #0f172a;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 10px 26px #0f172a33}
 .telic{width:390px;height:750px;transform:scale(.8);transform-origin:0 0}.telic iframe{width:390px;height:750px;border:0;display:block}
 .onz6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.onz6 a{display:block;text-decoration:none;color:inherit;font-size:12px;line-height:1.25}.onz6 img{width:100%;aspect-ratio:210/297;object-fit:cover;border:1px solid #e2e8f0;border-radius:8px;display:block;margin-bottom:3px}
-@media(max-width:380px){.tel{transform:scale(.9);transform-origin:top center;margin-bottom:-60px}}</style></body></html>
+@media(max-width:380px){.tel{transform:scale(.9);transform-origin:top center;margin-bottom:-60px}}</style>
+<script>/* ===== Sürüm 21: 👩 örnek veli · Kodcuk ve Kıvıl ek kitapçığı (kendiliğinden kimseye gitmez) ===== */
+function ornekVeliLink(ok,n){return 'ornek-veli.html?o='+encodeURIComponent(ok)+(n?'&n='+n:'')}
+function ekDuyuru(){const ok=S.okul;duyuruYeni();const t=$('#dzT'),c=$('#dzB');if(!t)return;
+ t.value='İşlediğimiz dersler için yeni bir ek kitapçık hazırladım: 🧩 Kodcuk ve 🦊 Kıvıl sayfaları. Daha önce aldığınız kitapçıklar aynen geçerli; bu, isteyenler için tekrar çalışması.';if(c)c.checked=false;
+ window.BAG_bgY=[{e:'📄',t:'Kodcuk ve Kıvıl ek kitapçığı (PDF)',u:DEPO+ekKitapLink(ok)}];bagCiz('bgY')}
+function s21Kart(){const ok=S.okul,O=tumOkullar()[ok],ek=ekKitapLink(ok),D=(DONUK[ok]||[]).length;
+ return `<div class="kart" id="s21"><h2>👩 Örnek veli</h2><p class="ip" style="margin-top:0">Bildirim, mesaj, ders sayfası ve kitapçık bir velinin telefonunda nasıl görünüyor? Uydurma bir veliyle bakarsın; kimseye bir şey gitmez.</p><div class="btnsira"><a class="btn mor" href="${ornekVeliLink(ok)}">👩 Velinin telefonunu gör</a></div>
+ ${ek?`<h3 style="margin:16px 0 4px">📘 İşlenmiş ${D} ders için ek kitapçık</h3><p class="ip" style="margin:0">Kodcuk ve Kıvıl sayfaları. Eski kitapçıklar aynen duruyor. Bu ek, sen duyurmadan velilere görünmez.</p><div class="btnsira"><a class="btn t" href="${ek}" target="_blank" rel="noopener">📄 Aç</a><button class="btn g" onclick="kopyala('${jsq(DEPO+ek)}','🔗 Ek kitapçık linki kopyalandı')">🔗 Linki kopyala</button><button class="btn g" onclick="ekDuyuru()">📢 Duyuru hazırla</button></div>`:''}</div>`}
+const _ciz21=ciz;ciz=function(){_ciz21();const b=document.querySelector('.bas .sag');if(b&&!document.getElementById('ovUst'))b.insertAdjacentHTML('afterbegin',`<a id="ovUst" href="${ornekVeliLink(S.okul)}" style="background:#ede9fe;color:#5b21b6;border-radius:999px;padding:7px 12px;font-weight:800;font-size:13.5px;text-decoration:none;white-space:nowrap">👩 Örnek veli</a>`)};
+const _cPlan21=cPlan;cPlan=function(){_cPlan21();if(DUZENLE)return;const k=document.querySelector('#ic .kart');if(k)k.insertAdjacentHTML('afterend',s21Kart())};
+const _konuIc21=konuIcerik;konuIcerik=function(n){_konuIc21(n);const b=document.querySelector('#modIc .vs');if(b)b.insertAdjacentHTML('afterend',`<div class="btnsira"><a class="btn mor" href="${ornekVeliLink(S.okul,n)}">👩 Örnek velide adım adım gör</a></div>`)};
+</script></body></html>

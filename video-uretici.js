@@ -11,7 +11,7 @@
       { ik: '🧩', bas: 'Derste ne yaptık?', yazi: h.ne, ses: 'Derste ' + sade(h.ne).replace(/^./, function (c) { return c.toLocaleLowerCase('tr'); }) },
       { ik: '🎯', bas: 'Kazanım', yazi: h.kaz, ses: 'Bu dersin kazanımı şu: ' + sade(h.kaz) },
       { ik: '🏠', bas: 'Evde 5 dakika', yazi: h.ev, ses: 'Evde beş dakika ayırabilirseniz: ' + sade(h.ev) },
-      { ik: '📲', bas: 'Kitapçık ve oyunlar uygulamada', yazi: '6 sayfalık etkinlik kitapçığı · 3, 4, 5 ve 6 yaş', ses: 'Haftanın kitapçığı ve oyunları okulumuzun uygulamasında. Çocuğunuzla birlikte keyifli vakit geçirmenizi dilerim.' }
+      { ik: '📲', bas: 'Kitapçık ve oyunlar uygulamada', yazi: 'Etkinlik kitapçığı · 3, 4, 5 ve 6 yaş', ses: 'Haftanın kitapçığı ve oyunları okulumuzun uygulamasında. Çocuğunuzla birlikte keyifli vakit geçirmenizi dilerim.' }
     ];
   }
   function sar(c, t, x, y, gen, boy, satir, renk, kalin, hiza) {

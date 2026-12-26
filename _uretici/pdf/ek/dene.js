@@ -1,0 +1,3 @@
+let h=0;const {KONULAR}=require('../konular');for(const [ad,K] of [['kivil',require('./kivil')],['kodcuk',require('./kodcuk')]]){
+for(const k of KONULAR){try{const s=K.sayfa(k);s.bantlar.forEach(b=>{const t=`${ad} k${k.no} ${b.yas}y`;const e=[];if(b.yonerge.length>105)e.push('yön '+b.yonerge.length+' '+b.yonerge);if(b.veliNotu.length>165)e.push('veli '+b.veliNotu.length+' '+b.veliNotu);[b.yonerge,b.veliNotu].forEach(x=>{if(/İLERİ/.test(x)&&!/yukarı/.test(x))e.push('ileri: '+x);if(/GERİ/.test(x)&&!/aşağı/.test(x))e.push('geri: '+x)});if(b.beceri.length>30)e.push('bec '+b.beceri);if(e.length){h++;console.log(t,e.join(' | '))}});if(s.alt.length>125)console.log('alt',k.no,s.alt.length,s.alt)}catch(x){h++;console.log(ad,k.no,x.message)}}
+}console.log('sorun',h);

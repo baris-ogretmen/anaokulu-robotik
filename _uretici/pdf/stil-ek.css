@@ -1,0 +1,53 @@
+/* Sürüm 21 · 7.-8. sayfalar WeasyPrint ile üretilir: tek parça (Türkçe harfleri içinde) yazı tipleri */
+@font-face{font-family:'Baloo 2';font-weight:600;src:url(fonts/tam/Baloo2_600SemiBold.ttf)}
+@font-face{font-family:'Baloo 2';font-weight:800;src:url(fonts/tam/Baloo2_800ExtraBold.ttf)}
+@font-face{font-family:'Nunito';font-weight:700;src:url(fonts/tam/Nunito_700Bold.ttf)}
+@font-face{font-family:'Nunito';font-weight:900;src:url(fonts/tam/Nunito_900Black.ttf)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#e2e8f0}
+body{font-family:'Nunito',sans-serif;font-weight:700;color:#0f172a}
+.page{width:210mm;height:297mm;padding:6mm 7mm 5mm;background:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto;break-after:auto}
+@media screen{.page{margin:0 auto 6mm;box-shadow:0 2px 10px #0003}}
+/* başlık */
+.su{display:flex;align-items:center;gap:4mm;height:23mm;padding:0 3mm;border-radius:5mm;background:linear-gradient(110deg,#eff6ff,#fdf4ff 60%,#fff7ed);border:.5mm solid #e2e8f0;flex:none}
+.sl{width:17mm;height:17mm;border-radius:50%;background:#fff;border:.5mm solid #cbd5e1;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.sl img{width:100%;height:100%;object-fit:contain}
+.sb{flex:1;min-width:0}
+.sk{font-size:3mm;color:#475569;letter-spacing:.1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.su h1{margin:0;font-family:'Baloo 2';font-weight:800;font-size:8mm;line-height:1;color:#1e293b}
+.sa{font-size:2.9mm;color:#64748b;margin-top:.6mm}
+.sn{display:flex;align-items:center;gap:2mm;flex:none}
+.snn{font-family:'Baloo 2';font-weight:800;font-size:7mm;color:#1e293b;line-height:1}.snn small{font-size:3.4mm;color:#94a3b8}
+/* bantlar */
+.bantlar{flex:1;display:flex;flex-direction:column;gap:2.2mm;margin-top:2.4mm;min-height:0}
+.bant{flex:1;display:flex;border:.55mm solid var(--y);border-radius:4.5mm;overflow:hidden;min-height:0;background:#fff}
+.by{width:14mm;flex:none;background:var(--y);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm}
+.byy{font-family:'Baloo 2';font-weight:800;font-size:9.5mm;line-height:.9;text-align:center}.byy small{display:block;font-size:3.2mm;font-family:'Nunito';font-weight:900;letter-spacing:.2mm}
+.byi{font-size:2.6mm;letter-spacing:-.2mm;writing-mode:vertical-rl}
+.bi{flex:1;display:flex;flex-direction:column;padding:1.6mm 2.6mm 1.4mm;min-width:0;background:linear-gradient(180deg,var(--ya) 0,#fff 7.5mm)}
+.bon{display:flex;align-items:baseline;gap:2mm;font-size:3.55mm;line-height:1.2;min-height:5mm}
+.bon b{font-weight:900;flex:1}
+.bec{flex:none;font-size:2.5mm;color:var(--y);border:.35mm solid var(--y);border-radius:3mm;padding:.2mm 1.6mm;background:#fff;white-space:nowrap}
+.bic{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.bic>svg{display:block;max-height:100%}
+.vn{font-size:2.55mm;color:#64748b;line-height:1.2;margin-top:.4mm}
+/* alt bilgi */
+.sf{flex:none;display:flex;justify-content:space-between;align-items:center;font-size:2.5mm;color:#64748b;margin-top:2mm;padding:0 1mm}
+.sf .tb i{display:inline-block;width:2.4mm;height:2.4mm;border-radius:.6mm;margin:0 .6mm 0 1.6mm;vertical-align:-.3mm}
+/* Sürüm 21 ekleri */
+.snn{white-space:nowrap;text-align:center}.snn:before{content:'Sayfa';display:block;font-family:'Nunito';font-size:2.6mm;color:#64748b;line-height:1.1}
+.qs{flex:none;margin-top:2mm;border:.4mm solid var(--c);background:var(--bg);color:#1e293b;border-radius:3mm;padding:1.3mm 3mm;font-size:2.9mm;line-height:1.3}
+.ekk .ekh{display:flex;gap:6mm;align-items:center;background:linear-gradient(120deg,#0d9488,#2563eb);color:#fff;border-radius:7mm;padding:6mm 7mm}
+.ekl{width:28mm;height:28mm;border-radius:50%;background:#fff;overflow:hidden;flex:none}.ekl img{width:28mm;height:28mm;object-fit:contain}
+.ekh h1{margin:1mm 0;font-family:'Baloo 2';font-weight:800;font-size:10mm;line-height:1.05}.ekh small{font-size:3.6mm}.ekh p{margin:0;font-size:3.8mm}
+.ek2{display:flex;gap:5mm;margin-top:5mm}.ek2>div{flex:1;border:.5mm solid #e2e8f0;border-radius:5mm;padding:3mm 5mm;text-align:center;background:#f8fafc}
+.ek2 h3{margin:1mm 0;font-family:'Baloo 2';font-weight:800;font-size:5.4mm}.ek2 p{margin:0;font-size:3.4mm;line-height:1.35;color:#334155}
+.ekk h2{font-family:'Baloo 2';font-weight:800;font-size:6mm;margin:5mm 0 2mm}
+.edl{display:flex;flex-direction:column;gap:1.8mm}.ed{display:flex;gap:4mm;align-items:center;border:.45mm solid #cbd5e1;border-radius:3.5mm;padding:1.5mm 4mm}
+.ed b{font-family:'Baloo 2';font-weight:800;font-size:6mm;color:#0d9488;width:8mm;text-align:center;line-height:1}.ed span{font-size:4mm}.ed small{display:block;font-size:3.1mm;color:#64748b}
+.ekn{margin-top:3.4mm;border:.45mm solid var(--c,#fdba74);background:var(--bg,#fff7ed);border-radius:3.5mm;padding:2.4mm 4mm;font-size:3.4mm;line-height:1.4}
+.bon{font-size:3.3mm}
+.su h1{line-height:1.12;font-size:7.4mm}.sk{line-height:1.35}
+.edl{gap:1.4mm}.ed{padding:1mm 4mm}.ed b,.ed span{line-height:1.2}.ed span{white-space:nowrap}.ek2{margin-top:4mm}.ek2 .x{}.ekk h2{margin:4mm 0 1.6mm}.ekn{margin-top:2.6mm;padding:2mm 4mm}.ekk .sf{padding-top:2mm}

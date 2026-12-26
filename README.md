@@ -46,3 +46,11 @@
 
 ## Sürüm 15 (29 Kasım 2026)
 - "🔄 Esnek programımız" notu (ortak.js ESNEKLIK / esneklikHTML): tanıtım sayfası yıllık program altında, müdire paneli sıradaki konular altında, ana sayfa dönem listesi altında. ortak.js ?v=15, sw ar-v16.
+
+## Sürüm 21 (26 Aralık 2026)
+- **Kodcuk ve Kıvıl kitapçıkta:** henüz işlenmemiş derslerin kitapçığı 8 sayfa (7. sayfa Kodcuk · Okumadan Kodla, 8. sayfa Kıvıl · Uçan Adalar; ders ekranında iki oyunun o derse açılan bağlantısı ve "Evde üç durak").
+- **İşlenmiş dersler donuk:** `ortak.js` DONUK ve `_uretici/pdf/ek/donuk.json` listesindeki derslerin PDF'i, önizlemesi ve veli ekranı değişmez, üretici onları asla yazmaz. Bu dersler için ayrı kitapçık: `pdf/{tugcem|melisa|ornek}-ek-kodcuk-kivil.pdf` (Barış duyurmadan velilere görünmez).
+- **Örnek veli:** `ornek-veli.html?o={okul}&n={konu}` — uydurma veliyle bildirim → mesaj → ders sayfası → kitapçık → oyun → soru. Yalnız okur, göndermez. Panelde üstte "👩 Örnek veli" ve Program sekmesindeki kart.
+- Kitapçıktaki kareler `y/?k=N` (Kodcuk) ve `y/?u=N` (Kıvıl) adresine gider; hedef `y/index.html` içinden değişir.
+- Üretim (tarayıcı gerekmez): `node _uretici/pdf/ek/sayfa-uret.js …` → `python3 _uretici/pdf/ek/pdf-uret.py yaz|birlestir …` (WeasyPrint + PyMuPDF; eski 6 sayfa git geçmişinden alınır, commit c0b2489). Denetim: `dene.js`, `en.py`.
+- Önizleme (`onizle=1`) bildirim için cihaz kaydı yapmaz. ortak/okul/uygulama.js ?v=21, sw ar-v22.

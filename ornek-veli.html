@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ÖRNEK VELİ · Robotik ve Kodlama · Barış Öğretmen</title><meta name="robots" content="noindex"><meta name="theme-color" content="#7c3aed"><link rel="icon" href="img/ornek.png">
+<link rel="stylesheet" href="stil.css?v=5">
+<style>
+.ob{background:linear-gradient(120deg,#7c3aed,#4f46e5);color:#fff;border-radius:24px;padding:16px 18px}.ob h1{margin:2px 0 4px;font-size:24px}.ob p{margin:0;font-size:14.5px}
+.et2{display:inline-block;background:#fde68a;color:#78350f;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13px;letter-spacing:.4px}
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sec label{font-weight:800;font-size:14px}.sec select{width:100%;margin-top:4px;font:inherit;font-weight:700;padding:11px;border:2px solid #cbd5e1;border-radius:12px;background:#fff}
+@media(max-width:560px){.sec{grid-template-columns:1fr}}
+.adim{display:flex;gap:10px;align-items:center;margin-bottom:4px}.adim i{font-style:normal;flex:none;width:34px;height:34px;border-radius:50%;background:#7c3aed;color:#fff;font-weight:900;display:grid;place-items:center}.adim h2{margin:0}
+.kim{background:#f8fafc;border-left:4px solid #a78bfa;border-radius:8px;padding:8px 12px;font-size:14px;margin:8px 0 14px}
+.tl{width:min(330px,100%);margin:0 auto;border:9px solid #0f172a;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 10px 26px #0f172a33;position:relative}
+.tl .seri{background:#7c3aed;color:#fff;text-align:center;font-size:11.5px;font-weight:800;padding:3px}
+.kil{background:linear-gradient(160deg,#1e3a8a,#7c3aed);color:#fff;padding:26px 12px 40px;text-align:center}.kil .saat{font-size:52px;font-weight:300;line-height:1}.kil .bil{margin-top:26px;background:#fffffff2;color:#0f172a;border-radius:18px;padding:11px 12px;text-align:left;display:flex;gap:10px;font-size:13.5px;line-height:1.35}.kil .bil img{width:38px;height:38px;border-radius:9px;flex:none}.kil .bil b{display:block}
+.wp{background:#efe7dd;padding:0 0 14px}.wp .ust{background:#075e54;color:#fff;padding:10px 12px;font-weight:800;font-size:14.5px}.wp .ust small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.balon{background:#fff;border-radius:4px 14px 14px 14px;margin:10px 26px 0 10px;padding:6px;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}.balon .kim2{color:#0f766e;font-weight:800;font-size:12.5px;padding:0 4px}.balon .m{white-space:pre-wrap;padding:4px}.balon .onk{background:#f1f5f9;border-radius:10px;overflow:hidden;margin:3px 0;font-size:12.5px}.balon .onk img{width:100%;display:block}.balon .onk div{padding:7px 9px}
+.balon.ben{background:#dcf8c6;border-radius:14px 4px 14px 14px;margin:10px 10px 0 26px}
+.cer{height:620px;overflow:hidden}.cer iframe{width:390px;height:775px;border:0;display:block;transform-origin:0 0;transform:scale(.8)}
+.sy{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.sy a{text-decoration:none;color:inherit;font-size:12.5px;font-weight:700;line-height:1.25;text-align:center}.sy img{width:100%;aspect-ratio:210/297;object-fit:cover;border:1px solid #e2e8f0;border-radius:10px;display:block;margin-bottom:4px;background:#fff}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:10px}.iki>a{border-radius:18px;padding:14px 10px;text-align:center;text-decoration:none;color:#0f172a;font-size:13.5px;border:2px solid}.iki b{display:block;font-size:17px}.iki em{font-style:normal;font-size:38px;display:block}
+</style></head><body><div class="w" id="app"><p class="ip" style="text-align:center;padding:40px">Yükleniyor…</p></div>
+<script src="ortak.js?v=21"></script>
+<script>
+/* Sürüm 21 · Örnek veli: gerçek ekranları uydurma bir veliyle gösterir. Yalnız okur: buluta yazmaz, bildirim ya da mesaj göndermez. */
+(async function(){
+const P=new URLSearchParams(location.search),$=s=>document.querySelector(s);
+const bulut=await Promise.race([bulutOku().catch(()=>null),new Promise(r=>setTimeout(()=>r(null),6000))]);
+const T={};Object.keys(OKULLAR).forEach(k=>T[k]=OKULLAR[k]);Object.entries((bulut&&bulut.okullar)||{}).forEach(([k,v])=>{if(!T[k])T[k]=v});
+let ok=T[P.get('o')]?P.get('o'):'tugcem',n=0;
+function durum(ok){const p=programGuncelle(ok,(bulut&&bulut.program&&bulut.program[ok])||programVarsayilan(ok)),y={};let v=(bulut&&bulut.yayin&&bulut.yayin[ok])||{};if(T[ok].ornek&&!Object.keys(v).length)v=ORNEK_YAYIN;
+ Object.keys(v).forEach(k=>{if(+k>=1&&+k<=HAFTALAR.length)y[+k]=v[k]});(p.once||[]).forEach((k,i)=>{if(!y[k])y[k]=i+1});
+ const isl=Object.keys(y).map(Number).sort((a,b)=>y[a]-y[b]),kalan=(p.sira||[]).filter(k=>!y[k]);return {y,isl,kalan}}
+/* Aşağıdaki iki metin yönetici panelindekiyle aynıdır (mesajMetni 'veli' · varsBildirim) */
+function veliMetni(ok,n,no,ekler){const O=T[ok],h=HAFTALAR[n-1],ek=(ekler||[]).filter(x=>x.u).map(x=>'🎬 '+x.t+': '+x.u).join('\n');
+ return `🤖 *${O.ad}*\n*Robotik ve Kodlama · ${no}. ders (Konu ${n})*\n\n✨ Bugün derste: *${h.ad}*\n🧩 ${h.ne}\n🎯 Kazanım: ${h.kaz}\n\n🏠 *Evde 5 dakika:* ${h.ev}\n\n👇 Dersin sayfası (oyunlar, video, evde etkinlik PDF'i):\n${paylasLink(ok,n)}${ek?'\n\n'+ek:''}\n\n— Barış Öğretmen · Robotik ve Kodlama\n💬 ${telYaz(WHATSAPP)}`}
+function bildirim(ok,n){const O=T[ok],h=HAFTALAR[n-1],ad=O.kisa||O.ad;return {b:'🤖 '+ad+' · Yeni ders: '+h.ad,g:'Derste: '+(h.ne.length>140?h.ne.slice(0,138)+'…':h.ne)+' Kitapçık ve oyunlar uygulamada.'}}
+const kalin=t=>esc(t).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<]+)/g,'<span style="color:#1d4ed8;text-decoration:underline">$1</span>');
+window.VELI_METNI=veliMetni;window.VELI_BILDIRIM=bildirim;
+function ciz(){const D=durum(ok),O=T[ok];if(!n||!(D.y[n]||D.kalan.includes(n)))n=D.isl[D.isl.length-1]||D.kalan[0];
+ const isl=!!D.y[n],no=isl?D.isl.indexOf(n)+1:D.isl.length+1,h=HAFTALAR[n-1],ekler=((bulut&&bulut.ekler&&bulut.ekler[ok])||{})[n]||[],don=donukMu(ok,n),B=bildirim(ok,n),syf=pdfSayfa(n,ok),kart=OKULLAR[ok]?ok:'genel',ek=ekKitapLink(ok);
+ const kisa=O.kisa||O.ad,op=(k,i)=>`<option value="${k}" ${k===n?'selected':''}>${i?'⚪ Sırada: ':'🟢 '}${esc(HAFTALAR[k-1].ad)}</option>`;
+ $('#app').innerHTML=`<div class="ob"><span class="et2">ÖRNEK VELİ</span><h1>👩 Örnek Hanım’ın telefonu</h1><p>Uydurma bir veli: “Örnek Çocuk”, 5 yaş. Gerçek hiçbir veliye ait değildir. Bu sayfadan kimseye mesaj ya da bildirim gitmez.</p></div>
+ <div class="kart"><div class="sec"><label>🏫 Okul<select id="okS">${Object.keys(T).map(k=>`<option value="${esc(k)}" ${k===ok?'selected':''}>${esc(T[k].ad)}</option>`).join('')}</select></label><label>📚 Ders<select id="nS"><optgroup label="İşlenen dersler">${D.isl.slice().reverse().map(k=>op(k,0)).join('')}</optgroup><optgroup label="Sıradaki dersler">${D.kalan.map(k=>op(k,1)).join('')}</optgroup></select></label></div>
+ <p class="ip" style="margin:10px 0 0" id="durumY">${bulut?'':'⚠️ Buluta bağlanılamadı; işlenen dersler eksik görünebilir. '}${isl?`<b>${no}. ders.</b> ${don?'Bu dersin kitapçığı ve ekranı ilk gittiği gibi, hiç değişmedi.':'Bu ders okulda açık.'}`:`<b>Henüz gönderilmedi.</b> “İşledim” deyip gönderirsen ${no}. ders olarak böyle görünür.`}</p></div>
+
+ <div class="kart"><div class="adim"><i>1</i><h2>🔔 Telefona bildirim gelir</h2></div><div class="kim"><b>Kim görür?</b> Uygulamada “🔔 Aç” deyip izin veren veli (iPhone’da önce ana ekrana eklemek gerekir); sen gönderirken bildirim kutusu işaretliyse.</div>
+ <div class="tl"><div class="seri">ÖRNEK EKRAN</div><div class="kil"><div class="saat">16:30</div><div>Örnek gün</div><div class="bil"><img src="img/app/genel-192.png" alt=""><div><b>${esc(B.b)}</b>${esc(B.g)}</div></div></div></div></div>
+
+ <div class="kart"><div class="adim"><i>2</i><h2>💬 Grupta mesajı görür</h2></div><div class="kim"><b>Kim görür?</b> Müdire senden gelen metni veli grubuna iletirse gruptaki veliler. Uygulamadan kendiliğinden WhatsApp mesajı gitmez.</div>
+ <div class="tl"><div class="seri">ÖRNEK EKRAN</div><div class="wp"><div class="ust">👪 ${esc(kisa)} veli grubu<small>örnek sohbet</small></div><div class="balon"><div class="kim2">Okul müdiresi (örnek)</div><div class="onk"><img src="d/img/${kart}-${n}.jpg" alt="Dersin kartı"><div><b>${esc(O.ad+' · '+h.ad)}</b><br><span class="ip">baris-ogretmen.github.io</span></div></div><div class="m" id="wpM">${kalin(veliMetni(ok,n,no,ekler))}</div></div></div></div></div>
+
+ <div class="kart"><div class="adim"><i>3</i><h2>📲 Dersin sayfası açılır</h2></div><div class="kim"><b>Bu gerçek sayfadır.</b> Telefonun içinde aşağı kaydırabilirsin. Turuncu “Önizleme” şeridi yalnız sende çıkar; velinin ekranında onun yerine “🔔 Aç” kartı olabilir.</div>
+ <div class="tl"><div class="seri">ÖRNEK EKRAN</div><div class="cer"><iframe id="sayfa" title="Velinin gördüğü ders sayfası" src="okul.html?o=${encodeURIComponent(ok)}&h=${n}&onizle=1"></iframe></div></div><div class="btnsira" style="justify-content:center"><a class="btn g" href="okul.html?o=${encodeURIComponent(ok)}&h=${n}&onizle=1" target="_blank" rel="noopener">↗️ Tam ekran aç</a></div></div>
+
+ <div class="kart"><div class="adim"><i>4</i><h2>📄 Kitapçığı indirir</h2></div><div class="kim"><b>${syf.length} sayfa.</b> ${don?'Bu ders önceden gittiği için eski kitapçığı birebir duruyor.':'7. sayfa Kodcuk, 8. sayfa Kıvıl.'} Her sayfada 3, 4, 5 ve 6 yaş bölümü var.</div>
+ <div class="sy" id="syf">${syf.map((x,i)=>`<a href="${pdfLink(ok,n-1)}#page=${i+1}" target="_blank" rel="noopener"><img loading="lazy" src="${onizLink(ok,n-1,i+1)}" alt=""><span>${i+1}. ${esc(x[0]+' '+x[1])}</span></a>`).join('')}</div><div class="btnsira"><a class="btn t" href="${pdfLink(ok,n-1)}" target="_blank" rel="noopener">📥 Kitapçığı aç</a></div></div>
+
+ <div class="kart"><div class="adim"><i>5</i><h2>🎮 Çocuğuyla oynar</h2></div><div class="kim">${don?`<b>Bu ders için ayrı ek kitapçık hazır.</b> Kodcuk ve Kıvıl sayfaları orada. Sen duyurmadan veliler görmez.`:'<b>Kitapçıktaki kareyi okutur</b> ya da ders sayfasından dokunur; o dersin oyunu açılır.'}</div>
+ <div class="iki"><a style="background:#fff7ed;border-color:#fdba74" href="${kodcukLink(n)}" target="_blank" rel="noopener"><em>🧩</em><b>Kodcuk</b>Resimli bloklarla kodlar</a><a style="background:#f0f9ff;border-color:#7dd3fc" href="${kivilLink(n)}" target="_blank" rel="noopener"><em>🦊</em><b>Kıvıl</b>Uçan Adalar’da yol bulur</a></div>${don&&ek?`<div class="btnsira"><a class="btn t" href="${ek}" target="_blank" rel="noopener">📘 Ek kitapçığı aç</a></div>`:''}</div>
+
+ <div class="kart"><div class="adim"><i>6</i><h2>🙋 Sorusu olursa sana yazar</h2></div><div class="kim">Ders sayfasındaki “Bu dersle ilgili soru sor” düğmesi, WhatsApp’ta sana hazır başlayan bir mesaj açar.</div>
+ <div class="tl"><div class="seri">ÖRNEK EKRAN</div><div class="wp"><div class="ust">Barış Öğretmen<small>örnek sohbet</small></div><div class="balon ben"><div class="m">${esc('Merhaba Barış Öğretmen, '+O.ad+' velisiyim. “'+h.ad+'” dersi hakkında bir sorum var: ')}<i>Örnek Çocuk 5 yaş bölümünü bitirdi, 6 yaşa geçebilir mi?</i></div></div></div></div></div>
+ <div class="alt-not">Örnek veli · yalnız gösterim · hiçbir bilgi kaydedilmez<br><a href="yonetim.html">🤖 Yönetici paneline dön</a></div>`;
+ const c=$('.cer'),f=$('#sayfa'),olc=()=>{const k=c.clientWidth/390;f.style.transform='scale('+k+')';f.style.height=(620/k)+'px'};olc();window.onresize=olc;
+ $('#okS').onchange=e=>{ok=e.target.value;n=0;git()};$('#nS').onchange=e=>{n=+e.target.value;git()}}
+function git(){ciz();try{history.replaceState(null,'','?o='+encodeURIComponent(ok)+'&n='+n)}catch(e){}}
+const q=parseInt(P.get('n'),10);n=q>=1&&q<=HAFTALAR.length?q:0;ciz();window.HAZIR=true;
+})();
+</script></body></html>
